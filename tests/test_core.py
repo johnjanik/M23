@@ -165,3 +165,38 @@ def test_irreducibility_is_not_claimed_for_a_product_of_conjugates():
     coeffs = [[(-2) % p, 0, 0], [0, 0, 0], [0, 0, 1]]          # T^2 V^2 - 2
     loc = singular_locus(p, coeffs, [resultant_T(p, coeffs)])
     assert loc["irreducible"] is False
+
+
+def test_golay_trace_formula_stored_results():
+    """data/golay_trace_formula.json: 13 parameter-free checks, all passing, and 15 decisions."""
+    rows = json.loads((ROOT / "data" / "golay_trace_formula.json").read_text())["primes"]
+    checks = [r for r in rows if r["kind"] == "check"]
+    assert len(rows) == 28 and len(checks) == 13 and all(r["agrees"] for r in checks)
+    assert {r["trace_of_inverse_Frobenius_on_W"] for r in checks} == {0, 1}
+    by_p = {r["p"]: r["charpoly_of_Frobenius_on_W"] for r in rows}
+    assert by_p[17] == "x^4+x^3+x^2+1" and by_p[29] == "x^4+x^2+x+1" and by_p[11] == "x^4+x^3+1"
+
+
+def test_golay_trace_formula_at_7_and_11():
+    """Recompute the trace formula at two small primes (needs the HJLPPZ model and PARI)."""
+    import shutil
+    import sys
+    import pytest
+    if not _external_available():
+        pytest.skip("HJLPPZ data not fetched")
+    if shutil.which("gp") is None:
+        pytest.skip("PARI/GP not installed")
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import golay_trace_formula as gtf
+    for p in (7, 11):
+        rep = gtf.prime_report(p)
+        assert rep["trace_of_inverse_Frobenius_on_W"] == 0
+        assert sum(rep["fibres"].values()) == p + 1
+
+
+def test_shtuka_checks_script():
+    """Local terms of the trace formula, Hecke orbit at 2, real place, two-leg separation."""
+    import subprocess
+    import sys
+    res = subprocess.run([sys.executable, str(ROOT / "scripts" / "shtuka_checks.py")], capture_output=True, text=True)
+    assert res.returncode == 0 and "FAIL" not in res.stdout

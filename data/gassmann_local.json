@@ -1,0 +1,187 @@
+{
+ "description": "Degrees of the irreducible factors over Q_p of the heptad and duad resolvents of f1 and f2 at their ramified primes (the local degrees e*f of the primes of the two fields of degree 253).",
+ "fields": {
+  "f1": {
+   "2": {
+    "heptad": [
+     1,
+     4,
+     4,
+     12,
+     12,
+     12,
+     12,
+     12,
+     16,
+     24,
+     24,
+     24,
+     48,
+     48
+    ],
+    "duad": [
+     3,
+     3,
+     3,
+     3,
+     3,
+     6,
+     8,
+     16,
+     16,
+     24,
+     24,
+     48,
+     48,
+     48
+    ],
+    "same_local_degrees": false
+   },
+   "3": {
+    "heptad": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "duad": [
+     1,
+     2,
+     2,
+     4,
+     4,
+     4,
+     4,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     8,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16,
+     16
+    ],
+    "same_local_degrees": true
+   },
+   "23": {
+    "heptad": [
+     253
+    ],
+    "duad": [
+     253
+    ],
+    "same_local_degrees": true
+   }
+  },
+  "f2": {
+   "2": {
+    "heptad": [
+     5,
+     48,
+     80,
+     120
+    ],
+    "duad": [
+     3,
+     30,
+     60,
+     160
+    ],
+    "same_local_degrees": false
+   },
+   "7": {
+    "heptad": [
+     1,
+     7,
+     7,
+     7,
+     7,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ],
+    "duad": [
+     1,
+     7,
+     7,
+     7,
+     7,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14,
+     14
+    ],
+    "same_local_degrees": true
+   },
+   "23": {
+    "heptad": [
+     253
+    ],
+    "duad": [
+     253
+    ],
+    "same_local_degrees": true
+   }
+  }
+ }
+}
