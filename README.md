@@ -47,7 +47,7 @@ m23golay/     library: permutations, Golay codes, M23 from the HJLPPZ generators
 scripts/      verification and data-generation scripts (see below)
 data/         computed data (JSON): group facts, L-polynomials, resolvents, invariants
 paper/        manuscript; tables are generated from data/ by scripts/make_tables.py
-notes/        the original research note
+notes/        the original research note; M23_and_shtukas.tex (the shtuka reading)
 refs/         the author's earlier paper
 tests/        fast regression tests
 ```
@@ -84,16 +84,51 @@ redistributed here). Then:
 | `python3 scripts/passports_all.py` | all 57 rational three-point class vectors of M23: exact Nielsen class sizes and real points; writes `data/m23_three_point_nielsen.json` | 6 min |
 | `python3 scripts/lifts_2_11_M23.py` | the fifteen lifts of the triple to 2^11:M23 in S_46; writes `data/lifts_2_11_M23.json` | 1 s |
 | `python3 scripts/pg32_a8_model.py` | PG(3,2) spreads and the 8 letters of GL_4(2) = A_8; writes `data/pg32_a8_model.json` | 5 s |
+| `python3 scripts/a8_frobenius_predictions.py` | the 14 classes of GL_4(2) = A_8 and, for every counted prime, the cycle types allowed for Frobenius in the A8 field and the order of Frobenius on Jac(X)[2] where it is decided; writes `data/a8_frobenius_predictions.json` | 5 s |
+| `python3 scripts/jac2_frobenius_orbits.py` | linear algebra over F_2 for the image of Galois on Jac(X)[2] and the Frobenius orbits on the 120 tritangent planes | 5 s |
+| `python3 scripts/golay_trace_formula.py` | trace formula for the Golay local system at the 28 good primes 5 <= p <= 127: p-adic Steiner labelling of 855 fibres (PARI for the roots), 13 parameter-free checks and 15 decisions between Q_p and its reverse; writes `data/golay_trace_formula.json` | 5 min on 4 cores |
+| `python3 scripts/shtuka_checks.py` | finite checks for `notes/M23_and_shtukas.tex`: local terms of the trace formula, Galois orbits 1+30+280+960+1024 on the Lagrangians of Jac(X)[2], complex conjugation and the 16 real tritangent planes, subgroups with two generators that separate duads from heptads | 5 s |
+| `python3 scripts/gassmann_local.py` | factors the duad and heptad resolvents of f1, f2 over Q_p at the ramified primes (PARI): the two fields of degree 253 differ at p = 2 and nowhere else; writes `data/gassmann_local.json` | 17 min |
+| `gap -q scripts/gap/m23_parabolic_ranks.g < /dev/null` | ranks of the Galois representations H^1(P^1, j_* V) for the 17 characters of M23 and for the 2-modular modules 11, 44, 120 | 1 min |
 | `python3 scripts/make_tables.py` | regenerates `paper/tables/*.tex` | instant |
 
 The degree 253 resolvents in `data/golay_resolvents.json` are produced by
 `m23golay.arith.heptad_resolvent` and `duad_resolvent` (about 15 s each).
+
+## The shtuka reading
+
+`notes/M23_and_shtukas.tex` (PDF next to it) reads the results through the framework of the
+author's note on absolute shtukas. The cover is one representation of the fundamental group of
+the arithmetic surface P^1 minus the branch divisor over Z[1/N]; its restrictions to the complex
+points, to the fibres over F_p and to sections give the three columns of Weil's dictionary. What
+is new there, with code:
+
+- A trace formula with F_2 coefficients: the coefficient of x in the characteristic polynomial
+  of Frobenius on W is the sum over P^1(F_p) of the traces of Frobenius on the even Golay code
+  of the fibres. It passes at the 13 primes where the point counts allow a test, and at 15
+  primes it decides which of Q_p and its reverse belongs to W (for example (x+1)(x^3+x+1) at
+  p = 5, 7, 13, 17, 19, 73, 127 and (x+1)(x^3+x^2+1) at 29, 37, 47, 83). The orientation in the
+  second statement rests on conventions and has no independent numerical test yet.
+- The Galois orbits on the 2295 Lagrangians of Jac(X)[2] (the Hecke orbit at 2) have sizes
+  1, 30, 280, 960, 1024.
+- Complex conjugation: 16 real tritangent planes; the octic field of the A8 field is totally
+  complex.
+- For f1 the heptad field of degree 253 has a prime of degree one above 2 and the duad field
+  has none, although the two fields have the same zeta function.
+- The 22-dimensional representation of M23 is reducible modulo 2 and 23 only; these two primes
+  account for W and for the rational 23-torsion class of the twisted Jacobian.
+
+None of this is in the manuscript yet.
 
 ## Handoff to RustMath
 
 `docs/RUSTMATH_HANDOFF.md` specifies three work packages for the RustMath project, with
 reference values: the Frobenius table, the three-point class vectors of M23 (Phase 6 of the
 research note), and a pipeline for the explicit A8 field through tritangent planes.
+`docs/RUSTMATH_REQUESTS.md` (2026-11-16) is the follow-up: changes wanted in what RustMath has
+built, what the exploratory work still needs, and facts found since the handoff. One of them is
+not in the manuscript yet: the point counts at 17 and 73 show that the image of Galois on
+Jac(X)[2] is the full stabilizer of W in Sp_8(F_2), a group 2^10:A_8.
 
 ## Sources checked
 

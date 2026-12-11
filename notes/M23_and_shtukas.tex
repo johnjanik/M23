@@ -1,0 +1,313 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem{expectation}[theorem]{Expectation}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Qbar}{\overline{\QQ}}
+\newcommand{\Fpbar}{\overline{\FF}_p}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\M}{M_{23}}
+\newcommand{\cG}{\mathcal{G}_0}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\GQ}{G_{\QQ}}
+\newcommand{\script}[1]{\texttt{#1}}
+
+\title[The $M_{23}$ cover and shtukas]{The $M_{23}$ cover and shtukas:\\ a reading of the Golay results}
+\date{11 December 2026. Working note of the $M_{23}$ Golay project.}
+
+\begin{document}
+\begin{abstract}
+This note reads the results of the $\M$ project \cite{GM} through the framework of the note on absolute shtukas \cite{Sht}. The cover of Huang et al.\ is one representation of the fundamental group of an arithmetic surface, and its restrictions give the three columns of Weil's dictionary. In that language the Golay Lagrangian $W$ is the cohomology, over the space of positions of one leg, of a local system with fibre the even Golay code. This gives a trace formula with $\FF_2$ coefficients for the Frobenius on $W$. We evaluated it at the $28$ good primes $5\le p\le127$: it agrees with the point counts at all $13$ primes where a comparison is possible, and at the other $15$ it decides between the two candidates for the characteristic polynomial of Frobenius on $W$ that the point counts leave open. Further checks: the Galois orbits $1+30+280+960+1024$ on the Hecke orbit of $\Jac(X)$ at $2$; the action of complex conjugation and $16$ real tritangent planes; a separation of the two arithmetically equivalent fields of degree $253$ at the prime $2$; and the ranks of the Galois representations attached to all irreducible characters of $\M$.
+\end{abstract}
+\maketitle
+
+\section{Purpose and labels}
+The companion note \cite{Sht} describes what an absolute shtuka should be and lists six desiderata (A1) to (A6). The $\M$ project \cite{GM} has a concrete object: the degree $23$ cover $\pi\colon X\to\PP^1$ of \cite{HJLPPZ26}, of genus $4$, with monodromy group $\M$, branch points $0,\pm\sqrt{-23}$ and inertia classes $(2A,23A,23B)$. The aim here is to say which parts of the shtuka picture this object realizes, and to use the picture to explain the results A to F of \cite{GM} and to find new statements that can be tested.
+
+Statements are labelled as in \cite{Sht}. A \emph{Theorem}, \emph{Proposition} or \emph{Corollary} is proved here or follows from the cited literature. A \emph{Computation} is the output of a script in the repository, which is named. An \emph{Expectation} is conjectural. A \emph{Heuristic} is an analogy that suggests statements and proves nothing.
+
+Notation: $\cG$ is the even Golay code (dimension $11$) inside the even weight code $\mathcal P_0$ (dimension $22$) on the $23$ points of a fibre, $W\subset\Jac(X)[2]$ is the Golay Lagrangian of \cite[Theorem A]{GM}, and $P\subset\Sp_8(\FF_2)$ is the stabilizer of $W$.
+
+\section{One representation on an arithmetic surface}\label{sec:surface}
+Let $D\subset\PP^1$ be the divisor $T(T^2+23)=0$ and $U=\PP^1\setminus D$. Let $N$ be the product of the primes at which the cover has bad reduction. The Galois closure of $\pi$ is a tame $\M$-torsor over $U_{\ZZ[1/N]}$, that is, a surjective homomorphism
+\[
+\rho\colon \pi_1\bigl(U_{\ZZ[1/N]}\bigr)\longrightarrow \M .
+\]
+\begin{proposition}\label{prop:good}
+Let $p\notin\{2,23\}$ be a prime such that $X$ has a smooth model over $\ZZ_p$ to which $\pi$ extends as a finite morphism. Then $p\nmid N$, and the restriction of $\rho$ to $U_{\Fpbar}$ is surjective.
+\end{proposition}
+\begin{proof}
+The model and $\PP^1_{\ZZ_p}$ are regular, so the branch locus of $\pi$ is a divisor. The special fibre of $\pi$ has degree $23\ne p$, hence is separable, so the branch divisor has no vertical component and equals the closure of $D$, which is \'etale over $\ZZ_p$ because $p\nmid 2\cdot23$. The ramification indices $2$ and $23$ are prime to $p$. So $\pi$ is a tame cover of $(\PP^1_{\ZZ_p},D)$, and so is its Galois closure. Surjectivity over $\Fpbar$ follows from the surjectivity of the specialization map of tame fundamental groups \cite[XIII]{SGA1}.
+\end{proof}
+The hypothesis is what the $62$ node certificate of \cite[Section 9]{GM} verifies. It holds for all primes $5\le p\le79$, $p\ne23$ (\script{data/zeta\_X.json}) and for most primes up to $127$ in the RustMath table. In particular $5,7,11$ divide $|\M|$ and are good. The primes $2,3,23$ divide $N$ (Section~\ref{sec:bad}).
+
+The three columns of Weil's dictionary \cite[Table 1]{Sht} are three restrictions of $\rho$.
+\begin{center}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.36\textwidth}p{0.36\textwidth}@{}}
+\toprule
+restriction of $\rho$ to & what it is & what \cite{GM} computes from it\\
+\midrule
+$U(\CC)$ & the triple $(g_1,g_2,g_3)$, one of the seven of the Nielsen class & parabolic cohomology, $W$, real structure (Theorems A, E, F)\\
+$U_{\FF_p}$, $p\nmid N$ & an $\M$-cover of $\PP^1$ over $\FF_p$ & point counts, $P_p(T)$, the factor $Q_p$ (Theorem B)\\
+a section $t_0\in U(\ZZ[1/N'])$ & a homomorphism $\rho_{t_0}\colon\GQ\to\M$, the field $K_{t_0}$ of $F(t_0,V)$ & $f_1$, $f_2$, Steiner labelling, resolvents (Theorems C, D)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The columns are linked by one identity, which is functoriality of $\pi_1$: for a good prime $p$ and $x=t_0\bmod p$ outside $D$,
+\begin{equation}\label{eq:spec}
+\rho_{t_0}(\Frob_p)=\rho(\Frob_x)\qquad\text{up to conjugacy in }\M .
+\end{equation}
+A number field of the family sees one point of $\PP^1(\FF_p)$ for each $p$. The function field column sees all $p+1$ of them.
+
+\begin{heuristic}\label{heu:legs}
+In Drinfeld's definition \cite[Definition 3.1]{Sht} a leg is a morphism $x\colon S\to X$ from the test scheme to the curve, and the shtuka lives on $X\times S$. Take the curve to be $\PP^1$ and $S=\operatorname{Spec}\ZZ[1/N']$. The product is the arithmetic surface $\PP^1_{\ZZ[1/N']}$, which exists, and a leg is a section $t_0$. So the $\M$ cover is a situation with a geometric curve and an arithmetic base. The absolute problem of \cite[Section 4]{Sht} is the opposite one, where the curve itself is $\operatorname{Spec}\ZZ$. Hilbert irreducibility says that $\rho$ stays surjective on most legs. In \cite[Section 4.4]{Sht} the search for the missing product is tied to realizing $\GQ$ as a geometric fundamental group, which is desideratum (A2). The inverse Galois problem for $\M$ was solved by producing $\rho$, and $\rho$ is a finite piece of such a realization.
+\end{heuristic}
+
+\section{Zero legs, one leg, and cohomology over the leg space}\label{sec:legs}
+Fix a good prime $p$ and write $\rho_p$ for the restriction of $\rho$ to $U_{\FF_p}$. Let $r$ be the irreducible representation of $\M$ of degree $22$.
+
+\begin{theorem}[L. Lafforgue \cite{LLaf02}]\label{thm:automorphic}
+There is a cuspidal automorphic representation $\Pi_p$ of $\GL_{22}$ over $\FF_p(t)$, unramified outside $D$, whose Satake parameter at every closed point $x\notin D$ is $r(\rho_p(\Frob_x))$. Its Hecke eigenvalue at a point of degree one is the number of $\FF_p$-points of the fibre of $X$ minus one, and its $L$-function is the numerator $P_p$ of the zeta function of $X_{\FF_p}$, of degree $-2\cdot22+8+22+22=8$.
+\end{theorem}
+This is the zero leg object attached to the cover at $p$: a function on $\operatorname{Bun}_{22}(\FF_p)$ with level structure at $D$ \cite[Section 3.2]{Sht}. For $p$ outside a finite set, the number of $\M$-covers of $\PP^1_{\FF_p}$ with the same ramification data is the number of $\FF_p$-points of the Hurwitz scheme $\operatorname{Spec}\QQ\sqcup\operatorname{Spec}L$, that is $1$ plus the number of roots modulo $p$ of the sextic defining $L$.
+
+In L. Lafforgue's proof the Galois representation $r\circ\rho_p$ is found in the cohomology of the moduli of shtukas of rank $22$ with a pole and a zero, as the local system $(r\circ\rho_p)\boxtimes(r\circ\rho_p)^\vee$ on the space $U\times U$ of positions of the two legs. In the general framework \cite[Section 3.3]{Sht} the part of the cohomology with legs $I$ that belongs to $\Pi_p$ is expected to be the exterior tensor product, over the legs, of local systems on $U_{\FF_p}$ with fibre a representation $V$ of the dual group, restricted to $\M$. So the sheaf that one leg carries is a local system with fibre $V$. Its stalk at the leg position $x$ carries $\Frob_x$, and by \eqref{eq:spec} this is the Frobenius at $p$ of the number field $K_{t_0}$ for any $t_0\equiv x$. The number field column is the one leg sheaf read at one position.
+
+The cohomology of the leg space with coefficients in the leg sheaf is defined over $\QQ$.
+\begin{proposition}\label{prop:functor}
+For a finite dimensional representation $V$ of $\M$ over $\overline{\QQ}_\ell$ or over a finite field of characteristic $\ell$, put $\cH(V)=H^1(\PP^1_{\Qbar},j_*V)$, $j\colon U\to\PP^1$. This is a representation of $\GQ$, unramified outside $N\ell$. If $V$ is irreducible and not trivial, then
+\[
+\dim\cH(V)=\dim V-\dim V^{g_1}-\dim V^{g_2}-\dim V^{g_3},\qquad \cH(V^\vee)\cong\cH(V)^\vee(-1),
+\]
+and for every good prime $p\ne\ell$
+\begin{equation}\label{eq:lefschetz}
+\Tr\bigl(F_p\mid\cH(V)\bigr)=-\sum_{x\in\PP^1(\FF_p)}\Tr\bigl(F_x\mid (j_*V)_x\bigr),
+\end{equation}
+where $F_p$ and $F_x$ are geometric Frobenius elements.
+\end{proposition}
+\begin{proof}
+$H^0$ and $H^2$ vanish because $V$ has no invariants and no coinvariants. The dimension is the Euler characteristic of a tame sheaf, the duality is Poincar\'e duality for $j_*$, and \eqref{eq:lefschetz} is the Lefschetz trace formula, which holds for torsion coefficients \cite[Rapport]{SGA412}, together with tame specialization from $\Qbar$ to $\Fpbar$.
+\end{proof}
+The assignment $V\mapsto\cH(V)$ is the analogue for the $\M$ cover of the spaces $H_{I,W}$ of V. Lafforgue with one leg \cite[Section 3.3]{Sht}. Two cases are in \cite{GM}: $\cH(r)=H^1(X)$, and $\cH(\cG)=W$. Table~\ref{tab:ranks} gives the ranks for all irreducible characters.
+
+\begin{computation}[\script{scripts/gap/m23\_parabolic\_ranks.g}]\label{comp:ranks}
+The ranks $h(\chi)=\dim\cH(V_\chi)$ for the $17$ irreducible characters of $\M$ and for five irreducible representations over $\FF_2$ are in Table~\ref{tab:ranks}. The sum $\sum_\chi\chi(1)h(\chi)=4213442$ equals $2g(Y)$ for the Galois closure $Y$, as it must.
+\end{computation}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rcr@{\qquad\qquad}rcr@{}}
+\toprule
+$\chi(1)$ & field of $\chi$ & $h(\chi)$ & $\chi(1)$ & field of $\chi$ & $h(\chi)$\\
+\midrule
+$22$ & $\QQ$ & $8$ & $770$ (two) & $\QQ(\sqrt{-23})$ & $326$\\
+$45$ (two) & $\QQ(\sqrt{-7})$ & $22$ & $896$ (two) & $\QQ(\sqrt{-11})$ & $372$\\
+$230$ & $\QQ$ & $84$ & $990$ (two) & $\QQ(\sqrt{-7})$ & $416$\\
+$231$ & $\QQ$ & $90$ & $1035$ & $\QQ$ & $414$\\
+$231$ (two) & $\QQ(\sqrt{-15})$ & $90$ & $2024$ & $\QQ$ & $832$\\
+$253$ & $\QQ$ & $98$ & & &\\
+\midrule
+\multicolumn{6}{@{}l@{}}{over $\FF_2$:\quad $11$ and its dual: $4$ each;\quad $44$ and its dual: $20$ each;\quad $120$: $36$}\\
+\bottomrule
+\end{tabular}
+\caption{Ranks of the Galois representations $\cH(V)$ attached to the cover.}\label{tab:ranks}
+\end{table}
+These are the motives that the cover attaches to $\M$, in the sense of desideratum (A6). The rank $8$ piece is $H^1(X)$. The rank $84$ piece is $H^1$ of the abelian variety $B$ of dimension $42$ with $\Jac(C_2)\sim\Jac(C_7)\sim\Jac(X)\times B$ \cite[Section 6]{GM}. The characters with values in an imaginary quadratic field are the ones that separate the pairs of classes $7AB$, $11AB$, $15AB$, $23AB$; their motives have coefficients in that field. Over $\FF_2$ the next representation after $W$ is $\cH(44)$, of dimension $20$.
+
+\section{The Golay local system and its trace formula}\label{sec:trace}
+The reduction of $r$ modulo $2$ has two constituents, $\cG$ and its dual $\mathcal P_0/\cG$. Hence $\cH(\cG)=W$ is a subspace of $\cH(\mathcal P_0)=\Jac(X)[2]$ with quotient $\cH(\cG^\vee)\cong W^\vee$. That $W$ is isotropic is Poincar\'e duality for the pairing $\cG\times\cG\to\FF_2$, which vanishes because the code is self-orthogonal; the injectivity of $\cH(\cG)\to\cH(\mathcal P_0)$ is \cite[Theorem A]{GM}. The factorization $P_p\equiv Q_pQ_p^{\mathrm{rev}}\pmod 2$ of \cite[Theorem B]{GM} is the factorization $L(r)\equiv L(\cG)L(\cG^\vee)$, and the functional equation exchanges the factors.
+
+Formula \eqref{eq:lefschetz} for $V=\cG$ has explicit local terms. Let $\sigma_x$ be the permutation $v\mapsto v^p$ of the $23$ roots of $F(t_0,V)$ in an unramified extension of $\QQ_p$, $t_0\equiv x$. The geometric Frobenius acts on the stalk, which consists of subsets of the roots, by $B\mapsto\sigma_x^{-1}(B)$.
+\begin{theorem}[Trace formula for the Golay local system]\label{thm:trace}
+Let $p$ be a good prime and let $x^4+a_px^3+b_px^2+c_px+1$ be the characteristic polynomial of the arithmetic Frobenius $\Frob_p$ on $W\subset\Jac(X)[2]$. Then in $\FF_2$
+\[
+c_p=\Tr\bigl(\Frob_p^{-1}\mid W\bigr)=\sum_{x\in\PP^1(\FF_p)}\tau_x ,
+\]
+with the following local terms.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item If $x\notin D$ and $\sigma_x$ has cycle type $1^{23}$, $1^72^8$, $1^53^6$, $1^32^24^4$, $1^35^4$, $1\,2^23^26^2$, $1\,2\,4\,8^2$, $1\,11^2$, then $\tau_x=1,1,0,1,1,0,1,0$ respectively.
+\item If $x\notin D$ and $\sigma_x$ has cycle type $1^27^3$, $2\,7\,14$, $3\,5\,15$ or $23$, then $\tau_x$ is $0$ for one of the two classes of $\M$ with this cycle type and $1$ for the other, which is its inverse. It is the trace of $B\mapsto\sigma_x^{-1}(B)$ on the even Golay code of the Steiner system carried by the roots.
+\item $\tau_0=0$ if Frobenius permutes the seven unramified points above $0$ in one cycle, and $\tau_0=1$ otherwise.
+\item $\tau_x=0$ at $x=\pm\sqrt{-23}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The determinant is $1$, so $c_p$ is the trace of $\Frob_p^{-1}$. The geometric Frobenius acts on $H^1(X_{\Fpbar},\mu_2)=\Jac(X)[2]$ as the inverse of the arithmetic Frobenius acts on points, so $c_p=\Tr(F_p\mid\cH(\cG))$, and \eqref{eq:lefschetz} applies; signs do not matter in $\FF_2$. The local terms (i) and (ii) are the traces of the classes of $\M$ on $\cG$, computed on class representatives. A trace depends only on the part of odd order, and for the classes of order $7$, $15$, $23$ the Brauer character of $\cG$ is not rational, so the two conjugate classes have different traces. At $0$ the stalk is the space $\cG^{g_1}$ of dimension $7$ with the action of the centralizer of $g_1$; the trace was computed for all $2688$ elements of the centralizer and depends only on the cycle type on the seven fixed points. At $\pm\sqrt{-23}$ the stalk is $\cG^{g_2}=0$. These finite verifications are in \script{scripts/shtuka\_checks.py}.
+\end{proof}
+The Steiner system in (ii) is the object of \cite[Theorem C]{GM}: it refines the cycle type of Frobenius, which is all that a polynomial of degree $23$ shows, to the class in $\M$. Theorem~\ref{thm:trace} says what this refinement is for. The quantity $\tau_x$ is the Hecke eigenvalue modulo $2$ of the constituent $\cG$ at $x$, and summed over the family it gives the Frobenius of a different field, the $A_8$ field of $W$.
+\begin{corollary}[A reciprocity law for the family]\label{cor:family}
+For an integer $t_0$ and a good prime $p$ not dividing $t_0(t_0^2+23)$, let $\tau_p(t_0)\in\FF_2$ be the trace of $\Frob_p^{-1}$ on the even Golay code carried by the roots of $F(t_0,V)$. It depends only on $t_0\bmod p$, and
+\[
+\sum_{t_0\bmod p}\tau_p(t_0)\;+\;\tau_\infty+\tau_0\;=\;c_p ,
+\]
+where the sum omits the branch residues. The right side depends only on the class of $\Frob_p$ in $\Gal(K_W/\QQ)=A_8$.
+\end{corollary}
+The point counts determine the set $\{Q_p,Q_p^{\mathrm{rev}}\}$ and nothing more, since $P_p$ is symmetric. When $a_p=c_p$ the theorem is a test with no free parameter. When $a_p\ne c_p$ it decides which of the two polynomials belongs to $W$.
+
+\begin{computation}[\script{scripts/golay\_trace\_formula.py}, \script{data/golay\_trace\_formula.json}]\label{comp:trace}
+The sum was evaluated at the $28$ primes $5\le p\le127$, $p\ne23$. This involves $1720$ fibres. For the $855$ fibres of type (ii) the Steiner system was found $p$-adically: the roots were computed in the unramified extension, and among the Steiner systems invariant under $\sigma_x$ ($588$, $28$, $30$ or $2$ of them, according to the cycle type) exactly one has Golay invariant $J_5$ equal to the value $n(t_0)/c_{23}(t_0)$ of \cite[Theorem C]{GM}. The $63$ fibres on which the plane model has a node or $V$ has a pole were treated in the same way.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item At the $13$ primes $41,43,53,59,61,67,71,89,101,103,107,109,113$, where $a_p=c_p$, the sum equals $c_p$. The value is $0$ at $89,107,109$ and $1$ at the other ten.
+\item At the other $15$ primes the sum selects the characteristic polynomial of $\Frob_p$ on $W$ given in Table~\ref{tab:trace}.
+\end{enumerate}
+\end{computation}
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+polynomial on $W$ & primes & polynomial on $W$ & primes\\
+\midrule
+$(x+1)(x^3+x+1)$ & $5,7,13,17,19,73,127$ & $x^4+x^3+1$ & $11$\\
+$(x+1)(x^3+x^2+1)$ & $29,37,47,83$ & $x^4+x+1$ & $31,79,97$\\
+\bottomrule
+\end{tabular}
+\caption{The orientation of Frobenius on $W$ decided by the trace formula. The two rows on the left are the two classes of elements of order $7$ in $A_8=\GL_4(\FF_2)$, the two on the right the two classes of order $15$.}\label{tab:trace}
+\end{table}
+\begin{remark}\label{rem:orientation}
+Part (a) tests the formula and the labelling, with both values occurring. It does not test the orientation in part (b), because exchanging $F$ and $F^{-1}$ on both sides leaves (a) unchanged. The orientation rests on the conventions in the proof of Theorem~\ref{thm:trace}. An independent test needs the action of Frobenius on $W$ itself at one prime of Table~\ref{tab:trace}, which is what the tritangent plane computation requested from RustMath (\script{docs/RUSTMATH\_REQUESTS.md}, E-3, E-4) would provide.
+\end{remark}
+\begin{expectation}
+For each good $p$ there is an eigensystem of the Hecke algebra of $\GL_{11}$ over $\FF_p(t)$ with coefficients in $\overline{\FF}_2$ whose Satake parameters are the classes of $\rho_p(\Frob_x)$ on $\cG$. In this language $\Pi_p$ is congruent modulo $2$ to an Eisenstein series for the parabolic of type $(11,11)$, and $Q_p$ is the $L$-function of its cuspidal datum.
+\end{expectation}
+
+\section{The two Eisenstein primes}\label{sec:eisenstein}
+\begin{computation}
+The permutation module of $\M$ over $\FF_\ell$ has constituents of dimensions $1,22$ for $\ell=3,5,7,11$, dimensions $1,11,11$ for $\ell=2$, and $1,21,1$ for $\ell=23$ (MeatAxe in GAP).
+\end{computation}
+So $r$ is reducible modulo exactly two primes, and these are the two ramification indices of the cover. Each reducibility is visible in $\Jac(X)$.
+\begin{itemize}[leftmargin=2em]
+\item At $\ell=23$ one constituent is trivial. Correspondingly $\Jac(X)[23]$ contains the class $[P_+-P_-]$ of order $23$ supported on the two totally ramified points, on which $\GQ$ acts through the character $\chi$ of $\QQ(\sqrt{-23})$. This gives the congruence $P_p(\chi(p))\equiv P_p(\chi(p)p)\equiv0\pmod{23}$ of \cite[Section 4]{GM}, which holds at all $29$ primes of the RustMath table. The class plays the role that the cuspidal subgroup plays for modular curves \cite{Maz77}.
+\item At $\ell=2$ the constituents are $\cG$ and its dual, and the result is $W$. Here the constituents are not characters, and the Galois action on $W$ has image $A_8$.
+\end{itemize}
+The image of $\GQ$ on $\Jac(X)[2]$ is the full stabilizer $P=2^{10}{:}A_8$ of $W$; the proof is in the header of \script{scripts/jac2\_frobenius\_orbits.py}. So the extension of $W^\vee$ by $W$ is as far from split as the symplectic form allows.
+
+\section{The Hecke orbit at 2}\label{sec:hecke}
+The Lagrangian subspaces $L\subset\Jac(X)[2]$ correspond to the principally polarized abelian varieties $\Jac(X)/L$. There are $2295$ of them, and they form the fibre over $\Jac(X)$ of the Hecke correspondence $T_2$ on the Siegel modular variety $\mathcal A_4$. The pair $(\Jac(X),W)$ is a rational point of $\mathcal A_4$ with level structure of type $\Gamma_0(2)$.
+\begin{proposition}\label{prop:hecke}
+The Galois orbits on the $2295$ Lagrangians are the sets $\{L:\dim(L\cap W)=k\}$, $k=4,3,2,1,0$, of sizes $1,30,280,960,1024$. So $\Jac(X)\to\Jac(X)/W$ is the only isogeny in the $T_2$ orbit of $\Jac(X)$ that is defined over $\QQ$.
+\end{proposition}
+\begin{proof}
+The image of Galois is $P$, and the orbits of a maximal parabolic on the Lagrangian Grassmannian are the Schubert cells. Checked by enumeration in \script{scripts/shtuka\_checks.py}.
+\end{proof}
+\begin{computation}[\script{scripts/shtuka\_checks.py}]
+At $p=17$, and at $73$ and $127$, Frobenius has order $14$ on $\Jac(X)[2]$ and fixes exactly two Lagrangians: $W$ and one $W'$ with $\dim(W\cap W')=1$. On one of them Frobenius has characteristic polynomial $(x+1)(x^3+x+1)$ and on the other $(x+1)(x^3+x^2+1)$. By Table~\ref{tab:trace} the first one is $W$.
+\end{computation}
+This shows what the ambiguity $\{Q_p,Q_p^{\mathrm{rev}}\}$ is. The zeta function of $X_{\FF_{17}}$ cannot tell $W$ from $W'$. The Golay code can, through Theorem~\ref{thm:trace}.
+
+\begin{heuristic}
+Shimura varieties are the moduli of shtukas with one leg and a minuscule bound, desideratum (A5). In that reading the isogeny $\Jac(X)\to\Jac(X)/W$ is a modification of the motive $H^1(X)$ at the place $2$, bounded by the minuscule coweight $(1^4,0^4)$ of $\operatorname{GSp}_8$, and it is defined over $\QQ$ because the Golay code is.
+\end{heuristic}
+\begin{question}
+Is $\Jac(X)/W$ a Jacobian \cite[Question 10.2]{GM}? In the present terms: does $T_2$ send this point of the Schottky divisor back to the Schottky divisor? The test is the Schottky and Igusa form on the period matrix (\script{docs/RUSTMATH\_REQUESTS.md}, E-8).
+\end{question}
+
+\section{What one leg cannot see}\label{sec:gassmann}
+A character $\nu$ of V. Lafforgue's excursion algebra determines the parameter $\sigma$ through the values $f((\sigma(\gamma_i))_{i\in I})$ for all finite sets $I$ \cite[Theorem 3.2]{Sht}. With one leg these are the class functions of single elements, which is the information in Frobenius classes. For $\GL_n$ this suffices. For other groups two homomorphisms can agree on every element up to conjugacy without being conjugate, and legs in pairs are needed.
+
+The $\M$ project has an example with target $S_{253}$. The actions of $\M$ on the $253$ duads and on the $253$ heptads have the same character \cite[Theorem D]{GM}. So no single element separates them, and the two fields of degree $253$ of an $\M$-polynomial have the same zeta function.
+\begin{computation}[\script{scripts/shtuka\_checks.py}, \script{scripts/gassmann\_local.py}]\label{comp:gassmann}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item Two elements separate them. Of the $98$ involutions $b\ne g_1$ commuting with $g_1$, $14$ give a four-group $\langle g_1,b\rangle$ with $21$ fixed duads and $5$ fixed heptads, and $84$ give one with $9$ and $9$. The groups $\langle g_1,b\rangle\cong S_3$ fix $4$ duads and $6$ heptads. The centralizer of $g_1$ fixes one heptad and no duad.
+\item For $f_1$ the heptad resolvent has a linear factor over $\QQ_2$ and the duad resolvent has none; the degrees of the local factors are $1,4^2,12^5,16,24^3,48^2$ and $3^5,6,8,16^2,24^2,48^3$. For $f_2$ they are $5,48,80,120$ and $3,30,60,160$ at $p=2$. At $p=3,7,23$ the local degrees of the two fields agree.
+\end{enumerate}
+\end{computation}
+So the heptad field of $f_1$ has a prime of degree one above $2$ and the duad field has none, although the two fields have the same zeta function. The same mechanism gives the difference between the curves $C_7$ and $C_2$ above $t=0$ in \cite[Section 6]{GM}: the decomposition group there contains the inertia $g_1$ and lies in its centralizer, so it fixes the heptad of fixed points of $g_1$, and by the residue degrees listed there it fixes no duad.
+\begin{heuristic}
+In the picture of primes as knots \cite[Heuristic 6.2]{Sht} the tame decomposition group $\langle\tau,\varphi\mid\varphi\tau\varphi^{-1}=\tau^p\rangle$ is the group of the boundary torus of the knot $p$, with meridian $\tau$ and longitude $\varphi$. An unramified prime contributes the longitude alone, which is one leg. A ramified prime contributes a pair, and arithmetically equivalent fields can differ exactly there.
+\end{heuristic}
+The seven covers of the Nielsen class are a second example. They have the same three inertia classes, which is all the data with one generator at a time. They are separated by the classes of words in two generators: for the rational cover $g_1g_2^2$ has order $7$, for the other two real covers it has order $11$ and $4$, and the commutator $[g_1,g_2]$ has order $6$ on three covers and $4$ on four (\script{scripts/shtuka\_checks.py}).
+
+\section{The place at infinity}\label{sec:real}
+The Frobenius at the real place is complex conjugation $c$. Its class in $\M$ is $2A$ or trivial, so an $\M$-polynomial that is not totally real has seven real roots, and they form a heptad \cite[Theorem E]{GM}. On cohomology the count of fixed points modulo $2$ sees the ovals: for a real curve of genus $g$ with $s>0$ ovals, $\operatorname{rank}(1+c)=g+1-s$ on $H^1(X,\FF_2)$ and $\#\Jac(X)(\RR)[2]=2^{g+s-1}$ \cite{GH81}. This is the archimedean form of the rule $\dim\ker(\Frob_p-1\mid\Jac[2])\le v_2(\#\Jac(\FF_p))$ used at finite primes.
+\begin{computation}[\script{scripts/shtuka\_checks.py}]\label{comp:real}
+For the three real covers of the Nielsen class the conjugation matrix computed from the triple has $\operatorname{rank}(1+c)=3,4,4$ on $\Jac[2]$, in agreement with $s=2,1,1$. For the rational cover $\#\Jac(X)(\RR)[2]=32$ and $c$ acts on $W$ as a transvection. Every involution of $P$ of rank $3$ that induces a transvection on $W$ fixes $16$ odd and $16$ even theta characteristics, and the $16$ odd ones lie over $4$ of the $15$ hyperplanes of $W$, four over each.
+\end{computation}
+\begin{corollary}
+The canonical model of $X$ has exactly $16$ tritangent planes defined over $\RR$. A transvection of $\GL_4(\FF_2)=A_8$ has cycle type $2^4$ on the eight letters and fixes $7$ of the $15$ points. So the octic field with Galois closure $K_W$ is totally complex, and the two fields of degree $15$ have exactly $7$ real embeddings.
+\end{corollary}
+These are predictions for the construction of $K_W$ (\script{docs/RUSTMATH\_REQUESTS.md}, WP-A). In the terms of (A4) the completion at infinity is the Hodge structure of $H^1(X)$ with its real structure; the pair $(\Jac(X)[2],c)$ is its reduction modulo $2$.
+
+\section{Bad primes}\label{sec:bad}
+The three branch points are the points where the leg sheaves ramify. In the function field theory such points are level structure, and legs are not allowed to meet them. Over $\ZZ$ they meet at certain primes.
+\begin{itemize}[leftmargin=2em]
+\item At $23$ all three branch points coincide. The specializations are wildly ramified with $e=23$.
+\item At $2$ the points $\sqrt{-23}$ and $-\sqrt{-23}$ coincide.
+\item At $3$ nothing coincides. The specialization $f_1$ at $t_0=2$ has $t_0^2+23=3^3$, so the leg meets a branch point of class $23A$ modulo $3$, and good reduction of the cover would give inertia of order dividing $23$ by the usual rule for specializations. The inertia group has order $8$. So the cover has bad reduction at $3$ although the configuration of legs is good. Whether $X$ itself has good reduction at $3$ is open; by Proposition~\ref{prop:good}, if it has, then $T$ does not extend to a finite map on the smooth model.
+\item The primes $5,7,11$ divide $|\M|$ and are good.
+\end{itemize}
+At all $28$ primes of Computation~\ref{comp:trace} the Jacobian is ordinary ($p\nmid a_4$). So the local object at $p$ of (A4), the crystal of $\Jac(X)$, has slopes $0^4,1^4$ at each of them.
+\begin{heuristic}
+By \cite[Heuristic 6.2]{Sht}, $U_{\FF_p}$ is the mapping torus of Frobenius on a sphere with three punctures, with three boundary components if $-23$ is a square modulo $p$ and two otherwise. The cover at $p$ is an $\M$-cover of this three-manifold, and the number of such covers with the given boundary classes is $1$ plus the number of roots of the sextic of $L$ modulo $p$. The number field $K_{t_0}$ is the restriction of the cover to a section. There is no mapping torus for $\operatorname{Spec}\ZZ$, and $K_{t_0}$ exists because the surface $U_{\ZZ}$ does.
+\end{heuristic}
+
+\section{Summary against the desiderata, and what to compute next}\label{sec:next}
+\begin{center}
+\begin{tabular}{@{}p{0.07\textwidth}p{0.4\textwidth}p{0.45\textwidth}@{}}
+\toprule
+& desideratum of \cite[Expectation 4.1]{Sht} & instance in the $\M$ project\\
+\midrule
+(A1) & zero legs give automorphic forms & $\Pi_p$ on $\GL_{22}$ over $\FF_p(t)$ for each good $p$ (Theorem~\ref{thm:automorphic}). Over $\QQ$ the Artin conjecture for $r\circ\rho_{t_0}$ is open.\\
+(A2) & a space of legs with the right fundamental group & $\rho$ on $\pi_1(U_{\ZZ[1/N]})$; legs are sections $t_0$; \eqref{eq:spec}.\\
+(A3) & cohomology with Satake and fusion & the functor $V\mapsto\cH(V)$, Table~\ref{tab:ranks}; Theorem~\ref{thm:trace}; two legs in Section~\ref{sec:gassmann}.\\
+(A4) & local theories at $p$ and at infinity & ordinary crystals at $28$ primes; $(\Jac[2],c)$ and the ovals (Section~\ref{sec:real}); nothing yet at $2$, $3$, $23$.\\
+(A5) & Shimura varieties from one minuscule leg & $(\Jac(X),W)\in\mathcal A_{4,\Gamma_0(2)}(\QQ)$ and the orbits of Proposition~\ref{prop:hecke}.\\
+(A6) & motives & the motives of ranks $h(\chi)$; the Eisenstein primes $2$ and $23$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+What the reading adds to the understanding of the results of \cite{GM}:
+\begin{enumerate}[leftmargin=2em]
+\item Theorem A (the Lagrangian) is duality for the functor $\cH$ applied to a self-orthogonal constituent of $r$ modulo $2$, and Theorem B (the factor $Q_p$) is the $L$-function of that constituent.
+\item Theorem C (Steiner labelling) computes the class of Frobenius in $\M$ beyond its cycle type. Summed over the family this is the trace of Frobenius on $W$ (Corollary~\ref{cor:family}). This connects the two halves of \cite{GM}, the specializations and the Jacobian, which were separate there.
+\item Theorem D (duads and heptads) is the statement that one leg does not determine a parameter with values in a group other than $\GL_n$; the difference appears at ramified primes and at branch points.
+\item Theorem E (real structure) is the local theory at infinity.
+\item The prime $2$ enters twice, as an Eisenstein prime of $r$ and as the place of the Hecke modification $W$, and the prime $23$ is the other Eisenstein prime.
+\end{enumerate}
+Computations that the reading suggests, in order of cost.
+\begin{enumerate}[leftmargin=2em]
+\item An independent test of Table~\ref{tab:trace}: Frobenius on the tritangent planes at $p=17$ (Remark~\ref{rem:orientation}).
+\item The trace formula for $\cH(44)$, of dimension $20$ over $\FF_2$. The local terms are the traces on $\Lambda^2\cG$ minus those on $\cG^\vee$, which the present labelling already gives; the terms at the branch points need the fixed spaces of $g_1$ and $g_2$. This is the next Galois representation modulo $2$ after $W$ and its image is unknown.
+\item The $L$-function of the motive of rank $84$, from point counts on the duad curve $C_2$ of genus $46$.
+\item A family with four branch points (\script{docs/RUSTMATH\_REQUESTS.md}, E-11). With three branch points the legs cannot move and the Hurwitz scheme is finite. With four, the Hurwitz space is a curve over the line of cross ratios, the braid action replaces the Galois action on the Nielsen class, and $W$ becomes a local system on that curve. This is the first case with a moving leg in the sense of \cite[Section 3.3]{Sht}.
+\item The reduction of $X$ at $3$ and at $2$, which is the missing local theory in (A4).
+\end{enumerate}
+
+\begin{thebibliography}{HJLPPZ26}
+\bibitem[GH81]{GH81} B. H. Gross, J. Harris, \emph{Real algebraic curves}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{14} (1981), 157--182.
+\bibitem[GM]{GM} J. A. Janik, \emph{The Golay code and the arithmetic of the Mathieu $M_{23}$ cover}, draft, \script{paper/golay\_m23.tex} in this repository.
+\bibitem[HJLPPZ26]{HJLPPZ26} X. Huang, B. Jackson, K.-H. Lee, B. Poonen, R. Pries, S. Zhang, \emph{The Mathieu group $M_{23}$ is a Galois group over $\mathbb{Q}$}, arXiv:2608.08538v2 (2026).
+\bibitem[LLaf02]{LLaf02} L. Lafforgue, \emph{Chtoucas de Drinfeld et correspondance de Langlands}, Invent. Math. \textbf{147} (2002), 1--241.
+\bibitem[Maz77]{Maz77} B. Mazur, \emph{Modular curves and the Eisenstein ideal}, Publ. Math. IHES \textbf{47} (1977), 33--186.
+\bibitem[SGA1]{SGA1} A. Grothendieck, \emph{Rev\^etements \'etales et groupe fondamental (SGA 1)}, Lecture Notes in Math. 224, Springer, 1971.
+\bibitem[SGA4\textonehalf]{SGA412} P. Deligne, \emph{Cohomologie \'etale (SGA 4\textonehalf)}, Lecture Notes in Math. 569, Springer, 1977.
+\bibitem[Sht]{Sht} J. Janik, \emph{Shtukas over $\operatorname{Spec}\mathbb{Z}$: an introduction to the ``absolute shtuka'' and the fields it would connect}, note, December 2026.
+\end{thebibliography}
+\end{document}

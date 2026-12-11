@@ -1,0 +1,749 @@
+{
+ "description": "Trace formula for the Golay local system: for each prime the sum over P^1(F_p) of the local traces on j_* G_0, equal to the coefficient of x in the characteristic polynomial of the arithmetic Frobenius on W. kind = check: the two candidates from the point counts have the same coefficient; kind = decides: the formula selects one of them.",
+ "primes": [
+  {
+   "p": 5,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 1,
+    "15[0]": 1,
+    "4A": 1,
+    "8A": 2,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 3: 8A, pole+node",
+    "x = inf: 4A, node"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+1"
+  },
+  {
+   "p": 7,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 1,
+    "5A": 1,
+    "6A": 1,
+    "7[0]": 1,
+    "8A": 3,
+    "branch 0: 7": 1
+   },
+   "irregular_fibres": [
+    "x = 3: 7[0], pole 588 candidates, best wrong one agrees to p^6, M = 20"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+1"
+  },
+  {
+   "p": 11,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 3,
+    "14[1]": 1,
+    "15[0]": 1,
+    "4A": 1,
+    "5A": 1,
+    "7[0]": 1,
+    "8A": 3,
+    "branch 0: 7": 1
+   },
+   "irregular_fibres": [
+    "x = 5: 5A, pole"
+   ],
+   "Q_from_point_counts": "x^4+x^3+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+1"
+  },
+  {
+   "p": 13,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 4,
+    "14[0]": 4,
+    "15[0]": 1,
+    "7[0]": 2,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 7": 1
+   },
+   "irregular_fibres": [],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+1"
+  },
+  {
+   "p": 17,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 5,
+    "14[0]": 1,
+    "15[0]": 2,
+    "23[0]": 1,
+    "5A": 2,
+    "6A": 2,
+    "7[0]": 1,
+    "7[1]": 2,
+    "8A": 1,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 5: 14[0], node 28 candidates, best wrong one agrees to p^2, M = 22",
+    "x = 10: 6A, pole",
+    "x = inf: 6A, pole"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+1"
+  },
+  {
+   "p": 19,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 4,
+    "14[0]": 2,
+    "14[1]": 2,
+    "15[0]": 2,
+    "15[1]": 1,
+    "23[1]": 1,
+    "5A": 1,
+    "6A": 1,
+    "7[0]": 1,
+    "8A": 4,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 3: 8A, pole",
+    "x = 9: 8A, pole",
+    "x = 14: 5A, pole",
+    "x = 15: 11AB, pole"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+1"
+  },
+  {
+   "p": 29,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 8,
+    "14[1]": 2,
+    "15[0]": 1,
+    "23[0]": 1,
+    "23[1]": 3,
+    "5A": 2,
+    "6A": 2,
+    "7[0]": 5,
+    "7[1]": 1,
+    "8A": 2,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 10: 5A, node",
+    "x = 23: 8A, node",
+    "x = 26: 7[1], pole 588 candidates, best wrong one agrees to p^6, M = 20"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^2+x+1"
+  },
+  {
+   "p": 31,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 5,
+    "14[0]": 3,
+    "14[1]": 2,
+    "15[0]": 2,
+    "23[0]": 2,
+    "23[1]": 2,
+    "4A": 1,
+    "5A": 2,
+    "6A": 4,
+    "7[0]": 3,
+    "7[1]": 1,
+    "8A": 2,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [],
+   "Q_from_point_counts": "x^4+x^3+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x+1"
+  },
+  {
+   "p": 37,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 5,
+    "14[0]": 3,
+    "14[1]": 5,
+    "15[0]": 3,
+    "15[1]": 1,
+    "23[0]": 3,
+    "3A": 2,
+    "4A": 1,
+    "5A": 1,
+    "6A": 1,
+    "7[0]": 4,
+    "7[1]": 2,
+    "8A": 6,
+    "branch 0: 1 1 1 2 2": 1
+   },
+   "irregular_fibres": [
+    "x = 6: 7[0], pole 588 candidates, best wrong one agrees to p^5, M = 20",
+    "x = 22: 8A, pole",
+    "x = 33: 14[1], node 28 candidates, best wrong one agrees to p^2, M = 22"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^2+x+1"
+  },
+  {
+   "p": 41,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 5,
+    "14[0]": 2,
+    "14[1]": 3,
+    "15[0]": 1,
+    "15[1]": 7,
+    "23[0]": 2,
+    "23[1]": 2,
+    "4A": 3,
+    "5A": 2,
+    "6A": 2,
+    "7[0]": 2,
+    "7[1]": 5,
+    "8A": 3,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 7": 1
+   },
+   "irregular_fibres": [
+    "x = 4: 4A, pole",
+    "x = 19: 7[1], pole 588 candidates, best wrong one agrees to p^5, M = 20"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x+1"
+  },
+  {
+   "p": 43,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 15,
+    "14[0]": 1,
+    "14[1]": 2,
+    "15[0]": 1,
+    "15[1]": 3,
+    "23[0]": 1,
+    "23[1]": 3,
+    "5A": 3,
+    "6A": 2,
+    "7[0]": 3,
+    "7[1]": 2,
+    "8A": 7,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 5: 7[0], node 588 candidates, best wrong one agrees to p^1, M = 22",
+    "x = 18: 5A, node",
+    "x = 21: 7[0], pole 588 candidates, best wrong one agrees to p^5, M = 20",
+    "x = 30: 11AB, pole"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x+1"
+  },
+  {
+   "p": 47,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 7,
+    "14[0]": 5,
+    "14[1]": 4,
+    "15[0]": 3,
+    "15[1]": 4,
+    "23[0]": 3,
+    "23[1]": 1,
+    "2A": 1,
+    "4A": 2,
+    "5A": 2,
+    "6A": 4,
+    "7[0]": 2,
+    "7[1]": 3,
+    "8A": 4,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 7": 1
+   },
+   "irregular_fibres": [
+    "x = 13: 4A, node",
+    "x = 45: 7[1], node 588 candidates, best wrong one agrees to p^1, M = 22"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^2+x+1"
+  },
+  {
+   "p": 53,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 7,
+    "14[0]": 2,
+    "14[1]": 5,
+    "15[0]": 3,
+    "15[1]": 8,
+    "23[0]": 4,
+    "23[1]": 1,
+    "4A": 3,
+    "5A": 3,
+    "6A": 2,
+    "7[0]": 3,
+    "7[1]": 6,
+    "8A": 6,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 34: 5A, pole",
+    "x = inf: 8A, pole"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x+1"
+  },
+  {
+   "p": 59,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 11,
+    "14[0]": 4,
+    "14[1]": 2,
+    "15[0]": 5,
+    "15[1]": 3,
+    "23[0]": 3,
+    "3A": 1,
+    "4A": 2,
+    "5A": 7,
+    "6A": 5,
+    "7[0]": 4,
+    "7[1]": 3,
+    "8A": 7,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 19: 7[1], pole 588 candidates, best wrong one agrees to p^6, M = 20",
+    "x = 36: 5A, node",
+    "x = 49: 5A, node"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+x+1"
+  },
+  {
+   "p": 61,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 12,
+    "14[0]": 5,
+    "14[1]": 3,
+    "15[0]": 8,
+    "15[1]": 4,
+    "23[0]": 2,
+    "23[1]": 1,
+    "3A": 1,
+    "4A": 2,
+    "5A": 4,
+    "6A": 6,
+    "7[0]": 3,
+    "7[1]": 4,
+    "8A": 6,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 12: 5A, node",
+    "x = 40: 7[0], pole 588 candidates, best wrong one agrees to p^5, M = 20",
+    "x = 52: 7[0], pole 588 candidates, best wrong one agrees to p^5, M = 20",
+    "x = 55: 4A, node",
+    "x = inf: 5A, node"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x+1"
+  },
+  {
+   "p": 67,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 10,
+    "14[0]": 3,
+    "14[1]": 7,
+    "15[0]": 1,
+    "15[1]": 4,
+    "23[0]": 2,
+    "23[1]": 3,
+    "4A": 4,
+    "5A": 4,
+    "6A": 5,
+    "7[0]": 6,
+    "7[1]": 8,
+    "8A": 10,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 42: 14[0], node 28 candidates, best wrong one agrees to p^1, M = 22",
+    "x = 58: 14[0], node 28 candidates, best wrong one agrees to p^1, M = 22"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+x+1"
+  },
+  {
+   "p": 71,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 9,
+    "14[0]": 8,
+    "14[1]": 4,
+    "15[0]": 9,
+    "15[1]": 6,
+    "23[0]": 1,
+    "23[1]": 2,
+    "4A": 1,
+    "5A": 7,
+    "6A": 2,
+    "7[0]": 4,
+    "7[1]": 6,
+    "8A": 10,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 29: 5A, node",
+    "x = 33: 7[1], node 588 candidates, best wrong one agrees to p^1, M = 22",
+    "x = 62: 7[0], pole 588 candidates, best wrong one agrees to p^5, M = 20",
+    "x = inf: 7[1], node 588 candidates, best wrong one agrees to p^1, M = 22"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+x+1"
+  },
+  {
+   "p": 73,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 8,
+    "14[0]": 4,
+    "14[1]": 6,
+    "15[0]": 4,
+    "15[1]": 4,
+    "23[0]": 5,
+    "23[1]": 3,
+    "4A": 6,
+    "5A": 4,
+    "6A": 5,
+    "7[0]": 8,
+    "7[1]": 5,
+    "8A": 9,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 13: 4A, pole",
+    "x = 41: 4A, node"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+1"
+  },
+  {
+   "p": 79,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 18,
+    "14[0]": 7,
+    "14[1]": 8,
+    "15[0]": 5,
+    "15[1]": 4,
+    "23[0]": 1,
+    "23[1]": 2,
+    "4A": 3,
+    "5A": 3,
+    "6A": 13,
+    "7[0]": 5,
+    "7[1]": 5,
+    "8A": 5,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 31: 7[0], node 588 candidates, best wrong one agrees to p^1, M = 22",
+    "x = 40: 6A, node"
+   ],
+   "Q_from_point_counts": "x^4+x^3+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x+1"
+  },
+  {
+   "p": 83,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 15,
+    "14[0]": 5,
+    "14[1]": 6,
+    "15[0]": 8,
+    "15[1]": 7,
+    "23[0]": 3,
+    "23[1]": 1,
+    "4A": 3,
+    "5A": 8,
+    "6A": 5,
+    "7[0]": 9,
+    "7[1]": 6,
+    "8A": 7,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 2: 4A, node",
+    "x = 6: 8A, pole",
+    "x = 50: 11AB, pole"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^2+x+1"
+  },
+  {
+   "p": 89,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 11,
+    "14[0]": 3,
+    "14[1]": 9,
+    "15[0]": 4,
+    "15[1]": 5,
+    "23[0]": 4,
+    "23[1]": 5,
+    "3A": 1,
+    "4A": 5,
+    "5A": 8,
+    "6A": 7,
+    "7[0]": 8,
+    "7[1]": 4,
+    "8A": 15,
+    "branch 0: 1 1 1 2 2": 1
+   },
+   "irregular_fibres": [
+    "x = 13: 6A, pole",
+    "x = 55: 4A, pole",
+    "x = 57: 8A, pole",
+    "x = 73: 5A, pole"
+   ],
+   "Q_from_point_counts": "x^4+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+1"
+  },
+  {
+   "p": 97,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 15,
+    "14[0]": 6,
+    "14[1]": 9,
+    "15[0]": 5,
+    "15[1]": 11,
+    "23[0]": 6,
+    "23[1]": 2,
+    "3A": 2,
+    "4A": 3,
+    "5A": 6,
+    "6A": 10,
+    "7[0]": 6,
+    "7[1]": 10,
+    "8A": 6,
+    "branch 0: 7": 1
+   },
+   "irregular_fibres": [
+    "x = 88: 3A, pole"
+   ],
+   "Q_from_point_counts": "x^4+x^3+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x+1"
+  },
+  {
+   "p": 101,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 15,
+    "14[0]": 5,
+    "14[1]": 6,
+    "15[0]": 7,
+    "15[1]": 6,
+    "23[0]": 6,
+    "23[1]": 3,
+    "4A": 5,
+    "5A": 10,
+    "6A": 7,
+    "7[0]": 5,
+    "7[1]": 10,
+    "8A": 14,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 3: 8A, node",
+    "x = 85: 7[1], node 588 candidates, best wrong one agrees to p^1, M = 22"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x+1"
+  },
+  {
+   "p": 103,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 18,
+    "14[0]": 11,
+    "14[1]": 5,
+    "15[0]": 8,
+    "15[1]": 10,
+    "23[0]": 5,
+    "23[1]": 6,
+    "4A": 8,
+    "5A": 4,
+    "6A": 2,
+    "7[0]": 7,
+    "7[1]": 6,
+    "8A": 13,
+    "branch 0: 1 2 4": 1
+   },
+   "irregular_fibres": [
+    "x = 99: 14[0], node 28 candidates, best wrong one agrees to p^1, M = 22"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x+1"
+  },
+  {
+   "p": 107,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 21,
+    "14[0]": 7,
+    "14[1]": 6,
+    "15[0]": 2,
+    "15[1]": 7,
+    "23[0]": 5,
+    "23[1]": 7,
+    "4A": 2,
+    "5A": 10,
+    "6A": 8,
+    "7[0]": 11,
+    "7[1]": 7,
+    "8A": 14,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 23: 5A, node"
+   ],
+   "Q_from_point_counts": "x^4+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+1"
+  },
+  {
+   "p": 109,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 19,
+    "14[0]": 6,
+    "14[1]": 9,
+    "15[0]": 8,
+    "15[1]": 11,
+    "23[0]": 5,
+    "23[1]": 4,
+    "4A": 3,
+    "5A": 4,
+    "6A": 9,
+    "7[0]": 9,
+    "7[1]": 12,
+    "8A": 10,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 12: 5A, pole",
+    "x = 74: 8A, pole",
+    "x = 83: 7[1], pole 588 candidates, best wrong one agrees to p^5, M = 20",
+    "x = 102: 11AB, pole"
+   ],
+   "Q_from_point_counts": "x^4+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+1"
+  },
+  {
+   "p": 113,
+   "trace_of_inverse_Frobenius_on_W": 1,
+   "fibres": {
+    "11AB": 26,
+    "14[0]": 7,
+    "14[1]": 6,
+    "15[0]": 9,
+    "15[1]": 4,
+    "23[0]": 3,
+    "23[1]": 2,
+    "3A": 1,
+    "4A": 3,
+    "5A": 6,
+    "6A": 7,
+    "7[0]": 12,
+    "7[1]": 11,
+    "8A": 16,
+    "branch 0: 1 3 3": 1
+   },
+   "irregular_fibres": [
+    "x = 56: 7[1], node 588 candidates, best wrong one agrees to p^1, M = 22",
+    "x = 100: 4A, node"
+   ],
+   "Q_from_point_counts": "x^4+x^3+x+1",
+   "kind": "check",
+   "agrees": true,
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x+1"
+  },
+  {
+   "p": 127,
+   "trace_of_inverse_Frobenius_on_W": 0,
+   "fibres": {
+    "11AB": 24,
+    "14[0]": 9,
+    "14[1]": 10,
+    "15[0]": 10,
+    "15[1]": 8,
+    "23[0]": 5,
+    "23[1]": 5,
+    "4A": 3,
+    "5A": 11,
+    "6A": 11,
+    "7[0]": 7,
+    "7[1]": 5,
+    "8A": 17,
+    "branch +-sqrt(-23)": 2,
+    "branch 0: 1 1 1 2 2": 1
+   },
+   "irregular_fibres": [],
+   "Q_from_point_counts": "x^4+x^3+x^2+1",
+   "kind": "decides",
+   "charpoly_of_Frobenius_on_W": "x^4+x^3+x^2+1"
+  }
+ ]
+}
