@@ -1,0 +1,1007 @@
+% Shtukas over Spec Z: an introduction to the "absolute shtuka"
+%
+% Tested with pdflatex and xelatex; the fontspec branch is also meant for
+% lualatex. Run three times so the table of contents and references settle.
+% The single Cyrillic word in the text is typeset when Cyrillic fonts are
+% available (T2A fonts under pdflatex, a Cyrillic system font under
+% xelatex/lualatex) and falls back to a transliteration when they are not.
+
+\documentclass[11pt,a4paper]{article}
+
+% =====engine-dependent font setup =====
+\usepackage{iftex}
+\newif\ifcyrillicok
+\ifPDFTeX
+  \IfFileExists{t2aenc.def}{%
+    \usepackage[T2A,T1]{fontenc}\cyrillicoktrue
+  }{%
+    \usepackage[T1]{fontenc}\cyrillicokfalse
+  }
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+  \newcommand{\cyrtext}[1]{{\fontencoding{T2A}\selectfont #1}}
+\else
+  \usepackage{fontspec}
+  \cyrillicokfalse
+  \IfFontExistsTF{CMU Serif}{%
+    \newfontfamily\cyrfont{CMU Serif}\cyrillicoktrue
+  }{\IfFontExistsTF{DejaVu Serif}{%
+    \newfontfamily\cyrfont[Scale=MatchLowercase]{DejaVu Serif}\cyrillicoktrue
+  }{\IfFontExistsTF{Times New Roman}{%
+    \newfontfamily\cyrfont[Scale=MatchLowercase]{Times New Roman}\cyrillicoktrue
+  }{}}}
+  \newcommand{\cyrtext}[1]{{\cyrfont #1}}
+\fi
+\ifcyrillicok
+  \newcommand{\shtukaru}{\cyrtext{штука}}
+\else
+  \newcommand{\shtukaru}{\emph{shtuka}}
+\fi
+
+% =====packages =====
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+            urlcolor=blue!45!black]{hyperref}
+\hypersetup{
+  pdftitle={Shtukas over Spec Z: an introduction to the absolute shtuka},
+  pdfauthor={John Janik, Ph.D.}
+}
+
+% =====theorem environments =====
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{expectation}[theorem]{Expectation}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% =====macros =====
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fun}{\mathbb{F}_1}
+\newcommand{\Adele}{\mathbb{A}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Zp}{\mathbb{Z}_p}
+\newcommand{\Ql}{\overline{\mathbb{Q}}_\ell}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\Gdual}{\widehat{G}}
+\newcommand{\Ainf}{A_{\mathrm{inf}}}
+\newcommand{\dtimes}{\mathbin{\dot{\times}}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spa}{Spa}
+\DeclareMathOperator{\Spd}{Spd}
+\DeclareMathOperator{\Spf}{Spf}
+\DeclareMathOperator{\Sht}{Sht}
+\DeclareMathOperator{\Bun}{Bun}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\id}{id}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Shtukas over \texorpdfstring{$\Spec\ZZ$}{Spec Z}\\[6pt]
+  \large An introduction to the ``absolute shtuka'' and the fields it would connect}
+\author{John Janik, Ph.D.}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Drinfeld's shtukas are the geometric objects behind every known proof of the
+global Langlands correspondence over function fields. Their expected
+counterpart over number fields, informally called the \emph{absolute shtuka},
+has no definition yet. This note explains what a shtuka is, what would have to
+exist for the construction to make sense over $\Spec\ZZ$, which parts of the
+picture have already been built (the $p$-adic and archimedean local theories),
+and how the hypothetical global object would tie together number theory, the
+theory of motives, the Riemann hypothesis, three-dimensional topology, homotopy
+theory, and four-dimensional gauge theory. Established results, conjectures and
+heuristics are kept apart and labelled as such.
+\end{abstract}
+
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+
+The Langlands program \cite{Lan70} predicts a correspondence between two kinds
+of data attached to a global field $F$ and a reductive group $G$ over $F$. On
+one side are automorphic representations of $G(\Adele_F)$. These are spectral
+data, built from joint eigenfunctions of Hecke operators on the adelic quotient
+$G(F)\backslash G(\Adele_F)$. On the other side are Langlands parameters. These
+are arithmetic data: homomorphisms from the absolute Galois group of $F$, or a
+refinement of it, to the Langlands dual group $\Gdual$.
+
+Global fields come in two families. A \emph{function field} is the field of
+rational functions on a curve $X$ over a finite field $\Fq$. A \emph{number
+field} is a finite extension of $\QQ$. For function fields the correspondence
+is a theorem in great generality: Drinfeld proved it for $\GL_2$
+\cite{Dri80,Dri87}, L.~Lafforgue for $\GL_n$ \cite{LLaf02}, and V.~Lafforgue
+constructed the automorphic-to-Galois direction for every reductive group
+\cite{VLaf18a}. All three proofs study the cohomology of one family of spaces,
+the moduli spaces of \emph{shtukas}.
+
+For number fields the correspondence is known only in special cases, and the
+geometric tools available there (Shimura varieties and locally symmetric
+spaces) capture only part of the structure that shtukas provide. The natural
+question is whether shtukas exist over number fields. Scholze has argued since
+his 2014 Berkeley lectures that they should
+\cite{SW20,Sch18,Sch23,Sch26}, and that the resulting theory would serve two
+purposes at once: a route to the Langlands correspondence over $\QQ$, and a
+concrete approximation to Grothendieck's theory of motives. At the time of
+writing nobody knows how to define the notion \cite[Introduction]{PR24}.
+
+\paragraph{Terminology.}
+The Russian word \shtukaru{} means ``thing'' or ``gadget''. Drinfeld's own name
+for the object was \emph{$F$-sheaf}, with $F$ for Frobenius \cite{Dri87}, and
+the French literature writes \emph{chtouca}. The adjective ``absolute'' comes
+from the vocabulary of geometry over the field with one element, where
+$\Spec\Fun$ is called the absolute point \cite{Man95}. The phrase ``absolute
+shtuka'' is informal. Published sources speak of ``shtukas for $\Spec\ZZ$''
+\cite[\S 9]{Sch18} or of shtukas in the number field case \cite{Cla26}.
+
+\paragraph{How to read the labels.}
+Definitions and theorems below are established mathematics. An
+\emph{Expectation} is a conjectural property that a correct definition is
+expected to have. A \emph{Heuristic} is an analogy that guides the search and
+carries no proof.
+
+% =====================================================================
+\section{The analogy between number fields and function fields}\label{sec:rosetta}
+
+In a letter written to his sister in 1940, Weil described his work as the
+decipherment of a text in three columns \cite{Wei40}: number fields, function
+fields of curves over finite fields, and Riemann surfaces. A statement in one
+column suggests a statement in the next, and the middle column is the one in
+which geometric proofs of arithmetic statements are possible. Weil's own proof
+of the Riemann hypothesis for curves over finite fields \cite{Wei48} is the
+first example, and the Langlands correspondence for function fields is the
+most developed one.
+
+Table~\ref{tab:dictionary} lists the entries of the dictionary that matter for
+this note. The gaps in the right-hand column are the subject of
+Section~\ref{sec:absolute}.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\textwidth}
+                   >{\raggedright\arraybackslash}p{0.33\textwidth}
+                   >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+\toprule
+Function field $F=\Fq(X)$ & Number field $\QQ$ & Status over $\QQ$\\
+\midrule
+Projective curve $X$ over $\Fq$ & $\Spec\ZZ$ together with a place at infinity & Arakelov geometry\\
+Base $\Spec\Fq$ & ``$\Spec\Fun$'' & hypothetical\\
+Surface $X\times_{\Fq}X$ & ``$\Spec\ZZ\times_{\Fun}\Spec\ZZ$'' & missing\\
+Frobenius, a $\ZZ$-action & a flow, an $\RR$-action & conjectural \cite{Den98}\\
+Closed point $x$, weight $\deg x$ & prime $p$, weight $\log p$ & classical\\
+Shtukas \cite{Dri87} & absolute shtukas & undefined\\
+Local shtukas at $x$ & $p$-adic shtukas; twistor structures at $\infty$ & exist \cite{SW20,FS21,Sch24}\\
+Drinfeld modular varieties & Shimura varieties & exist for special $G$\\
+Drinfeld modules, $t$-motives \cite{And86} & abelian varieties, motives & partly conjectural\\
+Riemann hypothesis \cite{Wei48} & Riemann hypothesis & open\\
+Global Langlands \cite{LLaf02,VLaf18a} & global Langlands & open in general\\
+\bottomrule
+\end{tabular}
+\caption{The function field and number field columns of Weil's dictionary.}
+\label{tab:dictionary}
+\end{table}
+
+% =====================================================================
+\section{Shtukas over a curve}\label{sec:shtukas}
+
+Throughout this section $X$ is a smooth, projective, geometrically connected
+curve over $\Fq$ with function field $F$. For an $\Fq$-scheme $S$, the
+Frobenius $\Frob_S\colon S\to S$ is the identity on points and raises functions
+to the $q$-th power.
+
+\subsection{The definition}
+
+\begin{definition}[Drinfeld]\label{def:shtuka}
+Let $S$ be a scheme over $\Fq$ and let $x_1,\dots,x_r\colon S\to X$ be
+morphisms. A \emph{shtuka of rank $n$ over $S$ with legs $x_1,\dots,x_r$} is a
+pair $(\cE,\varphi)$ in which $\cE$ is a vector bundle of rank $n$ on
+$X\times_{\Fq}S$ and $\varphi$ is an isomorphism
+\[
+  \varphi\colon (\id_X\times\Frob_S)^*\cE\big|_U
+  \;\xrightarrow{\ \sim\ }\; \cE\big|_U,
+  \qquad U=(X\times_{\Fq}S)\setminus\bigcup_{i=1}^r\Gamma_{x_i},
+\]
+where $\Gamma_{x_i}\subset X\times_{\Fq}S$ is the graph of $x_i$. The map
+$\varphi$ is required to be meromorphic along the graphs, and one usually
+bounds the order of its poles there.
+\end{definition}
+
+For a reductive group $G$ one replaces the vector bundle by a $G$-torsor. For a
+finite set $I$, the moduli stack of $G$-shtukas with legs indexed by $I$ is
+written $\Sht_{G,I}$, and remembering the legs gives a map
+$\Sht_{G,I}\to X^I$. Goss gives a two-page first account \cite{Gos03}, and
+\cite{Lau97} is a longer introduction.
+
+In words, $\cE$ is a bundle on the curve that depends on a parameter $s\in S$,
+and the shtuka structure identifies $\cE$ with its own Frobenius twist in the
+parameter direction, away from the legs. Two features of the definition
+matter for everything that follows. The first is the product $X\times_{\Fq}S$,
+formed over a base field that is much smaller than the curve. The second is
+the \emph{partial Frobenius} $\id_X\times\Frob_S$, which acts on one factor of
+that product only.
+
+\subsection{No legs: automorphic forms}
+
+When $r=0$ the map $\varphi$ is an isomorphism everywhere, which is a descent
+datum from $S$ to $\Fq$. The stack $\Sht_{G,\emptyset}$ is therefore the
+discrete groupoid $\Bun_G(\Fq)$ of $G$-bundles on $X$. For split $G$, Weil's
+uniformization identifies it with the adelic double quotient
+\[
+  \Bun_G(\Fq)\;=\;G(F)\backslash G(\Adele_F)/G(\cO),
+  \qquad \cO=\prod_{x}\cO_x .
+\]
+Functions on the moduli space of shtukas with no legs are thus the unramified
+automorphic forms. The automorphic side of the Langlands correspondence is the
+zero-leg case of the theory.
+
+\subsection{Legs: Galois representations}
+
+The geometric Satake equivalence attaches to each representation $W$ of
+$\Gdual^I$ a bound on the poles of $\varphi$ and a sheaf on $\Sht_{G,I}$.
+Compactly supported cohomology along the fibres of $\Sht_{G,I}\to X^I$, after
+isolating the Hecke-finite part in middle degree, gives $\Ql$-vector spaces
+$H_{I,W}$ with the following structure \cite{VLaf18a,VLaf18b}.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+\item The Hecke algebra acts on $H_{I,W}$, and $H_{\emptyset,\mathbf{1}}$ is
+  the space of cuspidal automorphic forms.
+\item The group $\Gal(\overline F/F)^I$ acts on $H_{I,W}$, with one copy of the
+  Galois group for each leg. This uses the partial Frobenius maps and
+  \emph{Drinfeld's lemma}: a local system on $X^I$ equipped with compatible
+  partial Frobenius structures is the same thing as a representation of
+  $\pi_1(X)^I$.
+\item The spaces $H_{I,W}$ are functorial in $W$, and they satisfy
+  \emph{fusion}: when all legs are brought together along the diagonal
+  $X\subset X^I$, the space $H_{I,W}$ becomes $H_{\{*\},W^\Delta}$, where
+  $W^\Delta$ is $W$ restricted to the diagonal copy of $\Gdual$.
+\end{enumerate}
+
+Let $x\in W$ and $\xi\in W^*$ be invariant under the diagonal $\Gdual$, and let
+$\gamma=(\gamma_i)_{i\in I}\in\Gal(\overline F/F)^I$. The \emph{excursion
+operator} is the composite
+\[
+  S_{I,f,\gamma}\colon\quad
+  H_{\emptyset,\mathbf{1}}
+  \xrightarrow{\ \text{create }x\ } H_{I,W}
+  \xrightarrow{\ \ \gamma\ \ } H_{I,W}
+  \xrightarrow{\ \text{annihilate }\xi\ } H_{\emptyset,\mathbf{1}},
+\]
+where the outer maps use functoriality and fusion. It depends only on the
+function $f(g)=\langle\xi,g\cdot x\rangle$ on $\Gdual^I$, which is invariant
+under left and right translation by the diagonal $\Gdual$.
+
+\begin{theorem}[V.~Lafforgue \cite{VLaf18a}]\label{thm:vlaf}
+Let $G$ be a split reductive group over $F$. The excursion operators commute
+with one another and with the Hecke operators. The commutative algebra they
+generate acts on the space of cuspidal automorphic forms of a fixed level, and
+each of its characters $\nu$ determines a unique conjugacy class of semisimple
+continuous homomorphisms $\sigma\colon\Gal(\overline F/F)\to\Gdual(\Ql)$ with
+\[
+  \nu(S_{I,f,\gamma}) \;=\; f\bigl((\sigma(\gamma_i))_{i\in I}\bigr)
+  \quad\text{for all } I,\ f,\ \gamma .
+\]
+The space of cusp forms decomposes accordingly as a direct sum indexed by such
+parameters $\sigma$, compatibly with the Satake isomorphism at unramified
+places.
+\end{theorem}
+
+\begin{remark}
+The recipe reads: create a set of legs at a common point, carry them around
+loops $\gamma_i$ in the curve, and annihilate them. ``Creation'' and
+``annihilation'' are V.~Lafforgue's own terms. Section~\ref{sec:physics}
+explains why the recipe resembles a correlation function of line operators in
+a gauge theory.
+\end{remark}
+
+\subsection{What the proofs need}
+
+For $\GL_n$, L.~Lafforgue proved the full correspondence, including the
+Ramanujan--Petersson conjecture for cuspidal automorphic representations
+\cite{LLaf02}. Beyond the correspondence itself, moduli of shtukas with many
+legs carry arithmetic information that has no known home over number fields:
+Yun and Zhang express the $r$-th central derivative of an $L$-function as an
+intersection number on a moduli space of shtukas with $r$ legs \cite{YZ17}.
+Over number fields only the cases $r=0$ and $r=1$ of such formulas are
+available.
+
+Three ingredients carry all of these arguments:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item a product $X\times S$ in which legs move independently;
+\item a partial Frobenius acting on one factor;
+\item a cohomology theory for the moduli spaces, with a Satake equivalence and
+  fusion.
+\end{enumerate}
+Each of them fails for number fields as it stands.
+
+% =====================================================================
+\section{The absolute problem}\label{sec:absolute}
+
+\subsection{The missing product}
+
+In the category of schemes $\Spec\ZZ$ is the final object, so its product with
+itself is $\Spec\ZZ$ again: $\ZZ\otimes_{\ZZ}\ZZ=\ZZ$. Two legs on $\Spec\ZZ$
+cannot move independently, and Drinfeld's lemma has nothing to act on. A curve
+over $\Fq$ behaves differently because $\Fq$ is far smaller than $F$: the
+product $X\times_{\Fq}X$ is a surface, and $F\otimes_{\Fq}F$ is far from being
+a field.
+
+The proposed remedy is a base that lies below $\Spec\ZZ$. Tits observed in 1957
+that formulas for Chevalley groups over $\Fq$ have meaningful limits as
+$q\to 1$ and suggested a ``field of characteristic one'' \cite{Tit57}. Manin
+proposed that $\Spec\ZZ$ should be a curve over this field $\Fun$ and that the
+surface $\Spec\ZZ\times_{\Fun}\Spec\ZZ$ should support an analogue of Weil's
+proof of the Riemann hypothesis \cite{Man95}. Several rigorous theories of
+$\Fun$-geometry now exist, including those of Soul\'e \cite{Sou04}, Borger
+\cite{Bor09}, and Connes and Consani \cite{CC16,CC24}; Lorscheid's survey
+compares them \cite{Lor18}. None of them is known to produce a product with the
+properties that the shtuka construction requires.
+
+\subsection{The missing Frobenius}
+
+Every scheme over $\Fq$ carries a canonical endomorphism. A scheme of
+characteristic zero carries none. Two substitutes have been proposed. Borger
+treats a commuting family of Frobenius lifts, one for each prime, as descent
+data from $\ZZ$ to $\Fun$ \cite{Bor09}. Deninger replaces the discrete
+Frobenius by a continuous flow on a space of dimension three, in which each
+prime $p$ appears as a closed orbit of length $\log p$ \cite{Den98}. The local
+theory of Section~\ref{sec:exists} supplies a third answer, valid one prime at
+a time: pass to characteristic $p$ by tilting, where Frobenius exists.
+
+\subsection{The place at infinity}
+
+The curve $X$ is projective, and $\Spec\ZZ$ is the analogue of an affine curve.
+The missing point is the archimedean place, and its contribution appears in the
+product formula, in the Gamma factors of completed $L$-functions, and in
+Arakelov geometry. A global definition must therefore produce Hodge-theoretic
+data at infinity alongside Frobenius-theoretic data at each prime.
+
+\subsection{A specification}
+
+No definition exists, but the function field theory and the local theories
+constrain what a definition has to deliver.
+
+\begin{expectation}[Desiderata for absolute shtukas]\label{exp:spec}
+There should be a notion of $G$-shtuka over $\Spec\ZZ$ with legs indexed by a
+finite set $I$, and moduli spaces $\Sht_{G,I}$, with these properties.
+\begin{enumerate}[label=(A\arabic*),leftmargin=2.8em]
+\item \emph{Zero legs.} $\Sht_{G,\emptyset}$ recovers the adelic quotient
+  $G(\QQ)\backslash G(\Adele_\QQ)/K$, whose functions are automorphic forms.
+\item \emph{Legs.} There is a space of legs, a version of $\Spec\ZZ$ taken
+  relative to the absolute base, whose fundamental group is a form of the Weil
+  group of $\QQ$, and a Drinfeld lemma for its powers.
+\item \emph{Cohomology.} The moduli spaces have a cohomology theory with a
+  Satake equivalence and fusion, so that excursion operators can be defined.
+\item \emph{Localization.} Completing at a prime $p$ gives Scholze's $p$-adic
+  shtukas; completing at infinity gives twistor or Hodge structures.
+\item \emph{Shimura varieties.} For a Shimura datum, the moduli space with one
+  leg and a minuscule bound is the corresponding Shimura variety.
+\item \emph{Motives.} The cohomology of a smooth projective variety over $\QQ$
+  is a shtuka over $\Spec\ZZ$, and its classical realizations (Betti, de Rham,
+  $\ell$-adic, crystalline) are specializations of that shtuka.
+\end{enumerate}
+\end{expectation}
+
+Scholze notes that the search for $\Spec\ZZ\times\Spec\ZZ$ appears closely
+related to realizing $\Gal(\overline{\QQ}/\QQ)$ as a geometric fundamental
+group \cite[\S 6]{Sch18}, which is the content of (A2).
+
+% =====================================================================
+\section{What exists: the local theories}\label{sec:exists}
+
+\subsection{The \texorpdfstring{$p$}{p}-adic place}
+
+A perfectoid field such as the completion $K$ of $\Qp(p^{1/p^\infty})$ has a
+\emph{tilt} $K^\flat$, here the completion of $\Fp((t))(t^{1/p^\infty})$, which
+has characteristic $p$ and the same absolute Galois group. Scholze's theory of
+perfectoid spaces extends this to an equivalence between geometry over $K$ and
+geometry over $K^\flat$ \cite{Sch12}. A space $S$ of characteristic $p$ has
+many \emph{untilts}, and this is the source of the extra room that the global
+theory lacks.
+
+Let $S$ be a perfectoid space of characteristic $p$. There is an adic space
+$S\dtimes\Spa\Zp$ that plays the role of the product of $S$ with $\Spa\Zp$. For
+$S=\Spa(R,R^+)$ it is an open subspace of the adic spectrum of the Witt
+vectors $W(R^+)$, and the Witt vector Frobenius gives it a partial Frobenius. Untilts
+of $S$ correspond to Cartier divisors of degree one on this space.
+
+\begin{definition}[Scholze {\cite[Lecture 11]{SW20}}]\label{def:padic}
+A \emph{mixed-characteristic shtuka of rank $n$ over $S$ with legs at untilts
+$S_1^\sharp,\dots,S_r^\sharp$} is a vector bundle $\cE$ of rank $n$ on
+$S\dtimes\Spa\Zp$ with an isomorphism $\Frob_S^*\cE\cong\cE$ away from the
+divisors $S_i^\sharp$, meromorphic along them.
+\end{definition}
+
+Definition~\ref{def:padic} is Definition~\ref{def:shtuka} with the curve $X$
+replaced by $\Spa\Zp$. The three ingredients of Section~\ref{sec:shtukas} are
+all present.
+\begin{itemize}[leftmargin=1.6em]
+\item \emph{Product.} The \emph{diamond} $\Spd\Qp$ is the functor sending $S$
+  to the set of its untilts over $\Qp$. The product $\Spd\Qp\times\Spd\Qp$ is a
+  nontrivial object: it is the quotient of a punctured perfectoid open disc by
+  $\Zp^\times$ \cite[\S 6]{Sch18}. Scholze remarks there that products of the
+  form $\Spec\Qp\times_{\Spec\Fun}\Spec\Qp$, which do not exist as schemes,
+  acquire a meaning in this way. Weinstein's theorem that
+  $\Gal(\overline{\QQ}_p/\Qp)$ is the \'etale fundamental group of a closely
+  related quotient, defined over an algebraically closed field, is the
+  earliest published form of the idea \cite{Wei17}.
+\item \emph{Frobenius.} It is the Frobenius of $S$, available because $S$ has
+  characteristic $p$.
+\item \emph{Cohomology.} Scholze's \'etale cohomology of diamonds, with a
+  geometric Satake equivalence proved by Fargues and Scholze \cite{FS21}.
+\end{itemize}
+
+The quotient of $S\dtimes\Spa\Qp$ by Frobenius is the \emph{Fargues--Fontaine
+curve} $X_S$ \cite{FF18}. For a geometric point $S$ it behaves like a compact
+Riemann surface: vector bundles on it have degrees and Harder--Narasimhan
+filtrations, and its closed points are the untilts of $S$ up to Frobenius.
+Fargues proposed that the local Langlands correspondence for a $p$-adic group
+is a geometric Langlands correspondence on this curve.
+
+\begin{theorem}[Fargues--Scholze \cite{FS21}]
+Let $E$ be a nonarchimedean local field and $G$ a reductive group over $E$.
+Every irreducible smooth representation of $G(E)$ with $\ell$-adic
+coefficients, $\ell$ different from the residue characteristic, has a
+canonically attached semisimple $L$-parameter, constructed from excursion
+operators on the stack $\Bun_G$ of $G$-bundles on the Fargues--Fontaine curve.
+\end{theorem}
+
+This is V.~Lafforgue's method transplanted to a $p$-adic field. It shows that
+the shtuka formalism works for a field of characteristic zero once a suitable
+product and Frobenius are available.
+
+\subsection{The real place}
+
+The analogue of the Fargues--Fontaine curve for $\RR$ is the \emph{twistor
+line} $\widetilde{\PP}^1_{\RR}$: the real conic $x^2+y^2+z^2=0$, or
+equivalently $\PP^1_{\CC}$ with the antiholomorphic involution
+$z\mapsto -1/\bar z$. Simpson showed that Hodge structures can be encoded as
+equivariant vector bundles on this curve, a pure structure of weight $w$
+giving a bundle isomorphic to a sum of copies of $\cO(w)$ over $\CC$
+\cite{Sim97}. Scholze has proposed a formulation of the local Langlands
+correspondence for real groups as a geometric Langlands correspondence on the
+twistor line, using the theory of analytic stacks developed with Clausen
+\cite{Sch24}. With this, each place of $\QQ$ has a curve and a geometric form
+of local Langlands, which is what (A4) asks the global theory to interpolate.
+
+\subsection{Shimura varieties}
+
+Shimura varieties are the classical source of Galois representations attached
+to automorphic forms over number fields. In the shtuka picture they are
+expected to be the moduli spaces with a single leg and a minuscule bound, as
+in (A5). Pappas and
+Rapoport make part of this precise: they construct $p$-adic shtukas over
+Shimura varieties and use them to characterize integral models, following
+Scholze's suggestion that Shimura varieties be viewed as moduli of shtukas
+over $\ZZ$ \cite{PR24}. The limitation to one minuscule leg explains why
+Shimura varieties see only some groups and some automorphic representations.
+
+\subsection{Cohomology theories are shtukas}
+
+Let $C$ be a complete algebraically closed extension of $\Qp$, with ring of
+integers $\cO_C$, and let $\Ainf=W(\cO_{C^\flat})$.
+
+\begin{theorem}[Fargues; Bhatt--Morrow--Scholze \cite{SW20,BMS1}]
+Shtukas over $\Spa C^\flat$ with one leg at the untilt $C$ are equivalent to
+Breuil--Kisin--Fargues modules, which are finite free $\Ainf$-modules with a
+Frobenius defined away from one divisor. For a smooth proper formal scheme
+over $\cO_C$ there is a cohomology theory with values in $\Ainf$-modules,
+equipped with such a Frobenius, that specializes to \'etale, de Rham and
+crystalline cohomology.
+\end{theorem}
+
+Prismatic cohomology extends this result \cite{BS22}. In the function field
+column the corresponding statement is older: Anderson's $t$-motives, the
+function field counterpart of motives, are defined as modules with a
+Frobenius-semilinear operator, which is the kind of structure a shtuka carries
+\cite{And86}. This is the evidence behind (A6). Scholze describes the question
+of whether a universal cohomology theory arises from a shtuka relative to
+$\Spec\ZZ$ as a fruitful philosophy \cite[\S 9]{Sch18}.
+
+% =====================================================================
+\section{How the concept connects different fields}\label{sec:connections}
+
+\subsection{Number theory: reciprocity for all groups}
+
+Over number fields the Langlands correspondence is known for $\GL_1$ (class
+field theory), for many two-dimensional representations (modularity
+theorems), and for automorphic representations of $\GL_n$ over totally real
+and CM fields that satisfy algebraicity and regularity conditions at infinity.
+These conditions reflect the reach of Shimura varieties and locally symmetric
+spaces. A theory satisfying Expectation~\ref{exp:spec} is expected to let
+V.~Lafforgue's argument run for every reductive group over a number field,
+with no such condition.
+The full correspondence, with functoriality, would imply Artin's conjecture on
+the holomorphy of $L$-functions, the generalized Ramanujan conjecture, and
+Selberg's eigenvalue conjecture.
+
+\begin{heuristic}
+Number fields have automorphic forms, such as Maass forms, to which no
+$\ell$-adic Galois representation is attached. Langlands proposed a
+hypothetical group larger than the Galois group to parametrize them
+\cite{Lan79}. A theory of absolute shtukas that accounts for all automorphic
+forms would therefore need a cohomology theory other than $\ell$-adic
+cohomology, and the group appearing in (A2) would be this larger group.
+\end{heuristic}
+
+\subsection{Algebraic geometry: motives}
+
+Grothendieck's motives are meant to be the universal cohomology theory of
+algebraic varieties, and their construction depends on the standard
+conjectures, which remain open. Property (A6) offers a different route:
+an explicit linear-algebraic object, defined without the standard
+conjectures, that in practice behaves like the universal theory. Scholze states
+this aim directly, with motives as the expected examples of shtukas over
+number fields \cite[\S 1]{Sch18}, and describes the hoped-for theory as a
+cohomology theory close to the theory of motives \cite{Sch23}.
+
+\subsection{Analytic number theory: the Riemann hypothesis}
+
+Weil proved the Riemann hypothesis for a curve $C$ over $\Fq$ by intersection
+theory on the surface $C\times_{\Fq}C$, applying a positivity statement (the
+Castelnuovo--Severi inequality) to the graph of Frobenius \cite{Wei48};
+Deligne later treated varieties of any dimension \cite{Del74}. The number
+field version of that argument needs the surface
+$\Spec\ZZ\times_{\Fun}\Spec\ZZ$ and Frobenius correspondences on it
+\cite{Man95}. These are the first two missing ingredients of
+Section~\ref{sec:absolute}, so the absolute shtuka and the geometric approach
+to the Riemann hypothesis are obstructed at the same point.
+
+Several programs address that point. Deninger formulated the cohomological
+formalism that a proof would require, with zeta functions as regularized
+determinants of the generator of a flow \cite{Den98}. Connes expressed the
+explicit formulas of number theory as a trace formula on the adele class space
+\cite{Con99}, and with Consani built the arithmetic site and its successors as
+candidates for the underlying geometry \cite{CC16,CC24,CC26}.
+
+One caution applies. In the function field column the Langlands correspondence
+and the Riemann hypothesis are separate theorems that share a geometric
+setting. A definition of absolute shtukas would supply the setting. The
+positivity that Weil's argument uses would still have to be proved.
+
+\subsection{Topology: primes as knots}\label{sec:topology}
+
+Mazur observed that the \'etale cohomology of $\Spec\ZZ$ satisfies a duality of
+the kind that closed three-manifolds satisfy, and that each $\Spec\Fp$ sits
+inside it like a circle, since its fundamental group is the profinite
+completion of $\ZZ$ \cite{Maz73}. This is the origin of arithmetic topology, in
+which primes correspond to knots and the Legendre symbol to a linking number
+\cite{Mor12}. Deninger's flow refines the picture: the three-manifold carries a
+one-dimensional foliation whose closed orbits are the primes \cite{Den98}.
+Scholze's 2023 lecture takes both observations as its starting point and
+relates the $p$-adic and real parts of the picture to the Fargues--Fontaine
+curve and the twistor line \cite{Sch23}.
+
+\begin{heuristic}\label{heur:fibration}
+A curve $X$ over $\Fq$ is a three-manifold fibred over a circle. The fibre is
+the surface $X\otimes\overline{\FF}_q$, the circle is $\Spec\Fq$, and the
+monodromy is Frobenius. The scheme $\Spec\ZZ$ is a three-manifold with a flow
+and with no such fibration, since the orbit lengths $\log p$ are
+incommensurable. The absolute base $\Spec\Fun$ is the missing circle.
+\end{heuristic}
+
+\subsection{Homotopy theory: the sphere spectrum}
+
+In stable homotopy theory the initial ring is the sphere spectrum $\Sph$, and
+$\ZZ$ is an algebra over it. This gives a rigorous sense in which a base lies
+below $\Spec\ZZ$. Connes and Consani advocate $\Sph$, in the concrete form of
+Segal's $\Gamma$-sets, as the incarnation of $\Fun$, and describe $\ZZ$ as
+generated over it by one variable $X$ subject to $1+1=X+X^2$ \cite{CC24}.
+Topological Hochschild homology is Hochschild homology computed over $\Sph$,
+and plays the role of differential forms relative to the absolute base. Two
+theorems give this viewpoint real content. Bhatt, Morrow and Scholze recover
+the $\Ainf$-valued cohomology of Section~\ref{sec:exists} from topological
+Hochschild homology \cite{BMS2}. Hesselholt shows that periodic topological
+cyclic homology realizes Deninger's conjectural cohomology for smooth proper
+varieties over finite fields \cite{Hes18}.
+
+Clausen's recent analysis isolates what the shtuka formalism needs from this
+side \cite{Cla26}: an object in the role of $\Omega^1_{\QQ/\Fun}$, an exotic
+line bundle on $\Spec\QQ$ that supplies the twists along the legs, as
+$\Omega^1_{F/\Fq}$ does for function fields. Only its $p$-adic completion has a
+known meaning, which goes back to Faltings's question about an arithmetic
+Kodaira--Spencer class \cite{Fal99}. Clausen constructs a condensed object
+attached to $\QQ$ that is large enough to hold the expected first Chern class
+of this line bundle, with the twistor line contributing the invariant at
+infinity, and states that this does not yet define the line bundle itself.
+
+\subsection{Mathematical physics: gauge theory in four dimensions}\label{sec:physics}
+
+\paragraph{Geometric Langlands as a duality.}
+Kapustin and Witten derived the geometric Langlands correspondence for a
+complex curve $C$ from $S$-duality of $N=4$ supersymmetric Yang--Mills theory
+in four dimensions, topologically twisted and compactified on $C$
+\cite{KW07}. The duality exchanges the gauge group with its
+Goddard--Nuyts--Olive dual, which is the compact form of the Langlands dual
+group. It exchanges Wilson line operators with 't~Hooft line operators, and
+after compactification the 't~Hooft operators act on branes on Hitchin's
+moduli space by Hecke modifications of bundles. Frenkel's lectures describe
+the earlier route through conformal field theory \cite{Fre07}. The geometric
+Langlands conjecture itself, in its unramified form in characteristic zero,
+was proved in 2024 in a series of papers beginning with \cite{GR24}, and
+Scholze's Bourbaki report explains its relation to the arithmetic questions
+\cite{Sch26}.
+
+\paragraph{Shtukas as a trace.}
+In the language of extended topological field theory, the four-dimensional
+theory assigns a category to a surface, a vector space to a three-manifold,
+and a number to a closed four-manifold. A curve over an algebraically closed
+field plays the part of a surface, and its category is the category of
+automorphic sheaves on $\Bun_G$. By Heuristic~\ref{heur:fibration} a curve
+over $\Fq$ plays the part of a mapping torus, and the vector space assigned to
+a mapping torus is the trace of the monodromy on the category of the fibre.
+In the arithmetic setting this statement is a theorem.
+
+\begin{theorem}[Arinkin, Gaitsgory, Kazhdan, Raskin, Rozenblyum, Varshavsky \cite{AGKRRV}]
+The categorical trace of Frobenius on the category of automorphic sheaves with
+nilpotent singular support is the space of unramified automorphic functions.
+The traces of Frobenius composed with Hecke functors are the cohomology groups
+of shtukas.
+\end{theorem}
+
+Shtukas are therefore what the four-dimensional theory produces on the mapping
+torus of Frobenius when line operators are inserted, and the legs are the
+positions of those operators. Gaitsgory's note \cite{Gai16} presents shtukas
+from this angle, and his write-up for the 2026 International Congress
+describes the program of deducing the function field correspondence from
+geometric statements by categorical trace \cite{Gai25}.
+
+\begin{heuristic}
+By Heuristic~\ref{heur:fibration} a number field is a three-manifold that is
+not a mapping torus, so no trace is available. The absolute shtuka is the
+problem of evaluating the same four-dimensional theory on an arithmetic
+three-manifold directly, with line operators inserted along the knots that
+represent primes.
+\end{heuristic}
+
+Ben-Zvi, Sakellaridis and Venkatesh develop this point of view in detail and
+propose that the classical relation between period integrals and
+$L$-functions is the arithmetic counterpart of electric-magnetic duality of
+boundary conditions \cite{BZSV}. Kim's arithmetic Chern--Simons theory is a three-dimensional
+relative of the same idea \cite{Kim15}.
+
+\paragraph{Twistors and $q$-deformations.}
+Two further points of contact are concrete. The curve that governs the
+archimedean place is the twistor line, the same $\PP^1$ that parametrizes the
+complex structures of a hyperk\"ahler manifold such as Hitchin's moduli space;
+Simpson's twistor structures took their name and motivation from that example
+\cite{Sim97}. Second, Scholze has suggested that the formal neighbourhood of
+the diagonal in the hypothetical $\Spec\ZZ\times\Spec\ZZ$ is related to
+$\Spf\ZZ[[q-1]]$ through $q$-de~Rham cohomology \cite[\S 10]{Sch18}. Work on
+the Habiro ring of a number field places perturbative quantum invariants of
+three-manifolds inside rings closely related to that $q$-deformation
+\cite{GSWZ}.
+
+% =====================================================================
+\section{Status in December 2026}\label{sec:status}
+
+\paragraph{Established.}
+\begin{itemize}[leftmargin=1.6em]
+\item Global Langlands over function fields: $\GL_n$ in full \cite{LLaf02},
+  and the automorphic-to-Galois direction for all reductive groups
+  \cite{VLaf18a}.
+\item The $p$-adic local theory: shtukas, the Fargues--Fontaine curve, and
+  $L$-parameters for all reductive groups \cite{SW20,FF18,FS21}.
+\item Cohomology of $p$-adic varieties as shtukas \cite{BMS1,BS22}, and
+  $p$-adic shtukas on Shimura varieties \cite{PR24}.
+\item The geometric Langlands equivalence in characteristic zero \cite{GR24},
+  and automorphic functions as a categorical trace \cite{AGKRRV}.
+\end{itemize}
+
+\paragraph{Proposed or in progress.}
+\begin{itemize}[leftmargin=1.6em]
+\item Real local Langlands on the twistor line \cite{Sch24}.
+\item A global analogue of the Fargues--Fontaine curve over function fields,
+  with a reformulation of the global Langlands conjecture in terms of its
+  stack of bundles \cite{LH26}. This is a setting in which a
+  ``curve-first'' global theory can be compared with Drinfeld's shtukas.
+\item A condensed object attached to $\QQ$ that carries the expected Chern
+  class of $\Omega^1_{\QQ/\Fun}$ \cite{Cla26}.
+\item An absolute curve $(\Spec\ZZ)_{\Fun}$ whose points at a prime $p$, taken
+  over a perfectoid field, are claimed to correspond to untilts and so to
+  points of the Fargues--Fontaine curve \cite{CC26}.
+\end{itemize}
+
+\paragraph{Missing.}
+\begin{enumerate}[leftmargin=2.2em]
+\item A definition of $\Spec\ZZ\times\Spec\ZZ$, or of the space of legs, with
+  the fundamental group required by (A2).
+\item A global partial Frobenius, or a flow that replaces it.
+\item A cohomology theory for the resulting moduli spaces that is not tied to
+  a single prime $\ell$.
+\item A proof that the global object restricts to the known local theories at
+  every place, including infinity.
+\item The line bundle $\Omega^1_{\QQ/\Fun}$ itself.
+\end{enumerate}
+
+The first item is the core of the problem. Every other item presupposes it,
+and every connection described in Section~\ref{sec:connections} runs through
+it.
+
+% =====================================================================
+\section{A reading path}\label{sec:reading}
+
+A reader with a background in physics or analysis might proceed as follows.
+Start with Weil's letter \cite{Wei40} and Goss's two pages \cite{Gos03}. For
+the Langlands program with a view toward physics, read Frenkel \cite{Fre07}
+and the introduction of Kapustin--Witten \cite{KW07}. V.~Lafforgue's survey
+\cite{VLaf18b} explains excursion operators in about thirty pages. Scholze's survey
+\cite{Sch18} states the number field problem and the local solution, and his
+Bourbaki report \cite{Sch26} connects the geometric and arithmetic theories.
+For the absolute base, Lorscheid \cite{Lor18} surveys $\Fun$-geometry and
+Morishita \cite{Mor12} covers arithmetic topology. The Berkeley lectures
+\cite{SW20} and the introduction of \cite{FS21} are the entry points to the
+technical literature.
+
+% =====================================================================
+\begin{thebibliography}{AGKRRV}
+\raggedright
+
+\bibitem[And86]{And86}
+G.~W. Anderson, \emph{$t$-motives}, Duke Math. J. \textbf{53} (1986), no.~2,
+457--502.
+
+\bibitem[AGKRRV]{AGKRRV}
+D.~Arinkin, D.~Gaitsgory, D.~Kazhdan, S.~Raskin, N.~Rozenblyum and
+Y.~Varshavsky, \emph{Automorphic functions as the trace of Frobenius},
+preprint (2021), \arxiv{2102.07906}.
+
+\bibitem[BZSV]{BZSV}
+D.~Ben-Zvi, Y.~Sakellaridis and A.~Venkatesh, \emph{Relative Langlands
+duality}, preprint (2024), \arxiv{2409.04677}.
+
+\bibitem[BMS1]{BMS1}
+B.~Bhatt, M.~Morrow and P.~Scholze, \emph{Integral $p$-adic Hodge theory},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{128} (2018), 219--397.
+
+\bibitem[BMS2]{BMS2}
+B.~Bhatt, M.~Morrow and P.~Scholze, \emph{Topological Hochschild homology and
+integral $p$-adic Hodge theory}, Publ. Math. Inst. Hautes \'Etudes Sci.
+\textbf{129} (2019), 199--310.
+
+\bibitem[BS22]{BS22}
+B.~Bhatt and P.~Scholze, \emph{Prisms and prismatic cohomology}, Ann. of Math.
+(2) \textbf{196} (2022), no.~3, 1135--1275.
+
+\bibitem[Bor09]{Bor09}
+J.~Borger, \emph{$\Lambda$-rings and the field with one element}, preprint
+(2009), \arxiv{0906.3146}.
+
+\bibitem[Cla26]{Cla26}
+D.~Clausen, \emph{Weil--Moore anima}, preprint (2026), \arxiv{2605.11950}.
+
+\bibitem[Con99]{Con99}
+A.~Connes, \emph{Trace formula in noncommutative geometry and the zeros of the
+Riemann zeta function}, Selecta Math. (N.S.) \textbf{5} (1999), no.~1,
+29--106.
+
+\bibitem[CC16]{CC16}
+A.~Connes and C.~Consani, \emph{Geometry of the arithmetic site}, Adv. Math.
+\textbf{291} (2016), 274--329.
+
+\bibitem[CC24]{CC24}
+A.~Connes and C.~Consani, \emph{On the metaphysics of $\mathbb{F}_1$}, Atti
+Accad. Naz. Lincei Rend. Lincei Mat. Appl. \textbf{35} (2024), 121--154.
+
+\bibitem[CC26]{CC26}
+A.~Connes and C.~Consani, \emph{On the absolute geometry of
+$\operatorname{Spec}\mathbb{Z}$ and the Fargues--Fontaine curve}, preprint
+(2026), \arxiv{2606.06604}.
+
+\bibitem[Del74]{Del74}
+P.~Deligne, \emph{La conjecture de Weil.~I}, Publ. Math. Inst. Hautes \'Etudes
+Sci. \textbf{43} (1974), 273--307.
+
+\bibitem[Den98]{Den98}
+C.~Deninger, \emph{Some analogies between number theory and dynamical systems
+on foliated spaces}, Proceedings of the International Congress of
+Mathematicians (Berlin, 1998), Doc. Math. Extra Vol.~I (1998), 163--186.
+
+\bibitem[Dri80]{Dri80}
+V.~G. Drinfeld, \emph{Langlands' conjecture for $\mathrm{GL}(2)$ over
+functional fields}, Proceedings of the International Congress of
+Mathematicians (Helsinki, 1978), Acad. Sci. Fennica, Helsinki, 1980,
+565--574.
+
+\bibitem[Dri87]{Dri87}
+V.~G. Drinfeld, \emph{Moduli varieties of $F$-sheaves}, Funktsional. Anal. i
+Prilozhen. \textbf{21} (1987), no.~2, 23--41; English translation in Funct.
+Anal. Appl. \textbf{21} (1987), no.~2, 107--122.
+
+\bibitem[Fal99]{Fal99}
+G.~Faltings, \emph{Does there exist an arithmetic Kodaira--Spencer class?},
+Algebraic Geometry: Hirzebruch 70, Contemp. Math. \textbf{241}, Amer. Math.
+Soc., Providence, RI, 1999, 141--146.
+
+\bibitem[FF18]{FF18}
+L.~Fargues and J.-M. Fontaine, \emph{Courbes et fibr\'es vectoriels en
+th\'eorie de Hodge $p$-adique}, Ast\'erisque \textbf{406} (2018).
+
+\bibitem[FS21]{FS21}
+L.~Fargues and P.~Scholze, \emph{Geometrization of the local Langlands
+correspondence}, preprint (2021), \arxiv{2102.13459}.
+
+\bibitem[Fre07]{Fre07}
+E.~Frenkel, \emph{Lectures on the Langlands program and conformal field
+theory}, Frontiers in Number Theory, Physics, and Geometry~II, Springer,
+Berlin, 2007, 387--533; \arxiv{hep-th/0512172}.
+
+\bibitem[Gai16]{Gai16}
+D.~Gaitsgory, \emph{From geometric to function-theoretic Langlands (or how to
+invent shtukas)}, preprint (2016), \arxiv{1606.09608}.
+
+\bibitem[Gai25]{Gai25}
+D.~Gaitsgory, \emph{Local and global Langlands conjecture(s) over function
+fields}, write-up of a plenary lecture for the International Congress of
+Mathematicians 2026, preprint (2025), \arxiv{2509.24902}.
+
+\bibitem[GR24]{GR24}
+D.~Gaitsgory and S.~Raskin, \emph{Proof of the geometric Langlands
+conjecture~I: construction of the functor}, preprint (2024),
+\arxiv{2405.03599}.
+
+\bibitem[GSWZ]{GSWZ}
+S.~Garoufalidis, P.~Scholze, C.~Wheeler and D.~Zagier, \emph{The Habiro ring
+of a number field}, preprint (2024), \arxiv{2412.04241}.
+
+\bibitem[Gos03]{Gos03}
+D.~Goss, \emph{What is \dots\ a shtuka?}, Notices Amer. Math. Soc.
+\textbf{50} (2003), no.~1, 36--37.
+
+\bibitem[Hes18]{Hes18}
+L.~Hesselholt, \emph{Topological Hochschild homology and the Hasse--Weil zeta
+function}, An Alpine Bouquet of Algebraic Topology, Contemp. Math.
+\textbf{708}, Amer. Math. Soc., Providence, RI, 2018, 157--180.
+
+\bibitem[KW07]{KW07}
+A.~Kapustin and E.~Witten, \emph{Electric-magnetic duality and the geometric
+Langlands program}, Commun. Number Theory Phys. \textbf{1} (2007), no.~1,
+1--236.
+
+\bibitem[Kim15]{Kim15}
+M.~Kim, \emph{Arithmetic Chern--Simons theory~I}, preprint (2015),
+\arxiv{1510.05818}.
+
+\bibitem[LLaf02]{LLaf02}
+L.~Lafforgue, \emph{Chtoucas de Drinfeld et correspondance de Langlands},
+Invent. Math. \textbf{147} (2002), no.~1, 1--241.
+
+\bibitem[VLaf18a]{VLaf18a}
+V.~Lafforgue, \emph{Chtoucas pour les groupes r\'eductifs et
+param\'etrisation de Langlands globale}, J. Amer. Math. Soc. \textbf{31}
+(2018), no.~3, 719--891.
+
+\bibitem[VLaf18b]{VLaf18b}
+V.~Lafforgue, \emph{Shtukas for reductive groups and Langlands correspondence
+for function fields}, Proceedings of the International Congress of
+Mathematicians (Rio de Janeiro, 2018), Vol.~I, World Sci. Publ., Hackensack,
+NJ, 2018, 635--668; \arxiv{1803.03791}.
+
+\bibitem[Lan70]{Lan70}
+R.~P. Langlands, \emph{Problems in the theory of automorphic forms}, Lectures
+in Modern Analysis and Applications~III, Lecture Notes in Math. \textbf{170},
+Springer, Berlin, 1970, 18--61.
+
+\bibitem[Lan79]{Lan79}
+R.~P. Langlands, \emph{Automorphic representations, Shimura varieties, and
+motives. Ein M\"archen}, Automorphic Forms, Representations and
+$L$-functions, Proc. Sympos. Pure Math. \textbf{33}, Part~2, Amer. Math. Soc.,
+Providence, RI, 1979, 205--246.
+
+\bibitem[Lau97]{Lau97}
+G.~Laumon, \emph{Drinfeld shtukas}, Vector Bundles on Curves: New Directions
+(Cetraro, 1995), Lecture Notes in Math. \textbf{1649}, Springer, Berlin, 1997,
+50--109.
+
+\bibitem[LH26]{LH26}
+S.~D. Li-Huerta, \emph{Courbes et fibr\'es vectoriels en th\'eorie de Hodge
+$z$-adique globale}, preprint (2026), \arxiv{2602.04978}.
+
+\bibitem[Lor18]{Lor18}
+O.~Lorscheid, \emph{$\mathbb{F}_1$ for everyone}, Jahresber. Dtsch.
+Math.-Ver. \textbf{120} (2018), no.~2, 83--116; \arxiv{1801.05337}.
+
+\bibitem[Man95]{Man95}
+Yu.~I. Manin, \emph{Lectures on zeta functions and motives (according to
+Deninger and Kurokawa)}, Ast\'erisque \textbf{228} (1995), 121--163.
+
+\bibitem[Maz73]{Maz73}
+B.~Mazur, \emph{Notes on \'etale cohomology of number fields}, Ann. Sci.
+\'Ecole Norm. Sup. (4) \textbf{6} (1973), 521--552.
+
+\bibitem[Mor12]{Mor12}
+M.~Morishita, \emph{Knots and Primes: An Introduction to Arithmetic Topology},
+Universitext, Springer, London, 2012.
+
+\bibitem[PR24]{PR24}
+G.~Pappas and M.~Rapoport, \emph{$p$-adic shtukas and the theory of global and
+local Shimura varieties}, Camb. J. Math. \textbf{12} (2024), no.~1, 1--164.
+
+\bibitem[Sch12]{Sch12}
+P.~Scholze, \emph{Perfectoid spaces}, Publ. Math. Inst. Hautes \'Etudes Sci.
+\textbf{116} (2012), 245--313.
+
+\bibitem[Sch18]{Sch18}
+P.~Scholze, \emph{$p$-adic geometry}, Proceedings of the International
+Congress of Mathematicians (Rio de Janeiro, 2018), Vol.~I, World Sci. Publ.,
+Hackensack, NJ, 2018, 899--933; \arxiv{1712.03708}.
+
+\bibitem[Sch23]{Sch23}
+P.~Scholze, \emph{What does $\operatorname{Spec}\mathbb{Z}$ look like?},
+lecture at the Conference for Young Number Theorists, Max Planck Institute for
+Mathematics, Bonn, 11 September 2023; abstract and video at
+\url{https://archive.mpim-bonn.mpg.de/id/eprint/4956}.
+
+\bibitem[Sch24]{Sch24}
+P.~Scholze, \emph{Real local Langlands as geometric Langlands on the
+twistor-$\mathbb{P}^1$}, Emmy Noether Lectures, Institute for Advanced Study,
+Princeton, March 2024.
+
+\bibitem[Sch26]{Sch26}
+P.~Scholze, \emph{Geometric Langlands [after Gaitsgory, Raskin, \dots]},
+S\'eminaire Bourbaki, 78e ann\'ee (2025--2026), expos\'e no.~1252, March
+2026.
+
+\bibitem[SW20]{SW20}
+P.~Scholze and J.~Weinstein, \emph{Berkeley Lectures on $p$-adic Geometry},
+Ann. of Math. Stud. \textbf{207}, Princeton University Press, Princeton, NJ,
+2020.
+
+\bibitem[Sim97]{Sim97}
+C.~Simpson, \emph{Mixed twistor structures}, preprint (1997),
+\arxiv{alg-geom/9705006}.
+
+\bibitem[Sou04]{Sou04}
+C.~Soul\'e, \emph{Les vari\'et\'es sur le corps \`a un \'el\'ement}, Mosc.
+Math. J. \textbf{4} (2004), no.~1, 217--244.
+
+\bibitem[Tit57]{Tit57}
+J.~Tits, \emph{Sur les analogues alg\'ebriques des groupes semi-simples
+complexes}, Colloque d'alg\`ebre sup\'erieure (Bruxelles, 1956), Centre Belge
+de Recherches Math\'ematiques, Louvain, 1957, 261--289.
+
+\bibitem[Wei40]{Wei40}
+A.~Weil, \emph{Une lettre et un extrait de lettre \`a Simone Weil} (1940),
+\OE uvres Scientifiques, Vol.~I, Springer, New York, 1979, 244--255; English
+translation by M.~H. Krieger, Notices Amer. Math. Soc. \textbf{52} (2005),
+no.~3, 334--341.
+
+\bibitem[Wei48]{Wei48}
+A.~Weil, \emph{Sur les courbes alg\'ebriques et les vari\'et\'es qui s'en
+d\'eduisent}, Actualit\'es Sci. Ind. \textbf{1041}, Hermann, Paris, 1948.
+
+\bibitem[Wei17]{Wei17}
+J.~Weinstein, \emph{$\operatorname{Gal}(\overline{\mathbb{Q}}_p/\mathbb{Q}_p)$
+as a geometric fundamental group}, Int. Math. Res. Not. IMRN \textbf{2017},
+no.~10, 2964--2997; \arxiv{1404.7192}.
+
+\bibitem[YZ17]{YZ17}
+Z.~Yun and W.~Zhang, \emph{Shtukas and the Taylor expansion of $L$-functions},
+Ann. of Math. (2) \textbf{186} (2017), no.~3, 767--911.
+
+\end{thebibliography}
+
+\end{document}
