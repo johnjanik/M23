@@ -1,0 +1,431 @@
+% The Langlands map and the two manuscripts
+%
+% Figure 1 redraws the LMFDB "universe" diagram in TikZ.
+% Figure 2 is the same drawing with the objects of two manuscripts placed on it.
+% Compile with pdflatex (the diagram uses the T1-encoded Helvetica and Times
+% clones phv and ptm from psnfss, which every TeX distribution ships).
+
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,landscape,left=12mm,right=12mm,top=11mm,bottom=14mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs,array,tabularx}
+\usepackage{caption}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The Langlands map and the two manuscripts}}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Adele}{\mathbb{A}}
+\newcommand{\Qbar}{\overline{\QQ}}
+\newcommand{\Gdual}{\widehat{G}}
+\newcommand{\M}{M_{23}}
+\newcommand{\cG}{\mathcal{G}_0}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\Frob}{Frob}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Sht}{Sht}
+\DeclareMathOperator{\Spec}{Spec}
+
+% ===== the LMFDB universe diagram as a reusable macro =====
+\usetikzlibrary{arrows.meta,decorations.text,calc}
+
+% \U is the size of one pixel of the original 1117 x 702 image.  Every
+% coordinate below is a pixel position in that image (origin top left,
+% y pointing down), and every length is a multiple of \U, so the whole
+% picture scales by changing this one length.
+\newlength{\U}
+\setlength{\U}{0.2mm}
+% \upx{n}: n original pixels as an expanded dimension (needed in arrow-tip options).
+\newcommand{\upx}[1]{\the\dimexpr#1\U\relax}
+
+\definecolor{uLfill}{RGB}{217,225,255}
+\definecolor{uLline}{RGB}{144,167,255}
+\definecolor{uAfill}{RGB}{253,244,208}
+\definecolor{uAline}{RGB}{247,221,114}
+\definecolor{uMfill}{RGB}{222,252,204}
+\definecolor{uMline}{RGB}{156,246,102}
+\definecolor{uGfill}{RGB}{252,229,229}
+\definecolor{uGline}{RGB}{247,185,185}
+\definecolor{uRed}{RGB}{154,0,0}
+\definecolor{uGreen}{RGB}{0,127,0}
+\definecolor{uPink}{RGB}{239,127,127}
+\definecolor{uMtext}{RGB}{18,48,0}
+\definecolor{uGtext}{RGB}{48,25,25}
+
+% Helvetica clone at a size given in original pixels; Times for one label.
+\newcommand{\usans}[1]{\fontencoding{T1}\fontfamily{phv}\fontseries{m}\fontshape{n}%
+  \fontsize{#1\U}{#1\U}\selectfont}
+\newcommand{\userif}[1]{\fontencoding{T1}\fontfamily{ptm}\fontseries{m}\fontshape{n}%
+  \fontsize{#1\U}{#1\U}\selectfont}
+
+\tikzset{
+  universe/.style={x=\U, y=-\U},
+  ubox/.style={line width=3\U},
+  ured/.style={draw=uRed, line width=4\U, line cap=round, line join=round,
+    -{Stealth[length=\upx{34}, width=\upx{19.5}, inset=\upx{9.5}]}},
+  udash/.style={dash pattern=on 15\U off 17.5\U},
+  uloop/.style={draw=#1, line width=3\U, line cap=round, line join=round,
+    -{Stealth[length=\upx{26.5}, width=\upx{17.5}, inset=\upx{6.5}]}},
+  uname/.style={inner sep=0pt, outer sep=0pt, anchor=base, text=#1},
+  uname/.default=black,
+  ualong/.style={decorate, decoration={text along path, text align=center, text={#1}}},
+  ufit/.style={decorate, decoration={text along path, text align=fit to path, text={#1}}},
+}
+
+% Text set along its own baseline curve.  #1: text with its font switch, #2: the curve.
+\newcommand{\ualongpath}[2]{\path[ualong={#1}] #2;}
+% The same, with the letters spread to fill the curve.
+\newcommand{\ufitpath}[2]{\path[ufit={#1}] #2;}
+
+\newcommand{\universe}{%
+  % == the four objects ==
+  \filldraw[ubox, fill=uLfill, draw=uLline] (469.5,73.5) rectangle (670.5,113.5);
+  \filldraw[ubox, fill=uAfill, draw=uAline] (241,330) ellipse [x radius=107.5, y radius=59.5];
+  \filldraw[ubox, fill=uMfill, draw=uMline] (904.5,331.5) ellipse [x radius=87, y radius=49];
+  \filldraw[ubox, fill=uGfill, draw=uGline, rounded corners=17.5\U]
+    (467.1,524) -- (570.5,451.1) -- (673.9,524) -- (570.5,596.9) -- cycle;
+  \node[uname] at (562.5,104) {\usans{28}L-functions};
+  \node[uname] at (243,325) {\usans{28}Automorphic};
+  \node[uname] at (242.5,360) {\usans{28}world};
+  \node[uname=uMtext] at (904,325) {\usans{28}Motivic};
+  \node[uname=uMtext] at (902.5,359) {\usans{28}world};
+  \node[uname=uGtext] at (570.5,507) {\usans{20.2}Galois};
+  \node[uname=uGtext] at (570.5,531.8) {\usans{20.2}representations};
+  \coordinate (uL) at (570,93.5);    \coordinate (uA) at (241,330);
+  \coordinate (uM) at (904.5,331.5); \coordinate (uG) at (570.5,524);
+  % == solid arrows: a curved shaft, then a short straight piece carrying the head ==
+  \draw[ured] (209,264) .. controls (249.6,174.5) and (346.9,123.8) .. (439,104) -- (465.2,98.2);
+  \draw[ured] (540,124) .. controls (496.5,194.9) and (417.9,238.9) .. (341,265) -- (313.9,277);
+  \draw[ured] (936,276) .. controls (902.5,178.9) and (799,125.8) .. (704,105) -- (676.8,98.2);
+  \draw[ured] (930,385) .. controls (885.4,478.8) and (776.4,529.5) .. (678,545) -- (647.3,549.2);
+  \draw[ured] (494,552) .. controls (398.3,537.1) and (294.6,504) .. (235,422) -- (219.8,402);
+  % == dashed arrows ==
+  \draw[ured, udash] (334.5,375) .. controls (386.9,395.1) and (439.5,418.8) .. (479,460) -- (505.3,492.4);
+  \draw[ured, udash, -] (395.8,331.5) -- (769,331.5);
+  \draw[ured, line cap=butt] (382.5,331.7) -- (357,331.7);
+  \draw[ured, line cap=butt] (782.7,331.7) -- (808.2,331.7);
+  % == loops ==
+  \draw[uloop=uGreen] (499,64) .. controls (530.5,28.2) and (588.6,22) .. (627,50) -- (645.4,66.8);
+  \draw[uloop=uGreen] (135,355) .. controls (83.4,440.6) and (64.1,257.7) .. (118,287) -- (136,305);
+  \draw[uloop=uGreen] (995,306) .. controls (1050.8,222.1) and (1066.3,409.5) .. (1010,375) -- (993,358);
+  \draw[uloop=uGreen] (529,579) .. controls (502.9,647.7) and (605.1,675.2) .. (619,602) -- (617.4,573.8);
+  \draw[uloop=uPink]  (530,470) .. controls (500.7,400.2) and (606.9,370.5) .. (619,446) -- (618.2,474);
+  % == labels that follow their arrows (each on its own baseline curve) ==
+  \ualongpath{|\usans{16.2}|explicit constructions}
+    {(217.4,236.0) .. controls (252.0,180.5) and (308.7,142.4) .. (368.8,118.9)}
+  \ualongpath{|\usans{16.2}|converse theorems}
+    {(378.2,273.0) .. controls (432.8,250.3) and (485.7,220.1) .. (526.0,176.1)}
+  \ualongpath{|\usans{16.2}|Hasse-Weil L-functions}
+    {(730.9,105.4) .. controls (795.5,123.8) and (859.7,154.8) .. (903.8,206.9)}
+  \ualongpath{|\userif{17.7}|{\'e}tale cohomology}
+    {(746.8,552.7) .. controls (801.0,536.3) and (852.9,509.8) .. (894.3,470.8)}
+  \ualongpath{|\usans{16.2}|modularity}
+    {(277.3,490.9) .. controls (307.7,513.7) and (342.2,530.8) .. (377.9,543.6)}
+  \ualongpath{|\usans{16.2}|congruences}
+    {(353.6,375.7) .. controls (392.4,391.2) and (430.6,409.7) .. (463.1,436.3)}
+  \ualongpath{|\usans{16.2}|convolution}
+    {(512.9,45.4) .. controls (545.5,22.7) and (590.1,22.1) .. (624.4,41.5)}
+  \ualongpath{|\usans{16.2}|deformation}
+    {(523.1,433.9) .. controls (534.1,388.0) and (599.7,385.1) .. (620.0,425.2)}
+  \ualongpath{|\usans{16.2}|Schur functors}
+    {(511.6,606.7) .. controls (517.0,669.3) and (602.6,678.9) .. (629.3,625.9)}
+  % == side labels: letters spread along a gentle curve ==
+  \ufitpath{|\usans{16.2}|functoriality}
+    {(90.6,381.9) .. controls (79.6,353.7) and (76.8,324.7) .. (82.4,295.0)}
+  \ufitpath{|\usans{16.2}|Tannakian}
+    {(1066.9,281.8) .. controls (1070.7,309.7) and (1072.7,337.8) .. (1072.7,366.1)}
+  \ufitpath{|\usans{16.2}|formalism}
+    {(1048.6,291.3) .. controls (1053.1,315.7) and (1056.9,340.1) .. (1060.2,364.7)}
+  % == the one straight label ==
+  \node[uname] at (592.5,325) {\usans{16.2}Shimura varieties};
+}
+
+% ===== annotation layer for Figure 2 =====
+\definecolor{tagS}{RGB}{24,64,160}   % objects of the shtuka note
+\definecolor{tagM}{RGB}{170,80,0}    % objects of the M23 note
+\newcommand{\tagfont}{\fontsize{7.4pt}{8.7pt}\selectfont\hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\Sid}[1]{\textsf{\bfseries\color{tagS}S#1}}
+\newcommand{\Mid}[1]{\textsf{\bfseries\color{tagM}M#1}}
+\tikzset{
+  tag/.style={rectangle, rounded corners=1.2pt, draw=#1, line width=0.55pt, fill=white,
+    inner sep=2pt, align=left, font=\tagfont, text=black},
+  lead/.style={draw=#1, line width=0.5pt},
+  hub/.style={draw=tagS, line width=0.9pt, densely dotted},
+  hublabel/.style={font=\tagfont, text=tagS, inner sep=1pt},
+}
+% \Stag{name}{x}{y}{text width in pixels}{text}, and the same for \Mtag.
+\newcommand{\Stag}[5]{\node[tag=tagS, text width=\upx{#4}] (#1) at (#2,#3) {#5};}
+\newcommand{\Mtag}[5]{\node[tag=tagM, text width=\upx{#4}] (#1) at (#2,#3) {#5};}
+% \ulead{colour}{start}{end}: a leader from a tag to a point of the diagram.
+\newcommand{\ulead}[3]{\draw[lead=#1] #2 -- #3; \fill[#1] #3 circle[radius=\upx{2.8}];}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries The Langlands map and the two manuscripts}\\[3pt]
+{\normalsize The LMFDB universe diagram redrawn in Ti\emph{k}Z, with the objects of the shtuka note and of the $\M$ note placed on it}\\[2pt]
+{\small 11 December 2026}
+\end{center}
+
+Figure~\ref{fig:universe} redraws the map of the Langlands program that the LMFDB uses as its ``universe'' diagram
+\cite{LMFDB}. Four kinds of object are joined by constructions, and loops are operations inside one world. The
+diagram carries no legend; the reading used here is that solid arrows are constructions available in general and
+dashed arrows are available only in special cases. Figure~\ref{fig:placed} is the same drawing with the objects of
+\cite{Sht} and \cite{M23} placed on it, and the key after it says why each object sits where it does.
+
+\begin{center}
+\setlength{\U}{0.184mm}
+\begin{tikzpicture}[universe]
+  \useasboundingbox (0,0) rectangle (1117,702);
+  \universe
+\end{tikzpicture}
+\captionof{figure}{The LMFDB universe diagram \cite{LMFDB}, redrawn. Positions, colours, type sizes and the curves
+that carry the labels were measured from the $1117\times702$ pixel original; overlaid on it, the redrawing agrees
+to within one or two pixels.}
+\label{fig:universe}
+\end{center}
+
+\newpage
+
+\begin{center}
+\setlength{\U}{0.184mm}
+\begin{tikzpicture}[universe]
+  \useasboundingbox (-182,-2) rectangle (1302,747);
+  \universe
+
+  % == L-functions ==
+  \Mtag{M8}{160}{34}{240}{\Mid{8} $P_p\equiv Q_p\,Q_p^{\mathrm{rev}} \pmod 2$; the trace formula $c_p=\sum_x\tau_x$ for $Q_p=L(\cG)$}
+  \Mtag{M9}{140}{98}{225}{\Mid{9} the duad and heptad fields of degree 253: two fields, one zeta function}
+  \Mtag{M7}{655}{160}{225}{\Mid{7} $P_p(T)$, degree 8: $L(\Pi_p)$, and the factor at $p$ of $L(H^1(X),s)$}
+  \Stag{S8}{958}{36}{245}{\Sid{8} $\zeta(s)$: Weil's proof of the Riemann hypothesis needs the missing surface of \Sid{4}}
+  \ulead{tagM}{(M8.east)}{(486,71.5)}
+  \ulead{tagM}{(M9.east)}{(467.5,79)}
+  \ulead{tagM}{(M7.north)}{(655,116)}
+  \ulead{tagS}{(S8.west)}{(672.5,74)}
+
+  % == Automorphic world ==
+  \Stag{S2}{38}{205}{205}{\Sid{2} automorphic forms on $G(\QQ)\backslash G(\Adele)/K$: shtukas with no legs (A1)}
+  \Stag{S10}{-78}{330}{180}{\Sid{10} functoriality would give Artin, Ramanujan, Selberg}
+  \Mtag{M5}{8}{440}{205}{\Mid{5} $\Pi_p$, cuspidal on $\GL_{22}$ over $\FF_p(t)$, for each good $p$}
+  \ulead{tagS}{(S2.east)}{(165,288)}
+  \ulead{tagS}{(S10.east)}{(62,331)}
+  \ulead{tagM}{(M5.north east)}{(165,372)}
+
+  % == between Automorphic and Galois ==
+  \Mtag{M10}{385}{466}{118}{\Mid{10} Eisenstein primes 2 and 23}
+  \Mtag{M6}{134}{514}{240}{\Mid{6} Artin's conjecture for \mbox{$r\circ\rho_{t_0}$}: open over $\QQ$; over $\FF_p(t)$ a theorem (L.~Lafforgue)}
+  \Stag{S9}{120}{578}{235}{\Sid{9} geometric Langlands and $S$-duality: the same two arrows over a complex curve}
+  \ulead{tagM}{(M10.north)}{(410,409)}
+  \ulead{tagM}{(M6.north east)}{(262,456)}
+  \ulead{tagS}{(S9.east)}{(428,540)}
+
+  % == Shimura varieties ==
+  \Mtag{M11}{600}{283}{235}{\Mid{11} $(\Jac X,W)\in\cA_{4,\Gamma_0(2)}(\QQ)$; $T_2$-orbit $1{+}30{+}280{+}960{+}1024$}
+  \ulead{tagM}{(M11.south west)}{(497,329.5)}
+
+  % == the hypothetical object and its base ==
+  \Stag{S6}{690}{225}{250}{\Sid{6} local forms exist: Fargues--Fontaine curve at $p$, twistor line at $\infty$}
+  \Stag{S3}{745}{402}{200}{\Sid{3} absolute shtuka $\Sht_{G,I}$ over $\Spec\ZZ$: undefined}
+  \Stag{S4}{745}{449}{200}{\Sid{4} needs $\FF_1$ and the surface $\Spec\ZZ\times_{\FF_1}\Spec\ZZ$}
+  \draw[lead=tagS] (S3.south) -- (S4.north);
+  \draw[hub] (S3.north -| 700,0) -- (700,337.5);   \fill[tagS] (700,336) circle[radius=\upx{2.8}];
+  \draw[hub] (S6.south -| 743.5,0) -- (S3.north -| 743.5,0);
+  \draw[hub] (S3.east) -- (861,378.5);              \fill[tagS] (861,378.5) circle[radius=\upx{2.8}];
+  \draw[hub] (S4.south west) -- (623,484);          \fill[tagS] (623,484) circle[radius=\upx{2.8}];
+  \node[hublabel, anchor=east] at (695,360) {(A5)};
+  \node[hublabel, anchor=west] at (748,356) {(A4)};
+  \node[hublabel, anchor=west] at (864,398) {(A6)};
+  \node[hublabel, anchor=north west, align=left] at (650,476) {\Sid{5} excursion operators\\ (A2, A3)};
+
+  % == Motivic world ==
+  \Mtag{M1}{1082}{205}{225}{\Mid{1} the cover \mbox{$\pi\colon X\to\PP^1$} of degree 23, genus 4, monodromy $\M$; $H^1(X)$ and $\Jac(X)$}
+  \Mtag{M13}{1198}{322}{178}{\Mid{13} $h^1(Y)$ of the Galois closure, cut by $\M$ into the motives of ranks $h(\chi)$}
+  \Stag{S7}{1085}{440}{215}{\Sid{7} cohomology theories are shtukas; motives are the expected examples (A6)}
+  \Mtag{M4}{1035}{528}{245}{\Mid{4} $V\mapsto\cH(V)=H^1(\PP^1_{\Qbar},j_*V)$: Galois representations of ranks $8,22,84,\dots$}
+  \ulead{tagM}{(M1.south west)}{(958,293)}
+  \ulead{tagM}{(M13.west)}{(1090,322)}
+  \ulead{tagS}{(S7.north west)}{(952,372.5)}
+  \ulead{tagM}{(M4.north west)}{(883,450)}
+
+  % == Galois representations ==
+  \Stag{S1}{812}{598}{245}{\Sid{1} $G_{\QQ}=\Gal(\Qbar/\QQ)$: the group that every object in this box represents; parameters $\sigma\colon G_{\QQ}\to\Gdual$}
+  \Mtag{M2}{812}{655}{245}{\Mid{2} $\rho_{t_0}\colon G_{\QQ}\twoheadrightarrow\M\xrightarrow{\;r\;}\GL_{22}(\CC)$: $\M$ is a finite quotient of \Sid{1}}
+  \Mtag{M15}{812}{708}{245}{\Mid{15} $\rho_{t_0}$ is $\rho$ on the surface $\PP^1_{\ZZ[1/N]}$, restricted to a leg, the section $t_0$}
+  \Mtag{M3}{365}{655}{225}{\Mid{3} $W\subset\Jac(X)[2]$: $G_{\QQ}$ acts through $A_8$; on $\Jac(X)[2]$ through $2^{10}{:}A_8$}
+  \Mtag{M14}{365}{714}{225}{\Mid{14} local data: $c\in 2A$ at $\infty$; ordinary at 28 primes; bad primes $2,3,23$}
+  \Mtag{M12}{590}{716}{168}{\Mid{12} $44=\Lambda^2\cG-\cG^\vee$: the next case, $\cH(44)$}
+  \ulead{tagS}{(S1.west)}{(613,571)}
+  \draw[lead=tagM] (S1.south) -- (M2.north);
+  \draw[lead=tagM] (M2.south) -- (M15.north);
+  \ulead{tagM}{(M3.north east)}{(514,560.5)}
+  \draw[lead=tagM] (M3.south) -- (M14.north);
+  \ulead{tagM}{(M12.north west)}{(525,603)}
+\end{tikzpicture}
+\captionof{figure}{The same diagram with the objects of the two manuscripts. Blue tags \Sid{1}--\Sid{10}: \emph{Shtukas
+over $\Spec\ZZ$} \cite{Sht}. Orange tags \Mid{1}--\Mid{15}: \emph{The $\M$ cover and shtukas} \cite{M23}. A solid
+leader ends on the node, arrow or loop where the object lives. Dotted lines leave the hypothetical object \Sid{3}
+toward the parts of the map it would supply, labelled by the desiderata (A1)--(A6) of \cite[Expectation 4.1]{Sht}.}
+\label{fig:placed}
+\end{center}
+
+\newpage
+
+\section*{Key to Figure~\ref{fig:placed}}
+
+\textbf{Three things to see first.}
+(1) The objects of \cite{M23} are honest objects on nodes and solid arrows, mostly on the right and at the bottom: a
+motive \Mid{1}, its Galois representations \Mid{2}--\Mid{4} and its $L$-function \Mid{7}. Only \Mid{6} sits on a part
+of the map that is open over $\QQ$.
+(2) The new objects of \cite{Sht}, \Sid{3} and \Sid{4}, sit on no node. They lie in the middle, beside the dashed
+arrows, because they are the proposed mechanism for those arrows.
+(3) $G_{\QQ}$ (\Sid{1}) is the common source of the bottom node, $\M$ enters as one finite quotient of it (\Mid{2}),
+and $\FF_1$ (\Sid{4}) lies underneath the map, as the base on which \Sid{3} would be built.
+
+\medskip
+{\small
+\begin{tabularx}{\textwidth}{@{}L{9mm}L{66mm}X L{31mm}@{}}
+\toprule
+ & Object of \cite{Sht} & Where it sits, and why & Source in \cite{Sht}\\
+\midrule
+\Sid{1} & $G_{\QQ}=\Gal(\Qbar/\QQ)$ and Langlands parameters $\sigma\colon G_{\QQ}\to\Gdual$ &
+  Galois node. Every object in this box is a homomorphism out of $G_{\QQ}$, or out of a refinement of it (the Weil
+  group, or the conjectural Langlands group). Desideratum (A2) asks that this group be the fundamental group of
+  the space of legs. & \S1, \S4.4, \S6.1\\
+\Sid{2} & Automorphic forms on $G(\QQ)\backslash G(\Adele_{\QQ})/K$ &
+  Automorphic node. In the shtuka picture this node is the case of no legs: over a function field, functions on
+  the moduli of shtukas with no legs are the unramified automorphic forms, and (A1) asks for the same over $\QQ$.
+  & \S3.2, (A1)\\
+\Sid{3} & The absolute shtuka: $G$-shtukas over $\Spec\ZZ$ with legs $I$, and their moduli $\Sht_{G,I}$ &
+  On no node. It is a hypothetical object in the middle of the lower triangle, the proposed common source of
+  three arrows. Dotted lines: to the Shimura arrow (one leg with a minuscule bound, A5); to the Motivic node
+  (the cohomology of a variety is a shtuka, A6); to the Galois node (each leg carries an action of $G_{\QQ}$,
+  A2 and A3; see \Sid{5}); to \Sid{6} (completion at one place, A4). With no legs it is \Sid{2}. & \S4.4\\
+\Sid{4} & $\FF_1$ and the product $\Spec\ZZ\times_{\FF_1}\Spec\ZZ$ &
+  Under the map. It is the base, and the surface over that base, on which \Sid{3} would be defined. Its traces on
+  the map are at the Galois node (the space of legs should have fundamental group \Sid{1}), at the $L$-functions
+  node (\Sid{8}), and at \Sid{3}. & \S4.1, \S4.2\\
+\Sid{5} & Excursion operators (V.~Lafforgue) &
+  On the dotted line from \Sid{3} to the Galois node: they are the mechanism that turns legs into parameters.
+  Over a function field this makes the dashed arrow from Automorphic to Galois a theorem for every reductive
+  group. Over $\QQ$ that arrow stays dashed because the cohomology they would act on, that of \Sid{3}, does not
+  exist. & \S3.3, Thm 3.2\\
+\Sid{6} & The local theories: the Fargues--Fontaine curve at $p$, the twistor line at $\infty$ &
+  The dashed arrow from Automorphic to Galois, one place at a time. Fargues and Scholze attach parameters to representations of
+  $p$-adic groups by excursion operators on bundles over the Fargues--Fontaine curve; in Scholze's proposed
+  formulation the twistor line plays that role at the real place. & \S5.1, \S5.2\\
+\Sid{7} & Cohomology theories as shtukas; motives as the expected examples &
+  Motivic node and the \'etale cohomology arrow. The $A_{\mathrm{inf}}$-valued and prismatic cohomology of a
+  $p$-adic variety are shtukas with one leg. (A6) asks for one global shtuka for each variety over $\QQ$, with the
+  classical realizations as its specializations. & \S5.4, \S6.2\\
+\Sid{8} & $\zeta(s)$ and the Riemann hypothesis &
+  $L$-functions node. Weil's proof for a curve $C$ uses the surface $C\times C$. Over $\ZZ$ that surface is the
+  missing product of \Sid{4}, so this node and \Sid{3} are obstructed at the same point. & \S6.3\\
+\Sid{9} & Geometric Langlands and $S$-duality &
+  The pair of arrows between Automorphic and Galois, over a complex curve in place of a number field. Hecke
+  operators are 't~Hooft operators, and shtukas appear as the categorical trace of Frobenius, which is how the
+  function field case of this map is reached from the geometric theory. & \S6.6\\
+\Sid{10} & Functoriality &
+  The loop on the Automorphic node. Together with the full correspondence it would give Artin's conjecture, the
+  generalized Ramanujan conjecture and Selberg's eigenvalue conjecture. & \S6.1\\
+\bottomrule
+\end{tabularx}
+}
+
+\medskip
+\textbf{Parts of the map that carry no tag.} Neither manuscript uses converse theorems, convolution of $L$-functions,
+or deformation theory. The placements are a reading of the two texts. Where a placement adds an
+interpretation (the Tannakian loop for \Mid{13}, the Schur functors loop for \Mid{12}), the key says what the
+manuscript itself states.
+
+\newpage
+
+{\small
+\begin{tabularx}{\textwidth}{@{}L{9mm}L{66mm}X L{31mm}@{}}
+\toprule
+ & Object of \cite{M23} & Where it sits, and why & Source in \cite{M23}\\
+\midrule
+\Mid{1} & The cover $\pi\colon X\to\PP^1$ of degree 23 and genus 4 with monodromy $\M$; $H^1(X)$ and $\Jac(X)$ &
+  Motivic node. $H^1(X)$ is a motive of rank 8 over $\QQ$. Every other \textsf{M} tag is derived from it or from
+  the cover. & \S1, \S3\\
+\Mid{2} & $\rho_{t_0}\colon G_{\QQ}\twoheadrightarrow\M$ and the Artin representation $r\circ\rho_{t_0}$ of degree 22 &
+  Galois node. $\M$ enters the map as a finite quotient of \Sid{1}: the Galois group of the field $K_{t_0}$ cut out
+  by a section $t_0$, for most $t_0$ by Hilbert irreducibility. & \S2\\
+\Mid{3} & The Golay Lagrangian $W\subset\Jac(X)[2]$ &
+  Galois node, with coefficients in $\FF_2$. $G_{\QQ}$ acts on $W$ through $A_8=\GL_4(\FF_2)$ and on $\Jac(X)[2]$
+  through the stabilizer $2^{10}{:}A_8$ of $W$. & \S4, \S5\\
+\Mid{4} & The functor $V\mapsto\cH(V)=H^1(\PP^1_{\Qbar},j_*V)$ &
+  The \'etale cohomology arrow. It turns each representation $V$ of $\M$ into a Galois representation: rank 8 for
+  the character of degree 22 (this is $H^1(X)$), rank 84 for the character of degree 230, and $W$ for the even
+  Golay code. & Prop.~3.2, Table 1\\
+\Mid{5} & $\Pi_p$, a cuspidal automorphic representation of $\GL_{22}$ over $\FF_p(t)$ &
+  Automorphic node, in the function field column: one for each good prime $p$. & Thm 3.1\\
+\Mid{6} & Automorphy of $r\circ\rho$ &
+  The modularity arrow. Over $\FF_p(t)$ it is a theorem of L.~Lafforgue and produces \Mid{5}. Over $\QQ$ it is the
+  Artin conjecture for $r\circ\rho_{t_0}$, which is open. (The same arrow for $H^1(X)$ is not discussed in
+  \cite{M23}; it is open as well.) & Thm 3.1, \S10 (A1)\\
+\Mid{7} & $P_p(T)$, of degree 8 &
+  $L$-functions node, reached along two arrows: as the $L$-function of \Mid{5} (explicit constructions) and as the
+  factor at $p$ of the Hasse--Weil $L$-function of \Mid{1}. & Thm 3.1\\
+\Mid{8} & $P_p\equiv Q_pQ_p^{\mathrm{rev}}\pmod 2$ and the trace formula $c_p=\sum_x\tau_x$ &
+  $L$-functions node, modulo 2. $Q_p$ is the $L$-function of the Golay constituent $\cG$. The trace formula computes
+  its coefficient $c_p$ from the classes of Frobenius in $\M$ on the fibres, which is the information that the
+  Steiner labelling supplies. & Thm 4.1, Comp.~4.3\\
+\Mid{9} & The duad and heptad fields of degree 253 &
+  $L$-functions node. Two fields that are not isomorphic and have the same zeta function: the passage from the
+  Galois side to $L$-functions forgets what single Frobenius classes cannot see. They are separated at the
+  ramified prime 2. & \S7\\
+\Mid{10} & The Eisenstein primes 2 and 23 &
+  The congruences arrow. $r$ is reducible modulo exactly these two primes. Modulo 2 the expected statement is a
+  congruence between \Mid{5} and an Eisenstein series of type $(11,11)$; modulo 23 the visible object is a class
+  of order 23 in $\Jac(X)$. & \S5, Exp.~4.5\\
+\Mid{11} & $(\Jac(X),W)\in\cA_{4,\Gamma_0(2)}(\QQ)$ and its $T_2$-orbit &
+  The Shimura varieties arrow: a rational point of a Siegel modular variety with level structure. The 2295
+  Lagrangians of $\Jac(X)[2]$ fall into Galois orbits of sizes $1+30+280+960+1024$. & Prop.~6.1\\
+\Mid{12} & $44=\Lambda^2\cG-\cG^\vee$ &
+  The Schur functors loop. The next representation modulo 2 after $W$ is $\cH(44)$, of dimension 20, and the local
+  terms of its trace formula are the traces on $\Lambda^2\cG$ minus those on $\cG^\vee$. & \S10\\
+\Mid{13} & $h^1(Y)$ for the Galois closure $Y$ of the cover &
+  The Tannakian loop, read as an operation inside the Motivic world. The isotypic pieces of $h^1(Y)$ under $\M$
+  have the motives of ranks $h(\chi)$ as multiplicity spaces, and $\sum_\chi\chi(1)h(\chi)=4213442=2g(Y)$.
+  & Comp.~3.3, Table 1\\
+\Mid{14} & Local data of \Mid{2} and \Mid{3} &
+  Galois node, restricted to one place. At infinity: complex conjugation $c$ of class $2A$, seven real roots, 16
+  real tritangent planes. At 28 good primes: ordinary reduction. Bad primes: 2, 3, 23. & \S8, \S9\\
+\Mid{15} & The arithmetic surface $\PP^1_{\ZZ[1/N]}$ and its legs &
+  The source of \Mid{2}, and the contrast with \Sid{4}. Here the product of a curve with $\Spec\ZZ$ exists because
+  the curve is $\PP^1$; a leg is a section $t_0$, and $\rho_{t_0}(\Frob_p)=\rho(\Frob_x)$ links the number field and
+  function field columns. In \Sid{3} and \Sid{4} the curve itself is $\Spec\ZZ$. & Heur.~2.2, eq.~(1)\\
+\bottomrule
+\end{tabularx}
+}
+
+\medskip
+{\renewcommand{\section}[2]{\par\textbf{References}\par}%
+\begin{thebibliography}{LMFDB}\small\setlength{\itemsep}{0pt}
+\bibitem[LMFDB]{LMFDB} The LMFDB Collaboration, \emph{The L-functions and modular forms database},
+  \url{https://www.lmfdb.org}; the diagram is at \url{https://www.lmfdb.org/universe}.
+\bibitem[M23]{M23} J.~A.~Janik, \emph{The $M_{23}$ cover and shtukas: a reading of the Golay results}, working note
+  of the $M_{23}$ Golay project, 11 December 2026.
+\bibitem[Sht]{Sht} J.~Janik, \emph{Shtukas over $\operatorname{Spec}\mathbb{Z}$: an introduction to the ``absolute
+  shtuka'' and the fields it would connect}, note, December 2026.
+\end{thebibliography}}
+
+\end{document}
