@@ -117,8 +117,11 @@ node("M7", "P", 1, "Order 23: classes 23A and 23B",
      "C(g2) = <g2>. Every element of order 23 is conjugate in M23 to g2 or to g3, "
      "not to both, and 23B = 23A^-1. An element x of order 23 lies in 23A exactly "
      "when the permutations of S23 conjugating g2 to x are even.",
-     "Sylow (Mathlib), the centralizer of a 23-cycle (Mathlib), an explicit "
-     "element of order 11 normalizing <g2>, and M2.", "GM 2.1; J 2", ["M2", "M3"])
+     "Sylow (Mathlib) moves an element of order 23 to a power of g2; the kernel "
+     "checks, for each of the 22 nontrivial powers, a listed element of M23 that "
+     "conjugates it to g2 or to g3. The conjugators of g2 to a given x form a "
+     "coset of C(g2) = <g2>, so they share a sign; M23 is even (M2) and the "
+     "permutation fixing 0 that inverts g2 is a product of 11 transpositions.", "GM 2.1; J 2", ["M2", "M3"])
 node("M5", "P", 1, "Aut(S) = M23 = N(M23) in S23",
      "The automorphism group of the Steiner system S is M23, and M23 is its own "
      "normalizer in S23 (Lemma 7.1 of J).",
@@ -520,7 +523,7 @@ STATUS = {
     "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
     "M9": ("done", "Mathieu.eq_M23_of_transitive, eq_M23_of_conj_not_mem, "
                    "closure_eq_M23_of_pow_23, Nrm, card_Nrm"),
-    "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
+    "M7": ("done", "Mathieu.centralizer_g₂, conj_of_order_23, mk_eq_C23A_or_C23B, C23B_eq_mk_inv, conj_g₂_iff_even, C23A_ne_C23B"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
     "C2": ("done", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_eq_sup, "
                    "golay_stable, golay_lagrangian, PerfectCode.dot0_self"),

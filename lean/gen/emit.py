@@ -158,6 +158,11 @@ def emit_transitive():
     transitive.emit(OUT, HEADER)
 
 
+def emit_classes23():
+    import classes23
+    classes23.emit(OUT, HEADER)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     emit_gens()
@@ -171,3 +176,4 @@ if __name__ == "__main__":
     emit_conj()
     emit_centralizer()
     emit_transitive()
+    emit_classes23()

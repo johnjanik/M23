@@ -33,6 +33,7 @@ import M23.OrderEight
 import M23.Transitive
 import M23.Even
 import M23.FourTransitive
+import M23.Classes23
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -647,6 +648,30 @@ import M23.FourTransitive
 /-- info: 'Mathieu.level_entry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.level_entry
+
+/-- info: 'Mathieu.centralizer_g₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.centralizer_g₂
+
+/-- info: 'Mathieu.conj_of_order_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conj_of_order_23
+
+/-- info: 'Mathieu.mk_eq_C23A_or_C23B' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mk_eq_C23A_or_C23B
+
+/-- info: 'Mathieu.C23B_eq_mk_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.C23B_eq_mk_inv
+
+/-- info: 'Mathieu.conj_g₂_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conj_g₂_iff_even
+
+/-- info: 'Mathieu.conj_g₃_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conj_g₃_iff_odd
 
 /-! ### Theorems that use the compiled census -/
 

@@ -32,6 +32,7 @@ by compiled code; every other row is checked by the kernel alone.
 | M23 is 4-transitive on the 23 points | `fourTransitive`, `exists_mem_apply` | `M23/FourTransitive.lean` |
 | \|Ni^in(2A, 23A, 23B)\| = 7, represented by Table 1 (Section 2, Section 7) | `ncard_NiIn`, `NiIn_eq`, `table_as_printed` | `M23/Passport.lean` |
 | The classes 2A, 23A, 23B are distinct | `C2A_ne_C23A`, `C2A_ne_C23B`, `C23A_ne_C23B` | `M23/Passport.lean` |
+| Section 2: the centralizer of g2 in S23 is ⟨g2⟩; every element of order 23 of M23 is conjugate in M23 to g2 or to g3; 23B = 23A⁻¹; an element x of order 23 lies in the class of g2 exactly when the permutations of S23 that conjugate g2 to x are even | `centralizer_g₂`, `conj_of_order_23`, `mk_eq_C23A_or_C23B`, `C23B_eq_mk_inv`, `conj_g₂_iff_even`, `conj_g₃_iff_odd` | `M23/Classes23.lean` |
 | Proposition 3.1: real points are the fixed points of conjugation | `Nielsen.realPtEquiv` | `M23/RealPoints.lean` |
 | Corollary 3.2: parity | `Nielsen.card_realPt_modEq`, `Nielsen.nonempty_realPt_of_odd` | `M23/RealPoints.lean` |
 | Proposition 4.1: 42 classes, 7 braid orbits of 6, one class of each ordering per orbit | `proposition_4_1` | `M23/Achiral.lean` |
@@ -206,6 +207,7 @@ cd lean && python3 gen/emit.py
 | `M23/Transitive.lean` | The normalizer of ⟨g₂⟩ has order 253; transitive subgroups of M23. |
 | `M23/Even.lean` | Cycle types of the generators; M23 lies in the alternating group. |
 | `M23/FourTransitive.lean` | M23 is 4-transitive; the table entries of the first six levels of the chain. |
+| `M23/Classes23.lean` | The two classes of elements of order 23 and the parity criterion. |
 | `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use the compiled census. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |
