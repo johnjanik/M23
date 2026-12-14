@@ -12,4 +12,8 @@ import M23.PerfectCode
 import M23.Golay
 import M23.Theta
 import M23.ResultA
+import M23.Lifts
+import M23.Irreducible
+import M23.Stabilizer
+import M23.ResultB
 import M23.Audit

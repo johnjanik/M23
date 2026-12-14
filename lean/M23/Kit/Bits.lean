@@ -202,4 +202,23 @@ theorem exists_comb (n : ℕ) (L : List ℕ) {v : Fin n → 𝔽} (hv : v ∈ sp
     · exact ⟨0, Nat.two_pow_pos _, by rw [comb_zero, vec_zero, zero_smul]⟩
     · exact ⟨x, hx, by rw [one_smul]⟩
 
+theorem spanL_le {n : ℕ} {L : List ℕ} {T : Submodule 𝔽 (Fin n → 𝔽)}
+    (h : ∀ b ∈ L, vec n b ∈ T) : spanL n L ≤ T :=
+  Submodule.span_le.mpr (by
+    rintro _ ⟨b, hb, rfl⟩
+    exact h b hb)
+
+/-- A subspace stable under a permutation contains the shifts of its vectors. -/
+theorem shifts_mem {σ : P23} {T : Submodule 𝔽 (Fin 23 → 𝔽)}
+    (hT : T ≤ T.comap (permRep 𝔽 23 σ)) :
+    ∀ (k m : ℕ), vec 23 m ∈ T → ∀ b ∈ shifts (code σ⁻¹) k m, vec 23 b ∈ T
+  | 0, _, _, b, hb => by simp [shifts] at hb
+  | k + 1, m, hm, b, hb => by
+    rw [shifts, List.mem_cons] at hb
+    rcases hb with rfl | hb
+    · exact hm
+    · refine shifts_mem hT k _ ?_ b hb
+      rw [← permRep_vec]
+      exact hT hm
+
 end M23.Kit

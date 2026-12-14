@@ -199,6 +199,19 @@ def powCode (x : Nat) : Nat → Nat
   | 0 => idCode
   | n + 1 => comp x (powCode x n)
 
+/-- The products of consecutive pairs of entries of a list of permutations, each entry
+carrying a number. -/
+def pairProds : List (Pair × Nat) → List Nat
+  | a :: b :: rest => comp a.1.1 b.1.1 :: pairProds rest
+  | _ => []
+
+/-- The tests on an entry `((x, y), k)`: `x` and `y` are the codes of two mutually inverse
+permutations, `x` strips to the identity through the chain, it fixes the point `0`, its
+`k`-th power is the identity, and `k` is odd. -/
+def oddOK (Ls : List Level) (q : Pair × Nat) : Bool :=
+  isInvPair q.1.1 q.1.2 && sift Ls q.1.1 && Nat.beq (ap q.1.1 0) 0 &&
+    Nat.beq (powCode q.1.1 q.2) idCode && Nat.beq (Nat.mod q.2 2) 1
+
 /-- The list `a, g a g⁻¹, g² a g⁻², …` with `n` terms. -/
 def conjOrbit (g : Pair) : Nat → Nat → List Nat
   | 0, _ => []

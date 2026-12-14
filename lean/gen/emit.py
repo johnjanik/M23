@@ -123,9 +123,15 @@ def emit_golay():
     golay.emit(OUT, HEADER)
 
 
+def emit_lifts():
+    import lifts
+    lifts.emit(OUT, HEADER)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     emit_gens()
     emit_chain()
     emit_nielsen()
     emit_golay()
+    emit_lifts()

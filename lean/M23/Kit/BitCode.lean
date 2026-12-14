@@ -33,4 +33,15 @@ def comb : List Nat → Nat → Nat
   | [], _ => 0
   | b :: L, x => Nat.xor (cond (tb x 0) b 0) (comb L (Nat.shiftRight x 1))
 
+/-- The list `m, f m, f² m, …` with `k` terms, where `f` is the action on masks of the
+permutation whose inverse has code `y`. -/
+def shifts (y : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | k + 1, m => m :: shifts y k (actMask y m)
+
+/-- Bit `i` of `sfx y k` is the sum of the bits `i + 1, …, i + k` of `y`. -/
+def sfx (y : Nat) : Nat → Nat
+  | 0 => 0
+  | k + 1 => Nat.xor (Nat.shiftRight y (k + 1)) (sfx y k)
+
 end M23.Kit

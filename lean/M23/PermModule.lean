@@ -210,4 +210,55 @@ theorem finrank_fixed_P0 (hn : (n : k) ≠ 0) (σ : Equiv.Perm (Fin n)) :
   unfold rep0
   omega
 
+/-! ### Crossed homomorphisms -/
+
+/-- **Shapiro's lemma in degree one.**  Let `H` be a transitive group of permutations and
+suppose every additive function on the stabilizer of a point vanishes.  Then every crossed
+homomorphism from `H` to the permutation module is principal.
+
+For `Z` a crossed homomorphism, `h ↦ Z h x0` is additive on the stabilizer of `x0`, so it
+vanishes; hence `N x = Z γ x` does not depend on the choice of `γ` with `γ x0 = x`, and
+`Z γ = N - γ N`. -/
+theorem crossed_eq_coboundary (H : Subgroup (Equiv.Perm (Fin n))) (x0 : Fin n)
+    (htrans : ∀ x, ∃ σ : H, (σ : Equiv.Perm (Fin n)) x0 = x)
+    (hstab : ∀ φ : H → k,
+      (∀ h h' : H, (h : Equiv.Perm (Fin n)) x0 = x0 → (h' : Equiv.Perm (Fin n)) x0 = x0 →
+        φ (h * h') = φ h + φ h') →
+      ∀ h : H, (h : Equiv.Perm (Fin n)) x0 = x0 → φ h = 0)
+    (Z : H → Fin n → k) (hZ : ∀ γ δ : H, Z (γ * δ) = Z γ + permRep k n γ (Z δ)) :
+    ∃ N : Fin n → k, ∀ γ : H, Z γ = N - permRep k n γ N := by
+  have hcoord : ∀ (γ δ : H) (x : Fin n),
+      Z (γ * δ) x = Z γ x + Z δ ((γ : Equiv.Perm (Fin n))⁻¹ x) := by
+    intro γ δ x
+    rw [hZ]
+    rfl
+  have hφ : ∀ h : H, (h : Equiv.Perm (Fin n)) x0 = x0 → Z h x0 = 0 := by
+    refine hstab (fun h => Z h x0) fun h h' hh _ => ?_
+    have e : (h : Equiv.Perm (Fin n))⁻¹ x0 = x0 := by
+      rw [Equiv.Perm.inv_eq_iff_eq]
+      exact hh.symm
+    show Z (h * h') x0 = Z h x0 + Z h' x0
+    rw [hcoord, e]
+  choose s hs using htrans
+  -- the value `Z δ y` depends only on `y = δ x0`
+  have hwd : ∀ (δ : H) (y : Fin n), (δ : Equiv.Perm (Fin n)) x0 = y → Z δ y = Z (s y) y := by
+    intro δ y hδ
+    have hh : (((s y)⁻¹ * δ : H) : Equiv.Perm (Fin n)) x0 = x0 := by
+      rw [Subgroup.coe_mul, Subgroup.coe_inv, Equiv.Perm.mul_apply, hδ,
+        Equiv.Perm.inv_eq_iff_eq, hs]
+    have e : δ = s y * ((s y)⁻¹ * δ) := by group
+    have e2 : ((s y : H) : Equiv.Perm (Fin n))⁻¹ y = x0 := by
+      rw [Equiv.Perm.inv_eq_iff_eq, hs]
+    have h1 := hcoord (s y) ((s y)⁻¹ * δ) y
+    rw [← e, e2, hφ _ hh, add_zero] at h1
+    exact h1
+  refine ⟨fun x => Z (s x) x, fun γ => funext fun x => ?_⟩
+  have h1 := hcoord γ (s ((γ : Equiv.Perm (Fin n))⁻¹ x)) x
+  have h2 : ((γ * s ((γ : Equiv.Perm (Fin n))⁻¹ x) : H) : Equiv.Perm (Fin n)) x0 = x := by
+    rw [Subgroup.coe_mul, Equiv.Perm.mul_apply, hs]
+    exact Equiv.apply_symm_apply _ x
+  rw [hwd _ x h2] at h1
+  rw [Pi.sub_apply, permRep_apply, h1]
+  abel
+
 end PermModule

@@ -128,4 +128,31 @@ theorem code_permAt_inv (l : List Pair) (h : l.all (fun e => isInvPair e.1 e.2) 
 theorem isPairOf_permAt (l : List Pair) (h : l.all (fun e => isInvPair e.1 e.2) = true) (i : ℕ) :
     IsPairOf (permAt l h i) (l.getD i idPair) := isPairOf_ofPair _ _ _
 
+/-! ### Elements of odd order -/
+
+theorem mem_pairProds {x : ℕ} : ∀ {l : List (Pair × ℕ)}, x ∈ pairProds l →
+    ∃ a ∈ l, ∃ b ∈ l, x = comp a.1.1 b.1.1
+  | [], h => by simp [pairProds] at h
+  | [_], h => by simp [pairProds] at h
+  | a :: b :: rest, h => by
+    rw [pairProds, List.mem_cons] at h
+    rcases h with rfl | h
+    · exact ⟨a, by simp, b, by simp, rfl⟩
+    · obtain ⟨a', ha', b', hb', e⟩ := mem_pairProds h
+      exact ⟨a', by simp [ha'], b', by simp [hb'], e⟩
+
+/-- What the test `oddOK` says. -/
+theorem oddOK_spec {Ls : List Level} {q : Pair × ℕ} (h : oddOK Ls q = true) :
+    ∃ τ : P23, code τ = q.1.1 ∧ sift Ls (code τ) = true ∧ τ 0 = 0 ∧ Odd q.2 ∧ τ ^ q.2 = 1 := by
+  simp only [oddOK, Bool.and_eq_true, nat_beq_iff] at h
+  obtain ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩ := h
+  refine ⟨ofPair _ _ h1, code_ofPair _ _ _, ?_, ?_, Nat.odd_iff.mpr h5, ?_⟩
+  · rw [code_ofPair]
+    exact h2
+  · have := (ap_code_eq_iff (ofPair _ _ h1) 0 (by decide)).mp (by rw [code_ofPair]; exact h3)
+    exact this
+  · apply code_injective
+    rw [code_pow, code_ofPair, code_one]
+    exact h4
+
 end M23.Kit

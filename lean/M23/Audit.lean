@@ -15,7 +15,7 @@ appears in the statement.
 import M23.Achiral
 import M23.Normalizer
 import M23.Lagrangian
-import M23.ResultA
+import M23.ResultB
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -246,3 +246,93 @@ import M23.ResultA
 /-- info: 'Mathieu.theta_count_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.theta_count_Ni
+
+/-! ### Lifts to `2¹¹ : M₂₃` (GM Corollary 4.4, Theorem B(3)) -/
+
+/-- info: 'Parabolic.mem_Zpar_iff_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.mem_Zpar_iff_lift
+
+/-- info: 'Parabolic.lift_conj_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.lift_conj_iff
+
+/-- info: 'Parabolic.liftEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.liftEquiv
+
+/-- info: 'Parabolic.closure_lift_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.closure_lift_eq_top
+
+/-- info: 'Parabolic.closure_lift_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.closure_lift_ne_top
+
+/-- info: 'Parabolic.generates_iff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.generates_iff_ne_zero
+
+/-- info: 'PermModule.crossed_eq_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PermModule.crossed_eq_coboundary
+
+/-- info: 'PerfectCode.mem_of_forall_sub_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.mem_of_forall_sub_mem
+
+/-- info: 'PerfectCode.h1Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.h1Vanishes
+
+/-- info: 'M23.Kit.chain_stab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.chain_stab
+
+/-- info: 'Mathieu.golay_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_irreducible
+
+/-- info: 'Mathieu.stabilizer_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.stabilizer_odd
+
+/-- info: 'Mathieu.repG_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.repG_irreducible
+
+/-- info: 'Mathieu.repG_h1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.repG_h1
+
+/-- info: 'Mathieu.card_twoM23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_twoM23
+
+/-- info: 'Mathieu.liftsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.liftsEquiv
+
+/-- info: 'Mathieu.wgEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.wgEquiv
+
+/-- info: 'Mathieu.corollary_lifting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.corollary_lifting
+
+/-- info: 'Mathieu.lift_generates_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.lift_generates_iff
+
+/-- info: 'Mathieu.card_lifts_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_lifts_Ni
+
+/-- info: 'Mathieu.lifts_generate_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.lifts_generate_Ni
+
+/-- info: 'Mathieu.resultB_lifts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultB_lifts

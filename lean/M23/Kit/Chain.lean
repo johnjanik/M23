@@ -338,6 +338,26 @@ theorem chain_main (Ls : List Level) (hv : ∀ e ∈ gens Ls, ∃ σ : P23, IsPa
         ← List.toFinset_card_of_nodup (List.Nodup.filter _ List.nodup_range),
         ← Set.ncard_coe_finset, List.coe_toFinset]
 
+/-- If the strong generators lie in `H`, the tests pass and the generators of `H` strip to
+the identity, then the strong generators generate `H`. -/
+theorem chain_closure (Ls : List Level) (H : Subgroup P23) (S : Set P23)
+    (hH : H = Subgroup.closure S) (hg : ∀ e ∈ gens Ls, Valid H e) (hw : wf Ls = true)
+    (hS : ∀ σ ∈ S, sift Ls (code σ) = true) : Subgroup.closure (genSet Ls) = H := by
+  obtain ⟨ha, hb, -⟩ := chain_main Ls (fun e he => by
+    obtain ⟨σ, -, hσ⟩ := hg e he
+    exact ⟨σ, hσ⟩) hw
+  apply le_antisymm
+  · rw [Subgroup.closure_le]
+    intro σ hσ
+    obtain ⟨υ, hυH, hυ⟩ := hg _ hσ
+    have : σ = υ := IsPairOf.injective rfl hυ
+    rw [SetLike.mem_coe, this]
+    exact hυH
+  · rw [hH, Subgroup.closure_le]
+    intro σ hσ
+    rw [← ha]
+    exact (hb σ).mp (hS σ hσ)
+
 /-- The statement used for a concrete group: if the strong generators lie in `H`, the
 tests pass and the generators of `H` strip to the identity, then `sift` decides
 membership in `H` and the order of `H` is the product of the table sizes. -/
@@ -349,22 +369,46 @@ theorem chain_spec (Ls : List Level) (H : Subgroup P23) (S : Set P23)
   obtain ⟨ha, hb, hc⟩ := chain_main Ls (fun e he => by
     obtain ⟨σ, -, hσ⟩ := hg e he
     exact ⟨σ, hσ⟩) hw
-  have hK : Subgroup.closure (genSet Ls) = H := by
-    apply le_antisymm
-    · rw [Subgroup.closure_le]
-      intro σ hσ
-      obtain ⟨υ, hυH, hυ⟩ := hg _ hσ
-      have : σ = υ := IsPairOf.injective rfl hυ
-      rw [SetLike.mem_coe, this]
-      exact hυH
-    · rw [hH, Subgroup.closure_le]
-      intro σ hσ
-      rw [← ha]
-      exact (hb σ).mp (hS σ hσ)
+  have hK : Subgroup.closure (genSet Ls) = H := chain_closure Ls H S hH hg hw hS
   rw [hK] at ha
   refine ⟨fun σ => ?_, ?_⟩
   · rw [hb, ha, SetLike.mem_coe]
   · rw [← hc, ha]
     exact Nat.card_coe_set_eq (H : Set P23)
+
+/-- **The stabilizer of the first base point.**  An element of the group of a chain that
+fixes the base point of the first level lies in the group of the later levels. -/
+theorem chain_stab (L : Level) (rest : List Level)
+    (hv : ∀ e ∈ gens (L :: rest), ∃ σ : P23, IsPairOf σ e) (hw : wf (L :: rest) = true)
+    {σ : P23} (hσ : σ ∈ Subgroup.closure (genSet (L :: rest)))
+    (hfix : ap (code σ) L.b = L.b) : σ ∈ Subgroup.closure (genSet rest) := by
+  obtain ⟨ha, -, -⟩ := chain_main (L :: rest) hv hw
+  simp only [wf, Bool.and_eq_true] at hw
+  obtain ⟨hok, hw'⟩ := hw
+  obtain ⟨hb, -, hid, hfixg, -, -⟩ := Level.ok_spec hok
+  obtain ⟨ha', -, -⟩ := chain_main rest
+    (fun e he => hv e (by rw [gens_cons]; exact List.mem_append_right _ he)) hw'
+  have hσ' : σ ∈ prodSet (L :: rest) := by
+    rw [ha]
+    exact hσ
+  obtain ⟨u, hu, h, hh, rfl⟩ := Set.mem_mul.mp hσ'
+  rw [ha'] at hh
+  -- the later levels fix the base point
+  have hle : Subgroup.closure (genSet rest) ≤ MulAction.stabilizer P23 (⟨L.b, hb⟩ : Fin 23) := by
+    rw [Subgroup.closure_le]
+    intro τ hτ
+    rw [SetLike.mem_coe, MulAction.mem_stabilizer_iff, Equiv.Perm.smul_def,
+      ← ap_code_eq_iff τ L.b hb]
+    exact hfixg _ hτ
+  have hhb : ap (code h) L.b = L.b := by
+    have := hle hh
+    rwa [MulAction.mem_stabilizer_iff, Equiv.Perm.smul_def, ← ap_code_eq_iff h L.b hb] at this
+  rw [ap_code_mul _ _ _ hb, hhb] at hfix
+  have hu' : L.tab.getD (ap (code u) L.b) none = some (code u, code u⁻¹) := hu
+  rw [hfix, hid] at hu'
+  have h1 : code u = idCode := (congrArg Prod.fst (Option.some.inj hu')).symm
+  have hu1 : u = 1 := code_injective (by rw [h1, code_one])
+  rw [hu1, one_mul]
+  exact hh
 
 end M23.Kit
