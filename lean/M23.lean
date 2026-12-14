@@ -10,5 +10,6 @@ import M23.Lagrangian
 import M23.PermModule
 import M23.PerfectCode
 import M23.Golay
+import M23.Theta
 import M23.ResultA
 import M23.Audit

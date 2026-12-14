@@ -394,4 +394,78 @@ theorem cup_eq_zero_of_isotropic (hB : ∀ γ u v, B (ρ γ u) (ρ γ v) = B u v
     Finset.sum_eq_zero fun i _ => hiso _ (hvA i) _ (hc' i)
   rw [s1, s2, sub_zero]
 
+/-! ### Quadratic refinements -/
+
+section refinement
+
+variable (q : V → k) (hq : ∀ u v, q (u + v) = q u + q v + B u v)
+  (hinv : ∀ γ v, q (ρ γ v) = q v)
+include hq
+
+theorem refinement_zero : q 0 = 0 := by
+  have h := hq 0 0
+  simp only [add_zero, map_zero] at h
+  exact left_eq_add.mp h
+
+theorem refinement_symm (u v : V) : B u v = B v u := by
+  have h1 := hq u v
+  have h2 := hq v u
+  rw [add_comm v u, h1] at h2
+  have h3 : q u + q v + B u v = q u + q v + B v u := by rw [h2]; ring
+  exact add_left_cancel h3
+
+include hinv
+
+/-- The value of the refinement on a partial sum. -/
+theorem refinement_part (c : Fin r → V) (m : ℕ) :
+    q (part ρ g c m) = ∑ j ∈ Finset.range m, q (ext0 c j) +
+      ∑ j ∈ Finset.range m, B (part ρ g c j) (ρ (pre g j) (ext0 c j)) := by
+  induction m with
+  | zero =>
+    rw [part_zero, Finset.sum_range_zero, Finset.sum_range_zero, add_zero]
+    exact refinement_zero q hq
+  | succ m ih =>
+    rw [part_succ, hq, hinv, ih, Finset.sum_range_succ, Finset.sum_range_succ]
+    ring
+
+/-- If `B` is the polar form of an invariant function `q`, that is
+`q (u + v) = q u + q v + B u v`, the cup product of a parabolic cocycle with itself is
+zero. -/
+theorem cup0_self {v : Fin r → V} (hrel : rel ρ g (dif ρ g v) = 0) :
+    cup0 ρ g B v (dif ρ g v) = 0 := by
+  have hpart := refinement_part (g := g) q hq hinv (dif ρ g v) r
+  rw [← rel_eq_part, hrel, refinement_zero q hq,
+    ← Fin.sum_univ_eq_sum_range (fun j => q (ext0 (dif ρ g v) j)) r,
+    ← Fin.sum_univ_eq_sum_range
+      (fun j => B (part ρ g (dif ρ g v) j) (ρ (pre g j) (ext0 (dif ρ g v) j))) r] at hpart
+  simp only [ext0_coe] at hpart
+  have hloc : ∀ i : Fin r, q (dif ρ g v i) = B (v i) (v i) - B (ρ (g i) (v i)) (v i) := by
+    intro i
+    have h := hq (ρ (g i) (v i) - v i) (v i)
+    rw [sub_add_cancel, hinv, map_sub, LinearMap.sub_apply] at h
+    rw [dif_apply]
+    linear_combination -h
+  rw [cup0_apply']
+  have e : ∑ j : Fin r, B (part ρ g (dif ρ g v) j) (ρ (pre g j) (dif ρ g v j)) =
+      -∑ j : Fin r, q (dif ρ g v j) := by
+    linear_combination -hpart
+  rw [e, Finset.sum_congr rfl fun i _ => hloc i, ← Finset.sum_neg_distrib,
+    ← Finset.sum_sub_distrib]
+  refine Finset.sum_eq_zero fun i _ => ?_
+  rw [dif_apply, map_sub, refinement_symm q hq (v i) (ρ (g i) (v i))]
+  ring
+
+/-- **The cup product is alternating** when the form on the coefficients is the polar form
+of an invariant function. -/
+theorem cup_self (hB : ∀ γ u v, B (ρ γ u) (ρ γ v) = B u v) (x : H1par ρ g) :
+    cup ρ g B hB x x = 0 := by
+  obtain ⟨c, rfl⟩ := Submodule.Quotient.mk_surjective _ x
+  obtain ⟨v, hv⟩ := Zpar_le_range_dif ρ g c.2
+  rw [cup_mk hB c c hv, ← hv]
+  refine cup0_self q hq hinv ?_
+  rw [hv]
+  exact (mem_Zpar.mp c.2).1
+
+end refinement
+
 end Parabolic

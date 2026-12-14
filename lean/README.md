@@ -46,6 +46,9 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Equation (1): G^⊥ = G ∩ P0; G is perfect | `golay_orth`, `one_mem_golay`, `golay_perfect` | `M23/Golay.lean` |
 | The even Golay code G₀ has dimension 11 and is an M23-stable Lagrangian of P0 | `finrank_golay₀`, `golay_lagrangian` | `M23/ResultA.lean` |
 | Theorem 4.1 (Result A) for every tuple of M23 with product one generating a transitive group: exact sequence, dim H¹par(P0) from Riemann-Hurwitz, dim W = half, W^⊥ = W | `resultA_exact`, `resultA_genus`, `resultA_half`, `resultA_lagrangian`, `cupP0_nondegenerate` | `M23/ResultA.lean` |
+| The cup product on H¹par(P0) is alternating (it has the invariant quadratic refinement "half the weight") | `cupP0_self`, `PerfectCode.q0_add`, `Parabolic.cup_self` | `M23/ResultA.lean`, `M23/PerfectCode.lean`, `M23/Cup.lean` |
+| Proposition 4.5, linear algebra: quadratic refinements of a symplectic form over 𝔽₂ with a Lagrangian W; those vanishing on W form one coset of W and are even; the other cosets are half even, half odd, and correspond to the nonzero linear forms on W | `Theta.Refines.shift_vanishes_iff`, `signSum_shift`, `sum_coset_eq_zero`, `ker_domRestrict₂`, `surjective_domRestrict₂` | `M23/Theta.lean` |
+| Proposition 4.5 for M23 tuples; for the Nielsen class, 136 even and 120 odd refinements | `exists_theta`, `theta_vanishing`, `theta_parity`, `theta_coset`, `theta_linear_forms`, `theta_count_Ni` | `M23/ResultA.lean` |
 | Remark 4.6 and Result B, dimensions: for every triple of Ni(2A, 23A, 23B), dim H¹par(P0) = 8 and W is a Lagrangian of dimension 4 | `finrank_H1par_Ni`, `finrank_WG_Ni`, `orthogonal_WG_Ni`, `resultB_dimensions` | `M23/ResultA.lean` |
 
 Result A is formalized as a statement about the monodromy tuple: H¹par(P0) is the parabolic
@@ -53,7 +56,9 @@ cohomology of the tuple with coefficients in the even-weight vectors of 𝔽₂�
 product. The identification of this space with H¹(X, 𝔽₂) = Jac(X)[2], of the cup product
 with the Weil pairing, and the action of the Galois group belong to the étale cohomology of
 curves, which Mathlib does not have; they are not formalized and nothing in the table
-depends on them.
+depends on them. In the same way Proposition 4.5 is formalized for the quadratic refinements
+of the cup product; that these are the forms q_ϑ of the theta characteristics of the curve
+is a theorem of Mumford and is not formalized.
 
 ## What is assumed
 
@@ -127,7 +132,8 @@ cd lean && python3 gen/emit.py
 | `M23/PerfectCode.lean` | Perfect binary codes: coset leaders, fixed spaces, Theorem 4.1 for any such code. |
 | `M23/Kit/BitCode.lean`, `M23/Kit/Bits.lean` | Vectors of 𝔽₂²³ as bit masks, and the link with `Fin 23 → ZMod 2`. |
 | `M23/Golay.lean` | The Golay code of M23: dimension, minimum weight, dual, perfectness. |
-| `M23/ResultA.lean` | Result A for M23, and the dimensions for the Nielsen class. |
+| `M23/Theta.lean` | Quadratic refinements of a symplectic form over 𝔽₂ with a Lagrangian. |
+| `M23/ResultA.lean` | Result A for M23, the dimensions for the Nielsen class, theta characteristics. |
 | `M23/Audit.lean` | Axiom audit. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |

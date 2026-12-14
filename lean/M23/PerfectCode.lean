@@ -124,7 +124,99 @@ theorem rep0_coe (γ : H) (x : P0 𝔽 n) :
 
 theorem dot0_apply (x y : P0 𝔽 n) : dot0 x y = dot 𝔽 n x y := rfl
 
+/-! ### The quadratic refinement
+
+Half the weight of an even vector, modulo `2`, is a quadratic form on `P0` that is invariant
+under all permutations and whose polar form is the standard form.  Hence the standard form
+on `P0` is alternating, and so is the cup product on `H¹par(P0)`. -/
+
+theorem natCast_hammingNorm (u : Fin n → 𝔽) : ((hammingNorm u : ℕ) : 𝔽) = ∑ i, u i := by
+  unfold hammingNorm
+  rw [Finset.card_filter, Nat.cast_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have key : ∀ a : 𝔽, ((if a ≠ 0 then 1 else 0 : ℕ) : 𝔽) = a := by decide
+  exact key (u i)
+
+theorem even_hammingNorm (u : P0 𝔽 n) : 2 ∣ hammingNorm (u : Fin n → 𝔽) := by
+  have h := natCast_hammingNorm (u : Fin n → 𝔽)
+  have h0 : ∑ i, (u : Fin n → 𝔽) i = 0 := mem_P0.mp u.2
+  rw [h0] at h
+  exact (ZMod.natCast_eq_zero_iff _ 2).mp h
+
+/-- `|u + v| + 2 |u ∩ v| = |u| + |v|`. -/
+theorem hammingNorm_add (u v : Fin n → 𝔽) :
+    hammingNorm (u + v) + 2 * (Finset.univ.filter fun i => u i ≠ 0 ∧ v i ≠ 0).card =
+      hammingNorm u + hammingNorm v := by
+  unfold hammingNorm
+  rw [Finset.card_filter, Finset.card_filter, Finset.card_filter, Finset.card_filter,
+    Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have key : ∀ a b : 𝔽, (if a + b ≠ 0 then 1 else 0) + 2 * (if a ≠ 0 ∧ b ≠ 0 then 1 else 0) =
+      (if a ≠ 0 then 1 else 0 : ℕ) + (if b ≠ 0 then 1 else 0) := by decide
+  exact key (u i) (v i)
+
+theorem natCast_card_inter (u v : Fin n → 𝔽) :
+    (((Finset.univ.filter fun i => u i ≠ 0 ∧ v i ≠ 0).card : ℕ) : 𝔽) = dot 𝔽 n u v := by
+  rw [Finset.card_filter, Nat.cast_sum, dot_apply]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have key : ∀ a b : 𝔽, ((if a ≠ 0 ∧ b ≠ 0 then 1 else 0 : ℕ) : 𝔽) = a * b := by decide
+  exact key (u i) (v i)
+
+/-- Half the weight of an even vector, modulo `2`. -/
+def q0 (u : P0 𝔽 n) : 𝔽 := ((hammingNorm (u : Fin n → 𝔽) / 2 : ℕ) : 𝔽)
+
+/-- The polar form of `q0` is the standard form. -/
+theorem q0_add (u v : P0 𝔽 n) : q0 (u + v) = q0 u + q0 v + dot0 u v := by
+  obtain ⟨a, ha⟩ := even_hammingNorm u
+  obtain ⟨b, hb⟩ := even_hammingNorm v
+  obtain ⟨c, hc⟩ := even_hammingNorm (u + v)
+  have h := hammingNorm_add (u : Fin n → 𝔽) (v : Fin n → 𝔽)
+  have hI := natCast_card_inter (u : Fin n → 𝔽) (v : Fin n → 𝔽)
+  have hc' : hammingNorm ((u : Fin n → 𝔽) + (v : Fin n → 𝔽)) = 2 * c := hc
+  rw [hc', ha, hb] at h
+  have h' : c + (Finset.univ.filter fun i =>
+      (u : Fin n → 𝔽) i ≠ 0 ∧ (v : Fin n → 𝔽) i ≠ 0).card = a + b := by omega
+  have h'' := congrArg (Nat.cast : ℕ → 𝔽) h'
+  rw [Nat.cast_add, Nat.cast_add, hI] at h''
+  have h2 : (2 : 𝔽) * dot 𝔽 n (u : Fin n → 𝔽) (v : Fin n → 𝔽) = 0 := by
+    rw [show (2 : 𝔽) = 0 by decide, zero_mul]
+  unfold q0
+  rw [hc, ha, hb, Nat.mul_div_cancel_left _ two_pos, Nat.mul_div_cancel_left _ two_pos,
+    Nat.mul_div_cancel_left _ two_pos, dot0_apply]
+  linear_combination h'' - h2
+
+theorem q0_rep0 (γ : H) (u : P0 𝔽 n) : q0 (rep0 H γ u) = q0 u := by
+  unfold q0
+  rw [rep0_coe, hammingNorm_permRep]
+
+/-- The standard form on `P0` is alternating. -/
+theorem dot0_self (u : P0 𝔽 n) : dot0 u u = 0 := by
+  rw [dot0_apply, dot_apply]
+  have key : ∀ a : 𝔽, a * a = a := by decide
+  rw [Finset.sum_congr rfl fun i _ => key ((u : Fin n → 𝔽) i)]
+  exact mem_P0.mp u.2
+
+/-- **The cup product on `H¹par(P0)` is alternating**, for any group of permutations and any
+tuple. -/
+theorem cup_self {r : ℕ} (g : Fin r → H)
+    (hB : ∀ γ u v, dot0 (rep0 H γ u) (rep0 H γ v) = dot0 u v) (x : H1par (rep0 H) g) :
+    cup (rep0 H) g dot0 hB x x = 0 :=
+  Parabolic.cup_self q0 q0_add (q0_rep0 H) hB x
+
 variable {H} {C : Submodule 𝔽 (Fin n → 𝔽)} {e : ℕ}
+
+/-- A perfect code is the sum of its even part and the line spanned by `𝟙`. -/
+theorem eq_sup (hC : IsPerfect C e) :
+    C = (C ⊓ P0 𝔽 n) ⊔ Submodule.span 𝔽 {one 𝔽 n} := by
+  apply le_antisymm
+  · intro c hc
+    have h1 : c - dot 𝔽 n (one 𝔽 n) c • one 𝔽 n ∈ C ⊓ P0 𝔽 n :=
+      ⟨C.sub_mem hc (C.smul_mem _ (one_mem hC)), sub_smul_one_mem hC c⟩
+    have h2 : dot 𝔽 n (one 𝔽 n) c • one 𝔽 n ∈ Submodule.span 𝔽 {one 𝔽 n} :=
+      Submodule.smul_mem _ _ (Submodule.subset_span rfl)
+    have h3 := Submodule.add_mem_sup h1 h2
+    rwa [sub_add_cancel] at h3
+  · exact sup_le inf_le_left ((Submodule.span_singleton_le_iff_mem _ _).mpr (one_mem hC))
 
 /-- **The even part of the code is Lagrangian in `P0`** [GM, Section 2.3]. -/
 theorem isLagrangian (hC : IsPerfect C e) (hH : ∀ σ ∈ H, C ≤ C.comap (permRep 𝔽 n σ)) :

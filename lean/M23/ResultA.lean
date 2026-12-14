@@ -19,6 +19,7 @@ What is proved here is the statement about the monodromy tuple.  The identificat
 Galois equivariance are geometry and are not formalized.
 -/
 import M23.Golay
+import M23.Theta
 
 namespace Mathieu
 
@@ -34,6 +35,10 @@ def golay₀ : Submodule 𝔽 (P0 𝔽 23) := even golay
 /-- The even Golay code is an `M₂₃`-stable Lagrangian of `P0` for the standard form. -/
 theorem golay_lagrangian : IsLagrangian (rep0 M23) dot0 golay₀ :=
   isLagrangian golay_perfect golay_stable
+
+/-- The Golay code is the sum of its even part and the line spanned by `𝟙`. -/
+theorem golay_eq_sup : golay = (golay ⊓ P0 𝔽 23) ⊔ Submodule.span 𝔽 {one 𝔽 23} :=
+  eq_sup golay_perfect
 
 theorem finrank_golay₀ : finrank 𝔽 golay₀ = 11 := by
   have h1 := golay_lagrangian.two_mul_finrank
@@ -86,6 +91,12 @@ omit hprod htrans in
 /-- Poincaré duality: the cup product on `H¹par(P0)` is nondegenerate. -/
 theorem cupP0_nondegenerate : (cupP0 g).Nondegenerate :=
   cup_nondegenerate golay_lagrangian.invariant golay_lagrangian.symm golay_lagrangian.nondeg
+
+omit hprod htrans in
+/-- The cup product on `H¹par(P0)` is alternating: with `cupP0_nondegenerate`, it is a
+symplectic form. -/
+theorem cupP0_self (x : H1par (rep0 M23) g) : cupP0 g x x = 0 :=
+  PerfectCode.cup_self M23 g golay_lagrangian.invariant x
 
 /-- **Result A, Lagrangian** [GM, Theorem 4.1(c)]: `W_G` is its own orthogonal for the cup
 product. -/
@@ -223,6 +234,91 @@ theorem orthogonal_WG_Ni : (cupP0 (tuple t)).orthogonal (WG (tuple t)) = WG (tup
   resultA_lagrangian (tuple t) (prod_tuple ht.2.2.2.1) (tuple_transitive ht)
 
 end nielsen
+
+/-! ### Theta characteristics [GM, Proposition 4.5]
+
+The quadratic refinements of the cup product on `H¹par(P0)` play the role of the theta
+characteristics of the curve; see `M23.Theta`. -/
+
+section theta
+
+variable {r : ℕ} (g : Fin r → M23) (hprod : (List.ofFn g).prod = 1)
+  (htrans : ∀ x y, ∃ σ ∈ Subgroup.closure (Set.range fun i => (g i : P23)), σ x = y)
+include hprod htrans
+
+/-- The cup product has a quadratic refinement that vanishes on `W_G`. -/
+theorem exists_theta : ∃ q, Theta.Refines (cupP0 g) q ∧ ∀ w ∈ WG g, q w = 0 := by
+  obtain ⟨q, hq⟩ := Theta.exists_refines (cupP0 g) (cupP0_self g)
+  obtain ⟨b, hb⟩ := hq.exists_vanishing (cupP0_nondegenerate g)
+    (resultA_lagrangian g hprod htrans)
+  exact ⟨Theta.shift (cupP0 g) q b, hq.shift b, hb⟩
+
+variable {q : H1par (rep0 M23) g → 𝔽} (hq : Theta.Refines (cupP0 g) q)
+  (hW : ∀ w ∈ WG g, q w = 0)
+include hq hW
+
+omit hprod htrans hW in
+/-- Every refinement is a translate `x ↦ q x + ⟨b, x⟩` of `q`, for a unique `b`. -/
+theorem theta_translate {q' : H1par (rep0 M23) g → 𝔽} (hq' : Theta.Refines (cupP0 g) q') :
+    ∃! b, q' = Theta.shift (cupP0 g) q b :=
+  hq.existsUnique_shift (cupP0_nondegenerate g) hq'
+
+/-- **Proposition 4.5 (a)**: the refinements that vanish on `W_G` are the translates of one
+of them by the elements of `W_G`, and they are even. -/
+theorem theta_vanishing (b : H1par (rep0 M23) g) :
+    (∀ w ∈ WG g, Theta.shift (cupP0 g) q b w = 0) ↔ b ∈ WG g :=
+  hq.shift_vanishes_iff (resultA_lagrangian g hprod htrans) hW b
+
+/-- **Parity**: the translate by `b` has sign sum `(-1)^(q b) |W_G|`; it is even exactly when
+`q b = 0`. -/
+theorem theta_parity [Fintype (H1par (rep0 M23) g)] [Fintype (WG g)]
+    (b : H1par (rep0 M23) g) :
+    Theta.signSum (Theta.shift (cupP0 g) q b) = Theta.sgn (q b) * Fintype.card (WG g) :=
+  hq.signSum_shift (resultA_lagrangian g hprod htrans) hW b
+
+/-- **Proposition 4.5 (b)**: in every other coset of `W_G`, half of the translates are even
+and half are odd. -/
+theorem theta_coset [Fintype (WG g)] {b : H1par (rep0 M23) g} (hb : b ∉ WG g) :
+    ∑ w : WG g, Theta.sgn (q (b + w)) = 0 :=
+  hq.sum_coset_eq_zero (resultA_lagrangian g hprod htrans) hW hb
+
+/-- **Proposition 4.5 (b)**: on `W_G` the translate by `b` is the linear form `⟨b, ·⟩`, and
+`b ↦ ⟨b, ·⟩` identifies the cosets of `W_G` with the linear forms on `W_G`. -/
+theorem theta_linear_forms :
+    (∀ b (w : WG g), Theta.shift (cupP0 g) q b w = (cupP0 g).domRestrict₂ (WG g) b w) ∧
+    LinearMap.ker ((cupP0 g).domRestrict₂ (WG g)) = WG g ∧
+    Function.Surjective ((cupP0 g).domRestrict₂ (WG g)) :=
+  ⟨fun b w => Theta.Refines.shift_restrict hW b w,
+    hq.ker_domRestrict₂ (resultA_lagrangian g hprod htrans),
+    Theta.Refines.surjective_domRestrict₂ (cupP0_nondegenerate g)⟩
+
+end theta
+
+/-- **Genus 4**: for a triple of the Nielsen class, a refinement `q` that vanishes on `W_G`
+has `136` zeros and `120` ones.  As `ϑ + b` is even exactly when `q b = 0`, these are the
+numbers of even and odd theta characteristics, and the `16` translates by `W_G` are even. -/
+theorem theta_count_Ni {t : Triple M23} (ht : t ∈ Ni C2A C23A C23B)
+    [Fintype (H1par (rep0 M23) (tuple t))]
+    {q : H1par (rep0 M23) (tuple t) → 𝔽} (hq : Theta.Refines (cupP0 (tuple t)) q)
+    (hW : ∀ w ∈ WG (tuple t), q w = 0) :
+    (Finset.univ.filter fun b => q b = 0).card = 136 ∧
+    (Finset.univ.filter fun b => q b ≠ 0).card = 120 := by
+  classical
+  have hcardV : Fintype.card (H1par (rep0 M23) (tuple t)) = 256 := by
+    rw [Module.card_eq_pow_finrank (K := 𝔽), finrank_H1par_Ni ht, ZMod.card]
+    norm_num
+  have hcardW : Fintype.card (WG (tuple t)) = 16 := by
+    rw [Module.card_eq_pow_finrank (K := 𝔽), finrank_WG_Ni ht, ZMod.card]
+    norm_num
+  have h1 := hq.signSum_eq (orthogonal_WG_Ni ht) hW
+  have h2 := Theta.two_mul_card_zeros q
+  have h3 : (Finset.univ.filter fun b => q b = 0).card +
+      (Finset.univ.filter fun b => q b ≠ 0).card =
+        (Finset.univ : Finset (H1par (rep0 M23) (tuple t))).card :=
+    Finset.card_filter_add_card_filter_not _
+  rw [Finset.card_univ, hcardV] at h3
+  rw [h1, hcardV, hcardW] at h2
+  constructor <;> omega
 
 /-! ### The triple of Huang et al. -/
 

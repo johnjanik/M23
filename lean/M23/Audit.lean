@@ -176,3 +176,73 @@ import M23.ResultA
 /-- info: 'Mathieu.resultB_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.resultB_dimensions
+
+/-- info: 'Parabolic.cup_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.cup_self
+
+/-- info: 'PerfectCode.cup_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.cup_self
+
+/-- info: 'PerfectCode.eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.eq_sup
+
+/-- info: 'Mathieu.cupP0_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cupP0_self
+
+/-- info: 'Mathieu.golay_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_eq_sup
+
+/-! ### Theta characteristics (GM Proposition 4.5) -/
+
+/-- info: 'Theta.exists_refines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.exists_refines
+
+/-- info: 'Theta.Refines.existsUnique_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.existsUnique_shift
+
+/-- info: 'Theta.Refines.shift_vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.shift_vanishes_iff
+
+/-- info: 'Theta.Refines.signSum_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.signSum_shift
+
+/-- info: 'Theta.Refines.sum_coset_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.sum_coset_eq_zero
+
+/-- info: 'Theta.Refines.ker_domRestrict₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.ker_domRestrict₂
+
+/-- info: 'Mathieu.exists_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_theta
+
+/-- info: 'Mathieu.theta_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_vanishing
+
+/-- info: 'Mathieu.theta_parity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_parity
+
+/-- info: 'Mathieu.theta_coset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_coset
+
+/-- info: 'Mathieu.theta_linear_forms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_linear_forms
+
+/-- info: 'Mathieu.theta_count_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_count_Ni

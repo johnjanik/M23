@@ -457,8 +457,8 @@ STATUS = {
     "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
     "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
-    "C2": ("part", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_stable, "
-                   "golay_lagrangian (not yet: the form on P0 is alternating)"),
+    "C2": ("done", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_eq_sup, "
+                   "golay_stable, golay_lagrangian, PerfectCode.dot0_self"),
     "C3": ("done", "Mathieu.golay_perfect, min_weight"),
     "C4": ("done", "PerfectCode.exists_fixed_lift, leader_fixed"),
     "C5": ("done", "PerfectCode.finrank_fixed_even, finrank_fixed_quot"),
@@ -468,8 +468,10 @@ STATUS = {
     "PC4": ("done", "Parabolic.cup, cup_nondegenerate, cup_eq_zero_of_isotropic"),
     "A1": ("done", "Mathieu.resultA_exact, resultA_genus, resultA_half, "
                    "resultA_lagrangian; PerfectCode.isLagrangian, admissible"),
+    "A5": ("done", "Theta.Refines.shift_vanishes_iff, signSum_shift, sum_coset_eq_zero, "
+                   "ker_domRestrict₂; Mathieu.exists_theta, theta_count_Ni"),
     "B1": ("part", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, "
-                   "orthogonal_WG_Ni, cupP0_nondegenerate (not yet: alternating, bases)"),
+                   "orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self (not yet: bases)"),
     "N1": ("done", "Nielsen.Ni, NiIn"),
     "N2": ("done", "Nielsen.Triple.braid, Q₁_mem_Ni, Q₂_mem_Ni"),
     "N3": ("done", "Nielsen.Triple.Q₁_Q₁, Q₂_Q₂, Nielsen.ncard_braidOrbit, braidOrbit_inter_all"),
