@@ -7,8 +7,9 @@ y in each orbit this file gives a word
 
     g2^e0 y^f1 g2^e1 y^f2 g2^e2 y^f3 g2^e3 = g1,
 
-so that <g2, y> = M23.  Lean recomputes the orbits and checks the words; nothing here is
-trusted.
+so that <g2, y> = M23, and the least label in the orbit, where the label of a marked
+generator w is the number with base 32 digits 0, w(0), w^2(0), ..., most significant first.
+Lean recomputes the orbits, their least labels and the words; nothing here is trusted.
 """
 import os
 import sys
@@ -29,6 +30,14 @@ def marked(y):
     while p != P1:
         p, k = y[p], k + 1
     return power(y, k)
+
+
+def label(w):
+    """The number with base 32 digits 0, w(0), w^2(0), ..., most significant first."""
+    acc, p = 0, 0
+    for _ in range(N):
+        acc, p = acc * 32 + p, w[p]
+    return acc
 
 
 def mu(k):
@@ -78,13 +87,14 @@ def build():
         size = len(set(orbit))
         assert size in (23, 253) and len(set(orbit[:size])) == size
         rest -= set(orbit)
-        reps.append((y, size))
-    assert len(reps) == 163 and sum(s for _, s in reps) == 40319
+        reps.append((y, size, min(label(w) for w in orbit)))
+    assert len(reps) == 163 and sum(s for _, s, _ in reps) == 40319
+    assert len({m for _, _, m in reps}) == 163
 
     powers = [power(G2, i) for i in range(N)]
     target = {mul(mul(powers[i], G1), powers[j]): (i, j) for i in range(N) for j in range(N)}
     out = []
-    for y, size in reps:
+    for y, size, low in reps:
         ypow = [power(y, f) for f in range(N)]
         yinv = [inv(q) for q in ypow]
         found, short = None, []
@@ -118,7 +128,7 @@ def build():
         for k, e in enumerate(word):
             v = mul(v, power(G2 if k % 2 == 0 else y, e))
         assert v == G1
-        out.append((y, size, word))
+        out.append((y, size, word, low))
     return out
 
 
@@ -127,14 +137,15 @@ def emit(out_dir, header):
     out = [header, "import M23.Kit.Code", "", "namespace M23.Data", "open M23.Kit", ""]
     out.append("/-- One entry for each orbit of the normalizer of `⟨g₂⟩` on the other Sylow\n"
                "23-subgroups of `M₂₃`: the generator `y` sending `0` to `g₂ 0` (with its inverse),\n"
-               "the length of the orbit, and exponents `[e₀, f₁, e₁, f₂, e₂, f₃, e₃]` with\n"
-               "`g₂^e₀ y^f₁ g₂^e₁ y^f₂ g₂^e₂ y^f₃ g₂^e₃ = g₁`. -/")
-    rows = ["((%d, %d), %d, %s)" % (code(y), code(inv(y)), size, word) for y, size, word in reps]
-    out.append("def sylReps : List (Pair × Nat × List Nat) :=\n  [" + ",\n   ".join(rows) + "]\n")
+               "the length of the orbit, exponents `[e₀, f₁, e₁, f₂, e₂, f₃, e₃]` with\n"
+               "`g₂^e₀ y^f₁ g₂^e₁ y^f₂ g₂^e₂ y^f₃ g₂^e₃ = g₁`, and the least label in the orbit. -/")
+    rows = ["((%d, %d), %d, %s, %d)" % (code(y), code(inv(y)), size, word, low)
+            for y, size, word, low in reps]
+    out.append("def sylReps : List (Pair × Nat × List Nat × Nat) :=\n  [" + ",\n   ".join(rows) + "]\n")
     out.append("end M23.Data")
     open(os.path.join(out_dir, "Transitive.lean"), "w").write("\n".join(out) + "\n")
 
 
 if __name__ == "__main__":
     r = build()
-    print(len(r), sorted({s for _, s, _ in r}))
+    print(len(r), sorted({s for _, s, _, _ in r}))

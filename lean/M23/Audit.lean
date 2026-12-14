@@ -30,6 +30,7 @@ import M23.ConjCohomology
 import M23.Centralizer
 import M23.Census
 import M23.OrderEight
+import M23.Transitive
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -600,6 +601,22 @@ import M23.OrderEight
 /-- info: 'Mathieu.not_inverted_of_orderOf_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.not_inverted_of_orderOf_eq_eight
+
+/-- info: 'Mathieu.card_Nrm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_Nrm
+
+/-- info: 'Mathieu.closure_eq_M23_of_pow_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.closure_eq_M23_of_pow_23
+
+/-- info: 'Mathieu.eq_M23_of_conj_not_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.eq_M23_of_conj_not_mem
+
+/-- info: 'Mathieu.eq_M23_of_transitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.eq_M23_of_transitive
 
 /-! ### Theorems that use the compiled census -/
 
