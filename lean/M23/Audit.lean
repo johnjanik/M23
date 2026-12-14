@@ -32,6 +32,7 @@ import M23.Census
 import M23.OrderEight
 import M23.Transitive
 import M23.Even
+import M23.FourTransitive
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -634,6 +635,18 @@ import M23.Even
 /-- info: 'Mathieu.M23_le_alternatingGroup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.M23_le_alternatingGroup
+
+/-- info: 'Mathieu.fourTransitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.fourTransitive
+
+/-- info: 'Mathieu.exists_mem_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_mem_apply
+
+/-- info: 'Mathieu.level_entry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.level_entry
 
 /-! ### Theorems that use the compiled census -/
 

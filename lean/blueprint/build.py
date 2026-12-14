@@ -507,7 +507,7 @@ STATUS = {
     "K4": ("done", "M23.Kit.vec, permRep_vec, hammingNorm_vec, dot_vec, exists_comb"),
     "M1": ("done", "Mathieu.M23, generators_as_printed"),
     "M2": ("done", "Mathieu.g₁_mul_g₂_mul_g₃, cycleType_g₁, cycleType_g₂, cycleType_g₃, M23_le_alternatingGroup"),
-    "M3": ("part", "Mathieu.card_M23, mem_M23_iff (the order)"),
+    "M3": ("done", "Mathieu.card_M23, mem_M23_iff, fourTransitive, exists_mem_apply"),
     "M4": ("done", "Mathieu.IsHeptad, isHeptad_iff, heptad_inter, steiner, ncard_heptads, "
                    "weight7_orbit"),
     "M8": ("done", "Mathieu.card_cycleType, cycleType_mem_table1, table1, census_eq "

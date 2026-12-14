@@ -29,6 +29,7 @@ by compiled code; every other row is checked by the kernel alone.
 | M23 = ⟨g1, g2⟩ with the printed generators, g1 g2 g3 = 1 | `Mathieu.M23`, `generators_as_printed`, `g₁_mul_g₂_mul_g₃` | `M23/Group.lean` |
 | \|M23\| = 10 200 960, with a decision procedure for membership | `card_M23`, `mem_M23_iff` | `M23/Group.lean` |
 | g1 is a product of eight transpositions and fixes seven points; g2 and g3 are 23-cycles; M23 lies in the alternating group | `cycleType_g₁`, `cycleType_g₂`, `cycleType_g₃`, `card_fixedPoints_g₁`, `M23_le_alternatingGroup` | `M23/Even.lean` |
+| M23 is 4-transitive on the 23 points | `fourTransitive`, `exists_mem_apply` | `M23/FourTransitive.lean` |
 | \|Ni^in(2A, 23A, 23B)\| = 7, represented by Table 1 (Section 2, Section 7) | `ncard_NiIn`, `NiIn_eq`, `table_as_printed` | `M23/Passport.lean` |
 | The classes 2A, 23A, 23B are distinct | `C2A_ne_C23A`, `C2A_ne_C23B`, `C23A_ne_C23B` | `M23/Passport.lean` |
 | Proposition 3.1: real points are the fixed points of conjugation | `Nielsen.realPtEquiv` | `M23/RealPoints.lean` |
@@ -204,6 +205,7 @@ cd lean && python3 gen/emit.py
 | `M23/TransitiveCheck.lean` | Labels of the subgroups of order 23 and the kernel computation of the 163 orbits of the normalizer of ⟨g₂⟩ on them. |
 | `M23/Transitive.lean` | The normalizer of ⟨g₂⟩ has order 253; transitive subgroups of M23. |
 | `M23/Even.lean` | Cycle types of the generators; M23 lies in the alternating group. |
+| `M23/FourTransitive.lean` | M23 is 4-transitive; the table entries of the first six levels of the chain. |
 | `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use the compiled census. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |
