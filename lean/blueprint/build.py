@@ -340,11 +340,15 @@ node("B3", "K", 2, "Fifteen lifts, all generating",
      "does not. The same holds for all seven classes of the Nielsen class.",
      "A3 with dim W = 4 from B1.", "GM Thm B (iv)",
      ["A3", "B1"])
-node("B4", "N", 3, "Orders 15 and 7 generate GL4(F2)",
+node("B4", "K", 3, "Orders 15 and 7 generate GL4(F2)",
      "A subgroup of GL4(F2) containing an element of order 15 and an element of "
      "order 7 is the whole group.",
-     "Exhaustive check over the elements of order 7 against one Singer cycle. "
-     "The paper uses the ATLAS list of maximal subgroups of A8.",
+     "GL4(F2) acts on the 16 vectors; its image in Sym(23) has order 20160 by a "
+     "stabilizer chain. By Sylow for 5 the element of order 15 is conjugate "
+     "to a generator of a fixed Singer group; by Sylow for 7 it is enough to treat "
+     "the 384 elements y of order 7 fixing a vector, and for each a listed word in "
+     "the Singer cycle and y is a transvection. Kernel only. The paper uses the "
+     "ATLAS list of maximal subgroups of A8.",
      "GM Thm 4.8 (ii)")
 node("B5", "X", 0, "Point counts on F(T, V) = 0",
      "The numbers of points of X over the fields with p^k elements, k at most 4, "
@@ -533,6 +537,7 @@ STATUS = {
                    "closure_eq_M23_of_pow_23, Nrm, card_Nrm"),
     "M7": ("done", "Mathieu.centralizer_g₂, conj_of_order_23, mk_eq_C23A_or_C23B, C23B_eq_mk_inv, conj_g₂_iff_even, C23A_ne_C23B"),
     "F1": ("done", "Mathieu.ncard_classVectors, ncard_real_classVectors, ncard_classVector, ncard_real_classVector, mk_eq_Cl_iff, tri_fiber, kappa_tri_iff; ncensus_eq, cen_eq (compiled)"),
+    "B4": ("done", "Mathieu.GL4.eq_top_of_orders, eq_L_of_orders, toPerm, range_toPerm, card_L (kernel only)"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
     "C2": ("done", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_eq_sup, "
                    "golay_stable, golay_lagrangian, PerfectCode.dot0_self"),

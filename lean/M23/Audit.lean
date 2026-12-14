@@ -39,6 +39,7 @@ import M23.Classes23
 import M23.AutSteiner
 import M23.Bases
 import M23.ClassVectors
+import M23.GL4
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -753,6 +754,22 @@ import M23.ClassVectors
 /-- info: 'Mathieu.realB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.realB_iff
+
+/-- info: 'Mathieu.GL4.card_L' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.GL4.card_L
+
+/-- info: 'Mathieu.GL4.eq_L_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.GL4.eq_L_of_orders
+
+/-- info: 'Mathieu.GL4.range_toPerm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.GL4.range_toPerm
+
+/-- info: 'Mathieu.GL4.eq_top_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.GL4.eq_top_of_orders
 
 /-! ### Theorems that use compiled evaluations -/
 
