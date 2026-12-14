@@ -153,6 +153,11 @@ def emit_steiner():
     steiner.emit(OUT, HEADER)
 
 
+def emit_transitive():
+    import transitive
+    transitive.emit(OUT, HEADER)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     emit_gens()
@@ -165,3 +170,4 @@ if __name__ == "__main__":
     emit_ovals()
     emit_conj()
     emit_centralizer()
+    emit_transitive()

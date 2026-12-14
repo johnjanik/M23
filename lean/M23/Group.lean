@@ -106,6 +106,15 @@ theorem mem_M23_iff (σ : P23) : σ ∈ M23 ↔ sift chain (code σ) = true :=
 theorem card_M23 : Nat.card M23 = 10200960 := by
   rw [chain_spec_M23.2, chain_sizes]
 
+open Classical in
+/-- The order of `M₂₃`, as the number of permutations of the 23 points that lie in it. -/
+theorem card_M23_filter : (Finset.univ.filter (· ∈ M23)).card = 10200960 := by
+  have h : (↑(Finset.univ.filter (· ∈ M23)) : Set P23) = (M23 : Set P23) := by
+    ext σ
+    simp
+  rw [← Set.ncard_coe_finset, h, ← card_M23]
+  exact (Nat.card_coe_set_eq _).symm
+
 theorem g₃_mem : g₃ ∈ M23 := by
   rw [mem_M23_iff, code_g₃]; decide +kernel
 

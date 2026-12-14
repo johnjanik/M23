@@ -426,14 +426,6 @@ theorem census_sum :
     rfl
 
 open Classical in
-theorem card_M23_filter : (Finset.univ.filter (· ∈ M23)).card = 10200960 := by
-  have h : (↑(Finset.univ.filter (· ∈ M23)) : Set P23) = (M23 : Set P23) := by
-    ext σ
-    simp
-  rw [← Set.ncard_coe_finset, h, ← card_M23]
-  exact (Nat.card_coe_set_eq _).symm
-
-open Classical in
 /-- The number of elements of `M₂₃` in each bucket. -/
 theorem card_bkt {k : ℕ} (hk : k < 14) :
     ((Finset.univ.filter (· ∈ M23)).filter fun σ => bkt σ = k).card = buckets.getD k 0 := by
