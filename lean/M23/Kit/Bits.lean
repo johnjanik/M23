@@ -221,4 +221,16 @@ theorem shifts_mem {σ : P23} {T : Submodule 𝔽 (Fin 23 → 𝔽)}
       rw [← permRep_vec]
       exact hT hm
 
+/-- The entries of `shifts` are the images under the powers of the permutation. -/
+theorem mem_shifts {σ : P23} : ∀ (k m b : ℕ), b ∈ shifts (code σ⁻¹) k m →
+    ∃ j < k, vec 23 b = permRep 𝔽 23 (σ ^ j) (vec 23 m)
+  | 0, _, _, h => by simp [shifts] at h
+  | k + 1, m, b, h => by
+    rw [shifts, List.mem_cons] at h
+    rcases h with rfl | h
+    · exact ⟨0, Nat.succ_pos k, by simp⟩
+    · obtain ⟨j, hj, e⟩ := mem_shifts k _ b h
+      refine ⟨j + 1, Nat.succ_lt_succ hj, ?_⟩
+      rw [e, ← permRep_vec, pow_succ, Parabolic.map_mul_apply]
+
 end M23.Kit

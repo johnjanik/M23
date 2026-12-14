@@ -411,4 +411,77 @@ theorem chain_stab (L : Level) (rest : List Level)
   rw [hu1, one_mul]
   exact hh
 
+/-! ### The levels of a chain -/
+
+theorem wf_drop : ∀ (Ls : List Level) (i : ℕ), wf Ls = true → wf (Ls.drop i) = true
+  | Ls, 0, h => by simpa using h
+  | [], i + 1, _ => by simp [wf]
+  | L :: rest, i + 1, h => by
+    simp only [wf, Bool.and_eq_true] at h
+    simpa using wf_drop rest i h.2
+
+theorem gens_drop_subset : ∀ (Ls : List Level) (i : ℕ) {e : Pair},
+    e ∈ gens (Ls.drop i) → e ∈ gens Ls
+  | Ls, 0, e, h => by simpa using h
+  | [], i + 1, e, h => by simpa using h
+  | L :: rest, i + 1, e, h => by
+    rw [gens_cons]
+    exact List.mem_append_right _ (gens_drop_subset rest i (by simpa using h))
+
+/-- The table entries of a level are elements of the group of the chain. -/
+theorem Level.entries_valid {L : Level} {rest : List Level} (hok : L.ok rest = true)
+    (hv : ∀ e ∈ gens (L :: rest), ∃ σ : P23, IsPairOf σ e) :
+    ∀ e ∈ L.entries, Valid (Subgroup.closure (genSet (L :: rest))) e := by
+  obtain ⟨-, -, -, -, htree, -⟩ := Level.ok_spec hok
+  have F2 : ∀ e ∈ gens (L :: rest), Valid (Subgroup.closure (genSet (L :: rest))) e :=
+    fun e he => by
+      obtain ⟨σ, hσ⟩ := hv e he
+      refine ⟨σ, Subgroup.subset_closure ?_, hσ⟩
+      have h1 : e = (code σ, code σ⁻¹) := hσ
+      show (code σ, code σ⁻¹) ∈ gens (L :: rest)
+      rw [← h1]
+      exact he
+  exact fun e he => run_valid L.prog _ (fun f hf => by
+    rcases List.mem_cons.mp hf with rfl | hf
+    · exact valid_idPair _
+    · exact F2 f hf) e (htree e he)
+
+/-- The group of the later levels fixes the base point of a level. -/
+theorem Level.fix_of_mem {L : Level} {rest : List Level} (hok : L.ok rest = true) {τ : P23}
+    (hτ : τ ∈ Subgroup.closure (genSet rest)) : ap (code τ) L.b = L.b := by
+  obtain ⟨hb, -, -, hfix, -, -⟩ := Level.ok_spec hok
+  have hle : Subgroup.closure (genSet rest) ≤ MulAction.stabilizer P23 (⟨L.b, hb⟩ : Fin 23) := by
+    rw [Subgroup.closure_le]
+    intro τ hτ
+    rw [SetLike.mem_coe, MulAction.mem_stabilizer_iff, Equiv.Perm.smul_def,
+      ← ap_code_eq_iff τ L.b hb]
+    exact hfix _ hτ
+  have := hle hτ
+  rwa [MulAction.mem_stabilizer_iff, Equiv.Perm.smul_def, ← ap_code_eq_iff τ L.b hb] at this
+
+/-- The orbit of the base point: for each entry of the table, the group of the chain has
+an element sending the base point to the position of the entry. -/
+theorem Level.orbit {L : Level} {rest : List Level} (hok : L.ok rest = true)
+    (hv : ∀ e ∈ gens (L :: rest), ∃ σ : P23, IsPairOf σ e) {p : ℕ} {e : Pair}
+    (he : L.tab.getD p none = some e) :
+    ∃ σ ∈ Subgroup.closure (genSet (L :: rest)), ap (code σ) L.b = p := by
+  obtain ⟨-, htab, -, -, -, -⟩ := Level.ok_spec hok
+  obtain ⟨υ, hυ, hp⟩ := Level.entries_valid hok hv e (getD_some_mem_entries he)
+  rw [IsPairOf] at hp
+  subst hp
+  exact ⟨υ, hυ, htab _ _ he⟩
+
+/-- The codes of the elements of `prodSet` are listed by `allProds`. -/
+theorem mem_allProds : ∀ (Ls : List Level) {σ : P23}, σ ∈ prodSet Ls → code σ ∈ allProds Ls
+  | [], σ, h => by
+    have h1 : σ = 1 := h
+    subst h1
+    rw [code_one]
+    simp [allProds]
+  | L :: rest, σ, h => by
+    obtain ⟨u, hu, t, ht, rfl⟩ := Set.mem_mul.mp h
+    rw [allProds, List.mem_flatMap]
+    exact ⟨(code u, code u⁻¹), getD_some_mem_entries hu,
+      List.mem_map.mpr ⟨code t, mem_allProds rest ht, (code_mul u t).symm⟩⟩
+
 end M23.Kit

@@ -94,9 +94,14 @@ node("M3", "K", 1, "|M23| = 10 200 960, 4-transitive",
      "GM 2.1, 9", ["M1", "K2"])
 node("M4", "K", 1, "Steiner system: 253 heptads",
      "The orbit S of Fix(g1) under M23 has 253 members of size 7, every 4-subset "
-     "of the 23 points lies in exactly one of them, and M23 preserves S.",
-     "Orbit certificate (K3) and a count over the 8855 four-subsets.", "GM 2.1",
-     ["M1", "K3"])
+     "of the 23 points lies in exactly one of them, and M23 preserves S. The "
+     "heptads are exactly the supports of the code words of weight 7.",
+     "From the Golay code. Two heptads through a 4-set differ by a word of "
+     "weight at most 6, so they are equal (minimum weight 7). A 4-set v has a "
+     "coset leader e of weight at most 3 (perfectness), and v + e is a word of "
+     "weight 7 containing v. The kernel checks that the 253 words of weight 7 "
+     "are 11 orbits of the 23-cycle, with representatives in the orbit of "
+     "Fix(g1).", "GM 2.1", ["C2", "C3"])
 node("M6", "K", 1, "One class of involutions (3795)",
      "The conjugacy class 2A of g1 has 3795 elements, C(g1) has order 2688, and "
      "every involution of M23 lies in 2A.",
@@ -129,8 +134,8 @@ node("M8", "N", 3, "Census of all elements by cycle type",
 # ---------------------------------------------------------------- code
 node("C1", "def", 2, "Modules P, P0, G, G0, Q",
      "P = F2^23 with the dot product; P0 the even-weight vectors; G the span of "
-     "the 253 heptads (the Golay code); G0 = G meet P0; Q = P0/G0.",
-     "Definition.", "GM 2.3", ["M4", "K4"])
+     "the images of Fix(g1) under M23 (the Golay code); G0 = G meet P0; Q = P0/G0.",
+     "Definition.", "GM 2.3", ["M1", "K4"])
 node("C2", "K", 2, "G-perp = G0, dimensions 12 and 11",
      "dim G = 12, dim G0 = 11, the orthogonal of G is G0, G = G0 + <1>, and M23 "
      "preserves G and G0. The form on P0 is alternating and nondegenerate and G0 "
@@ -469,6 +474,8 @@ STATUS = {
     "M1": ("done", "Mathieu.M23, generators_as_printed"),
     "M2": ("part", "Mathieu.g₁_mul_g₂_mul_g₃ (product one)"),
     "M3": ("part", "Mathieu.card_M23, mem_M23_iff (the order)"),
+    "M4": ("done", "Mathieu.IsHeptad, isHeptad_iff, heptad_inter, steiner, ncard_heptads, "
+                   "weight7_orbit"),
     "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
     "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
@@ -493,6 +500,7 @@ STATUS = {
                    "ker_domRestrict₂; Mathieu.exists_theta, theta_count_Ni"),
     "B1": ("part", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, "
                    "orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self (not yet: bases)"),
+    "E3": ("done", "Mathieu.c₀, real_structure, c₀_unique, c₀_sq, c₀_comm, card_fix_c₀_g₁"),
     "N1": ("done", "Nielsen.Ni, NiIn"),
     "N2": ("done", "Nielsen.Triple.braid, Q₁_mem_Ni, Q₂_mem_Ni"),
     "N3": ("done", "Nielsen.Triple.Q₁_Q₁, Q₂_Q₂, Nielsen.ncard_braidOrbit, braidOrbit_inter_all"),

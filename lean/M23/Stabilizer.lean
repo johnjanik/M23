@@ -18,13 +18,6 @@ namespace Mathieu
 
 open M23.Kit M23.Data
 
-/-- The strong generators of the chain generate `M₂₃`. -/
-theorem closure_genSet_chain : Subgroup.closure (genSet chain) = M23 := by
-  refine chain_closure chain M23 {g₁, g₂} rfl valid_gens chain_wf fun σ hσ => ?_
-  rcases hσ with rfl | rfl
-  · rw [code_g₁]; decide +kernel
-  · rw [code_g₂]; decide +kernel
-
 theorem stab_check :
     (gens chain.tail).map Prod.fst = pairProds stabOdd ∧
       stabOdd.all (oddOK chain) = true := by

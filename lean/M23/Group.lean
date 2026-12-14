@@ -91,6 +91,13 @@ theorem chain_spec_M23 :
   · rw [code_g₁]; decide +kernel
   · rw [code_g₂]; decide +kernel
 
+/-- The strong generators of the chain generate `M₂₃`. -/
+theorem closure_genSet_chain : Subgroup.closure (genSet chain) = M23 := by
+  refine chain_closure chain M23 {g₁, g₂} rfl valid_gens chain_wf fun σ hσ => ?_
+  rcases hσ with rfl | rfl
+  · rw [code_g₁]; decide +kernel
+  · rw [code_g₂]; decide +kernel
+
 /-- Membership in `M₂₃` is decided by stripping through the chain. -/
 theorem mem_M23_iff (σ : P23) : σ ∈ M23 ↔ sift chain (code σ) = true :=
   chain_spec_M23.1 σ

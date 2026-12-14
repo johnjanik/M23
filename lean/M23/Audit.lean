@@ -16,6 +16,8 @@ import M23.Achiral
 import M23.Normalizer
 import M23.Lagrangian
 import M23.ResultB
+import M23.Conjugation
+import M23.Steiner
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -336,3 +338,45 @@ import M23.ResultB
 /-- info: 'Mathieu.resultB_lifts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.resultB_lifts
+
+/-! ### The real structure `c₀` and the Steiner system -/
+
+/-- info: 'Mathieu.c₀_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.c₀_unique
+
+/-- info: 'Mathieu.card_fix_c₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fix_c₀
+
+/-- info: 'Mathieu.card_fix_c₀_g₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fix_c₀_g₁
+
+/-- info: 'Mathieu.card_fix_c₀_mul_g₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fix_c₀_mul_g₁
+
+/-- info: 'Mathieu.real_structure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.real_structure
+
+/-- info: 'Mathieu.weight7_orbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.weight7_orbit
+
+/-- info: 'Mathieu.isHeptad_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isHeptad_iff
+
+/-- info: 'Mathieu.heptad_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_inter
+
+/-- info: 'Mathieu.steiner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.steiner
+
+/-- info: 'Mathieu.ncard_heptads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_heptads

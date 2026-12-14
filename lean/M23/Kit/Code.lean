@@ -199,6 +199,11 @@ def powCode (x : Nat) : Nat → Nat
   | 0 => idCode
   | n + 1 => comp x (powCode x n)
 
+/-- The codes of all products of table entries, one from each level in order. -/
+def allProds : List Level → List Nat
+  | [] => [idCode]
+  | L :: rest => L.entries.flatMap fun e => (allProds rest).map (comp e.1)
+
 /-- The products of consecutive pairs of entries of a list of permutations, each entry
 carrying a number. -/
 def pairProds : List (Pair × Nat) → List Nat
