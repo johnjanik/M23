@@ -121,4 +121,39 @@ def ranOK (y f u : M3) (p : M3 → M3) (L : List (M3 × M3)) : Bool :=
 /-- The triple of combinations of a list of masks with the given coordinates. -/
 def comb3 (B : List Nat) (x : M3) : M3 := (comb B x.1, comb B x.2.1, comb B x.2.2)
 
+/-! ### Orbits on masks
+
+An orbit of a group of permutations on subsets of the 23 points is certified by a list of
+entries `(mask, parent, generator)` (`M23.Centralizer`). -/
+
+/-- The default entry of an orbit tree. -/
+def dO : Nat × Nat × Nat := (0, 0, 0)
+
+/-- The masks of an orbit tree. -/
+def treeMasks (T : List (Nat × Nat × Nat)) : List Nat := T.map fun e => e.1
+
+/-- The list of masks `L` is closed under the generators `G`. -/
+def orbClosed (G : List Pair) (L : List Nat) : Bool :=
+  G.all fun e => L.all fun m => memNat (actMask e.2 m) L
+
+/-- Each entry `(m, p, k)` of `T` after the first is the image, under the generator with
+index `k`, of the mask of the entry at the earlier position `p`. -/
+def orbTree (G : List Pair) (T : List (Nat × Nat × Nat)) : Bool :=
+  (List.range T.length).all fun i =>
+    Nat.beq i 0 ||
+      (Nat.blt (T.getD i dO).2.1 i && Nat.blt (T.getD i dO).2.2 G.length &&
+        Nat.beq (T.getD i dO).1
+          (actMask (G.getD (T.getD i dO).2.2 idPair).2 (T.getD (T.getD i dO).2.1 dO).1))
+
+/-- The entries of a list of numbers are distinct. -/
+def nodupB : List Nat → Bool
+  | [] => true
+  | a :: l => !memNat a l && nodupB l
+
+/-- The tests on an orbit tree: it is not empty, its masks are distinct, have fewer than
+`23` bits and are closed under the generators, and it is a tree. -/
+def orbOK (G : List Pair) (T : List (Nat × Nat × Nat)) : Bool :=
+  Nat.blt 0 T.length && orbClosed G (treeMasks T) && orbTree G T &&
+    (treeMasks T).all (fun m => Nat.blt m 8388608) && nodupB (treeMasks T)
+
 end M23.Kit

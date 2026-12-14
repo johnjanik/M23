@@ -21,6 +21,7 @@ import M23.Steiner
 import M23.RealRoots
 import M23.Ovals
 import M23.ConjCohomology
+import M23.Centralizer
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -521,3 +522,45 @@ import M23.ConjCohomology
 /-- info: 'Mathieu.finrank_range_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.finrank_range_conj
+
+/-! ### The centralizer of `g₁` on heptads and duads -/
+
+/-- info: 'Mathieu.orbit_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.orbit_of_cert
+
+/-- info: 'Mathieu.card_Cen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_Cen
+
+/-- info: 'Mathieu.card_centralizer_g₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_centralizer_g₁
+
+/-- info: 'Mathieu.Cen_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Cen_eq
+
+/-- info: 'Mathieu.mem_Cen_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mem_Cen_iff
+
+/-- info: 'Mathieu.cen_orbits_heptads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cen_orbits_heptads
+
+/-- info: 'Mathieu.cen_orbits_duads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cen_orbits_duads
+
+/-- info: 'Mathieu.cen_moves_duad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cen_moves_duad
+
+/-- info: 'Mathieu.heptad_stabilizer_moves_duad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_stabilizer_moves_duad
+
+/-- info: 'Mathieu.stabilizers_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.stabilizers_not_conj

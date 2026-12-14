@@ -143,6 +143,11 @@ def emit_conj():
     conj.emit(OUT, HEADER)
 
 
+def emit_centralizer():
+    import centralizer
+    centralizer.emit(OUT, HEADER)
+
+
 def emit_steiner():
     import steiner
     steiner.emit(OUT, HEADER)
@@ -159,3 +164,4 @@ if __name__ == "__main__":
     emit_sylow()
     emit_ovals()
     emit_conj()
+    emit_centralizer()

@@ -23,4 +23,5 @@ import M23.RealRoots
 import M23.Ovals
 import M23.RealStructure
 import M23.ConjCohomology
+import M23.Centralizer
 import M23.Audit

@@ -71,8 +71,10 @@ node("K2", "P", 1, "Schreier-Sims chain is sound",
      "code; an existing Lean library will be used if one turns out to be adequate.",
      "", ["K1"])
 node("K3", "P", 1, "Orbit certificates",
-     "A finite list that contains x and is closed under the generators and their "
-     "inverses is the orbit of x.", "Short proof over Mathlib's orbits.", "", ["K1"])
+     "A list that is closed under the generators, and in which every entry after "
+     "the first is the image of an earlier entry under a generator, is the orbit "
+     "of its first entry.", "Induction on the submonoid generated; in a finite "
+     "group this is the subgroup, so inverses need no separate check.", "", ["K1"])
 node("K4", "def", 2, "Vectors over F2 as bit masks",
      "F2^23 as natural numbers below 2^23, with sum, dot product, weight, the "
      "action of Perm23, and the span of a list as the set of its combinations; "
@@ -393,8 +395,9 @@ node("D1", "N", 3, "Fixed duads = fixed heptads",
      "possible with more work.", "GM Prop 6.1", ["M8", "M4"])
 node("D2", "K", 3, "The two stabilizers are not conjugate",
      "The stabilizer of a heptad fixes no duad, so it is not conjugate to the "
-     "stabilizer of a duad.", "Two generators of the heptad stabilizer and their "
-     "orbits.", "GM 6", ["M3", "M4"])
+     "stabilizer of a duad, by any permutation of the 23 points.",
+     "The centralizer of g1 lies in the stabilizer of Fix(g1) and fixes no duad "
+     "(D5).", "GM 6", ["D5"])
 node("D3", "P", 4, "Gassmann implies equal zeta functions",
      "In a Galois extension of Q with group Gamma, if two subgroups meet every "
      "conjugacy class in the same number of elements, their fixed fields have "
@@ -476,7 +479,9 @@ node("F3", "N", 3, "Result F: 57 class vectors",
 STATUS = {
     "K1": ("done", "M23.Kit.code, code_injective, code_mul"),
     "K2": ("done", "M23.Kit.chain_spec"),
-    "K3": ("part", "M23.Kit.conj_mem_tree (a closed list contains the class)"),
+    "K3": ("done", "M23.Kit.conj_mem_tree (a closed list contains the class); "
+                   "Mathieu.orbit_of_cert, image_mem_of_closed, tree_reach (orbits on sets "
+                   "of points)"),
     "K4": ("done", "M23.Kit.vec, permRep_vec, hammingNorm_vec, dot_vec, exists_comb"),
     "M1": ("done", "Mathieu.M23, generators_as_printed"),
     "M2": ("part", "Mathieu.g₁_mul_g₂_mul_g₃ (product one)"),
@@ -509,6 +514,9 @@ STATUS = {
                    "ker_domRestrict₂; Mathieu.exists_theta, theta_count_Ni"),
     "B1": ("part", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, "
                    "orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self (not yet: bases)"),
+    "D2": ("done", "Mathieu.heptad_stabilizer_moves_duad, stabilizers_not_conj"),
+    "D5": ("done", "Mathieu.Cen_eq, mem_Cen_iff, card_centralizer_g₁, cen_orbits_heptads, "
+                   "cen_orbits_duads, cen_moves_duad"),
     "E1": ("done", "Mathieu.involution_fix, involution_fix_card"),
     "E2": ("done", "Mathieu.real_roots_heptad, card_real_roots, conjRoots"),
     "E3": ("done", "Mathieu.c₀, real_structure, c₀_unique, c₀_sq, c₀_comm, card_fix_c₀_g₁"),
