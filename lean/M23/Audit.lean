@@ -1,0 +1,637 @@
+/-
+Axiom audit.
+
+**Kernel-checked theorems.**  Each `#guard_msgs` block of the first part fails the build if
+the theorem below it starts to depend on anything other than the three standard axioms of
+Lean with Mathlib (`propext`, `Classical.choice`, `Quot.sound`).  In particular no theorem
+there uses `sorry`, a custom axiom, or compiled evaluation.
+
+**Theorems that use the compiled census.**  The last part lists the theorems that depend on
+one compiled evaluation, `Mathieu.census_eq` (`native_decide` in `M23.CensusCount`).  Lean
+records such an evaluation as an axiom named after the theorem,
+`Mathieu.census_eq._native.native_decide.ax_1_1`; it stands for trust in the Lean compiler
+and in the compiled functions of `M23Native.Census`.  The guards pin the dependency: these
+theorems use that one evaluation and the three standard axioms, and nothing else.
+
+The theorems `theorem_1_1` and `theorem_1_2` are conditional: they take an argument of type
+`Nielsen.HurwitzData`, the hypothesis from geometry described in `M23.RealPoints`.  A
+hypothesis is an argument of the theorem, not an axiom, so it does not appear below; it
+appears in the statement.
+-/
+import M23.Achiral
+import M23.Normalizer
+import M23.Lagrangian
+import M23.ResultB
+import M23.Conjugation
+import M23.Steiner
+import M23.RealRoots
+import M23.Ovals
+import M23.ConjCohomology
+import M23.Centralizer
+import M23.Census
+import M23.OrderEight
+
+/-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_M23
+
+/-- info: 'Mathieu.ncard_NiIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_NiIn
+
+/-- info: 'Mathieu.NiIn_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.NiIn_eq
+
+/-- info: 'Mathieu.C23A_ne_C23B' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.C23A_ne_C23B
+
+/-- info: 'Mathieu.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.proposition_4_1
+
+/-- info: 'Mathieu.theorem_4_4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theorem_4_4
+
+/-- info: 'Mathieu.proposition_5_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.proposition_5_1
+
+/-- info: 'Mathieu.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theorem_1_1
+
+/-- info: 'Mathieu.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theorem_1_2
+
+/-- info: 'Mathieu.theorem_1_3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theorem_1_3
+
+/-- info: 'Mathieu.centralizer_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.centralizer_M23
+
+/-- info: 'Mathieu.normalizer_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.normalizer_M23
+
+/-- info: 'Nielsen.ncard_braidOrbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nielsen.ncard_braidOrbit
+
+/-- info: 'Nielsen.card_realPt_modEq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Nielsen.card_realPt_modEq
+
+/-! ### Parabolic cohomology (abstract part of Results A and B) -/
+
+/-- info: 'Parabolic.finrank_H1par' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.finrank_H1par
+
+/-- info: 'Parabolic.H1par.exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.H1par.exact
+
+/-- info: 'Parabolic.cup_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.cup_nondegenerate
+
+/-- info: 'Parabolic.IsLagrangian.finrank_H1par_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.IsLagrangian.finrank_H1par_eq
+
+/-- info: 'Parabolic.IsLagrangian.orthogonal_W' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.IsLagrangian.orthogonal_W
+
+/-! ### Perfect codes, the Golay code, Result A and the dimensions of Result B -/
+
+/-- info: 'PerfectCode.isLagrangian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.isLagrangian
+
+/-- info: 'PerfectCode.exists_fixed_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.exists_fixed_lift
+
+/-- info: 'PerfectCode.admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.admissible
+
+/-- info: 'PerfectCode.finrank_fixed_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.finrank_fixed_even
+
+/-- info: 'PerfectCode.finrank_H1par_P0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.finrank_H1par_P0
+
+/-- info: 'Mathieu.golay_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_stable
+
+/-- info: 'Mathieu.finrank_golay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_golay
+
+/-- info: 'Mathieu.min_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.min_weight
+
+/-- info: 'Mathieu.golay_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_orth
+
+/-- info: 'Mathieu.golay_perfect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_perfect
+
+/-- info: 'Mathieu.golay_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_lagrangian
+
+/-- info: 'Mathieu.resultA_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_exact
+
+/-- info: 'Mathieu.resultA_genus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_genus
+
+/-- info: 'Mathieu.resultA_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_half
+
+/-- info: 'Mathieu.resultA_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_lagrangian
+
+/-- info: 'Mathieu.cupP0_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cupP0_nondegenerate
+
+/-- info: 'Mathieu.finrank_H1par_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_H1par_Ni
+
+/-- info: 'Mathieu.finrank_WG_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_WG_Ni
+
+/-- info: 'Mathieu.orthogonal_WG_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.orthogonal_WG_Ni
+
+/-- info: 'Mathieu.resultB_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultB_dimensions
+
+/-- info: 'Parabolic.cup_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.cup_self
+
+/-- info: 'PerfectCode.cup_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.cup_self
+
+/-- info: 'PerfectCode.eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.eq_sup
+
+/-- info: 'Mathieu.cupP0_self' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cupP0_self
+
+/-- info: 'Mathieu.golay_eq_sup' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_eq_sup
+
+/-! ### Theta characteristics (GM Proposition 4.5) -/
+
+/-- info: 'Theta.exists_refines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.exists_refines
+
+/-- info: 'Theta.Refines.existsUnique_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.existsUnique_shift
+
+/-- info: 'Theta.Refines.shift_vanishes_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.shift_vanishes_iff
+
+/-- info: 'Theta.Refines.signSum_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.signSum_shift
+
+/-- info: 'Theta.Refines.sum_coset_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.sum_coset_eq_zero
+
+/-- info: 'Theta.Refines.ker_domRestrict₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Theta.Refines.ker_domRestrict₂
+
+/-- info: 'Mathieu.exists_theta' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_theta
+
+/-- info: 'Mathieu.theta_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_vanishing
+
+/-- info: 'Mathieu.theta_parity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_parity
+
+/-- info: 'Mathieu.theta_coset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_coset
+
+/-- info: 'Mathieu.theta_linear_forms' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_linear_forms
+
+/-- info: 'Mathieu.theta_count_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.theta_count_Ni
+
+/-! ### Lifts to `2¹¹ : M₂₃` (GM Corollary 4.4, Theorem B(3)) -/
+
+/-- info: 'Parabolic.mem_Zpar_iff_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.mem_Zpar_iff_lift
+
+/-- info: 'Parabolic.lift_conj_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.lift_conj_iff
+
+/-- info: 'Parabolic.liftEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.liftEquiv
+
+/-- info: 'Parabolic.closure_lift_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.closure_lift_eq_top
+
+/-- info: 'Parabolic.closure_lift_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.closure_lift_ne_top
+
+/-- info: 'Parabolic.generates_iff_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.generates_iff_ne_zero
+
+/-- info: 'PermModule.crossed_eq_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PermModule.crossed_eq_coboundary
+
+/-- info: 'PerfectCode.mem_of_forall_sub_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.mem_of_forall_sub_mem
+
+/-- info: 'PerfectCode.h1Vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.h1Vanishes
+
+/-- info: 'M23.Kit.chain_stab' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.chain_stab
+
+/-- info: 'Mathieu.golay_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_irreducible
+
+/-- info: 'Mathieu.stabilizer_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.stabilizer_odd
+
+/-- info: 'Mathieu.repG_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.repG_irreducible
+
+/-- info: 'Mathieu.repG_h1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.repG_h1
+
+/-- info: 'Mathieu.card_twoM23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_twoM23
+
+/-- info: 'Mathieu.liftsEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.liftsEquiv
+
+/-- info: 'Mathieu.wgEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.wgEquiv
+
+/-- info: 'Mathieu.corollary_lifting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.corollary_lifting
+
+/-- info: 'Mathieu.lift_generates_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.lift_generates_iff
+
+/-- info: 'Mathieu.card_lifts_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_lifts_Ni
+
+/-- info: 'Mathieu.lifts_generate_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.lifts_generate_Ni
+
+/-- info: 'Mathieu.resultB_lifts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultB_lifts
+
+/-! ### The real structure `c₀` and the Steiner system -/
+
+/-- info: 'Mathieu.c₀_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.c₀_unique
+
+/-- info: 'Mathieu.card_fix_c₀' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fix_c₀
+
+/-- info: 'Mathieu.card_fix_c₀_g₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fix_c₀_g₁
+
+/-- info: 'Mathieu.card_fix_c₀_mul_g₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fix_c₀_mul_g₁
+
+/-- info: 'Mathieu.real_structure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.real_structure
+
+/-- info: 'Mathieu.weight7_orbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.weight7_orbit
+
+/-- info: 'Mathieu.isHeptad_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isHeptad_iff
+
+/-- info: 'Mathieu.heptad_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_inter
+
+/-- info: 'Mathieu.steiner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.steiner
+
+/-- info: 'Mathieu.ncard_heptads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_heptads
+
+/-! ### One class of involutions; Result E (i) -/
+
+/-- info: 'Mathieu.exists_conj_mem_of_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_conj_mem_of_card
+
+/-- info: 'Mathieu.card_Syl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_Syl
+
+/-- info: 'Mathieu.involution_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_conj
+
+/-- info: 'Mathieu.involution_mem_C2A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_mem_C2A
+
+/-- info: 'Mathieu.mem_classTree_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mem_classTree_iff
+
+/-- info: 'Mathieu.ncard_C2A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_C2A
+
+/-- info: 'Mathieu.card_centralizer_G₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_centralizer_G₁
+
+/-- info: 'Mathieu.involution_fix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_fix
+
+/-- info: 'Mathieu.involution_fix_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_fix_card
+
+/-- info: 'Mathieu.real_roots_heptad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.real_roots_heptad
+
+/-- info: 'Mathieu.card_real_roots' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_real_roots
+
+/-! ### Result E (iii): the oval graph -/
+
+/-- info: 'Mathieu.card_connectedComponent_induce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_connectedComponent_induce
+
+/-- info: 'Mathieu.oval_infinity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.oval_infinity
+
+/-- info: 'Mathieu.card_ovals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_ovals
+
+/-- info: 'Mathieu.card_ovals'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_ovals'
+
+/-! ### Complex conjugation on parabolic cohomology -/
+
+/-- info: 'Parabolic.conjT_dif' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjT_dif
+
+/-- info: 'Parabolic.conjT_cob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjT_cob
+
+/-- info: 'Parabolic.rel_conjT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.rel_conjT
+
+/-- info: 'Parabolic.conjH_conjH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjH_conjH
+
+/-- info: 'Parabolic.conjH_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjH_map
+
+/-- info: 'Parabolic.conjH_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjH_mem_range
+
+/-- info: 'Parabolic.linearIndependent_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.linearIndependent_mk
+
+/-- info: 'Parabolic.finrank_ker_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.finrank_ker_range
+
+/-- info: 'Parabolic.finrank_fixed_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.finrank_fixed_restrict
+
+/-- info: 'Mathieu.isReal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isReal
+
+/-- info: 'Mathieu.conjP_conjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conjP_conjP
+
+/-- info: 'Mathieu.conjP_mem_WG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conjP_mem_WG
+
+/-- info: 'Mathieu.finrank_fixed_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_of_cert
+
+/-- info: 'Mathieu.finrank_fixed_W_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_W_of_cert
+
+/-- info: 'Mathieu.finrank_fixed_conjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_conjP
+
+/-- info: 'Mathieu.finrank_fixed_conjQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_conjQ
+
+/-- info: 'Mathieu.conjQ_transvection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conjQ_transvection
+
+/-- info: 'Mathieu.finrank_range_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_range_conj
+
+/-! ### The centralizer of `g₁` on heptads and duads -/
+
+/-- info: 'Mathieu.orbit_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.orbit_of_cert
+
+/-- info: 'Mathieu.card_Cen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_Cen
+
+/-- info: 'Mathieu.card_centralizer_g₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_centralizer_g₁
+
+/-- info: 'Mathieu.Cen_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Cen_eq
+
+/-- info: 'Mathieu.mem_Cen_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mem_Cen_iff
+
+/-- info: 'Mathieu.cen_orbits_heptads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cen_orbits_heptads
+
+/-- info: 'Mathieu.cen_orbits_duads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cen_orbits_duads
+
+/-- info: 'Mathieu.cen_moves_duad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cen_moves_duad
+
+/-- info: 'Mathieu.heptad_stabilizer_moves_duad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_stabilizer_moves_duad
+
+/-- info: 'Mathieu.stabilizers_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.stabilizers_not_conj
+
+/-- info: 'M23.Kit.sumProds_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.sumProds_chain
+
+/-- info: 'M23.Kit.card_bucket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.card_bucket
+
+/-- info: 'Mathieu.card_per' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_per
+
+/-- info: 'Mathieu.cycleType_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cycleType_eq_iff
+
+/-- info: 'Mathieu.ncard_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_fixed
+
+/-- info: 'Mathieu.not_inverted_of_pow_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.not_inverted_of_pow_eight
+
+/-- info: 'Mathieu.not_inverted_of_orderOf_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.not_inverted_of_orderOf_eq_eight
+
+/-! ### Theorems that use the compiled census -/
+
+/--
+info: 'Mathieu.census_eq' depends on axioms: [propext, Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.census_eq
+
+/--
+info: 'Mathieu.card_cycleType' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.card_cycleType
+
+/--
+info: 'Mathieu.cycleType_mem_table1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.cycleType_mem_table1
+
+/--
+info: 'Mathieu.card_fixed_duads_eq_card_fixed_heptads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.card_fixed_duads_eq_card_fixed_heptads
