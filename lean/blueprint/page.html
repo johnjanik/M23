@@ -126,68 +126,28 @@ code{font:400 .88em var(--mono)}
 <div class="wrap">
 
 <header class="prose">
-  <p class="eyebrow">Lean 4 · phase 1 of 4 complete: the achiral paper</p>
+  <p class="eyebrow">Lean 4 · phase 1 of 4 complete, phase 2 in progress</p>
   <h1>M23 formalization blueprint</h1>
   <p class="lead">Every definition and theorem needed to formalize the achiral fixed point paper and Results A to F of the Golay manuscript, with the path from the two published generators of M23 to each statement. An arrow from X to Y means that X is used in the proof of Y.</p>
   <div class="stats">
-    <div><b>70</b><span>definitions and theorems</span></div>
-    <div><b>60</b><span>to be machine-checked</span></div>
-    <div><b>23</b><span>proved in Lean, plus 7 in part</span></div>
+    <div><b>@@NODES@@</b><span>definitions and theorems</span></div>
+    <div><b>@@FORMAL@@</b><span>to be machine-checked</span></div>
+    <div><b>@@DONE@@</b><span>proved in Lean, plus @@PART@@ in part</span></div>
     <div><b>1</b><span>named classical hypothesis</span></div>
-    <div><b>9</b><span>left outside, with reasons</span></div>
+    <div><b>@@OUTSIDE@@</b><span>left outside, with reasons</span></div>
   </div>
 </header>
 
 <section>
   <h2>How each box is established</h2>
   <p class="prose">The colour of a box says what a reader has to trust. Kernel checks are a target: a check that proves too slow for the kernel moves to compiled and this page will say so.</p>
-  <ul class="legend"><li class="lg t-def"><span class="sw"></span><div><b>definition</b> <span class="n">6 nodes</span><p>A definition. Nothing to prove beyond well-formedness.</p></div></li><li class="lg t-P"><span class="sw"></span><div><b>proof</b> <span class="n">28 nodes</span><p>An ordinary Lean proof on top of Mathlib. Standard axioms only.</p></div></li><li class="lg t-K"><span class="sw"></span><div><b>kernel</b> <span class="n">19 nodes</span><p>A finite check that Lean&#x27;s kernel evaluates on a certificate (explicit permutations, words, lists). Standard axioms only.</p></div></li><li class="lg t-N"><span class="sw"></span><div><b>compiled</b> <span class="n">7 nodes</span><p>A finite check too large for the kernel: an algorithm proved correct in Lean is run as compiled code (native_decide). This adds the Lean compiler to what must be trusted.</p></div></li><li class="lg t-H"><span class="sw"></span><div><b>assumed</b> <span class="n">1 nodes</span><p>Classical mathematics that Mathlib does not contain. It enters as a named hypothesis of the theorems that use it, never as an axiom.</p></div></li><li class="lg t-X"><span class="sw"></span><div><b>outside</b> <span class="n">9 nodes</span><p>Not formalized in this plan. Either the objects are missing from Mathlib (Jacobians, etale cohomology) or the statement needs verified large-scale arithmetic on explicit equations.</p></div></li></ul>
+  <ul class="legend">@@LEGEND@@</ul>
 </section>
 
 <section>
   <h2>The whole plan on one page</h2>
   <figure>
-    <div class="scroll"><svg class="graph" role="img" aria-label="Modules of the formalization and the results they feed; dashed boxes are mathematics outside Mathlib" viewBox="0 0 1098 472" width="1098" height="472">
-<defs><marker id="ah-ov" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M535.0,52.0 C535.0,73.0 535.0,73.0 535.0,94.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M535.0,150.0 C535.0,171.0 223.0,171.0 223.0,192.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M535.0,150.0 C535.0,171.0 800.2,171.0 800.2,192.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M223.0,248.0 C223.0,269.0 67.0,269.0 67.0,290.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M223.0,248.0 C223.0,269.0 223.0,269.0 223.0,290.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M223.0,248.0 C223.0,269.0 379.0,269.0 379.0,290.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M566.2,248.0 C566.2,269.0 691.0,269.0 691.0,290.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M800.2,248.0 C800.2,269.0 691.0,269.0 691.0,290.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M800.2,248.0 C800.2,269.0 847.0,269.0 847.0,290.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M290.0,320.0 L309.0,320.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M468.0,320.0 L449.0,320.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M624.0,320.0 L605.0,320.0" marker-end="url(#ah-ov)"/>
-<path class="edge" d="M914.0,320.0 L933.0,320.0" marker-end="url(#ah-ov)"/>
-<path class="edge dashed" d="M223.0,392.0 C223.0,371.0 223.0,371.0 223.0,350.0" marker-end="url(#ah-ov)"/>
-<path class="edge dashed" d="M379.0,392.0 C379.0,371.0 379.0,371.0 379.0,350.0" marker-end="url(#ah-ov)"/>
-<path class="edge dashed" d="M535.0,392.0 C535.0,371.0 535.0,371.0 535.0,350.0" marker-end="url(#ah-ov)"/>
-<path class="edge dashed" d="M691.0,392.0 C691.0,371.0 691.0,371.0 691.0,350.0" marker-end="url(#ah-ov)"/>
-<path class="edge dashed" d="M847.0,392.0 C847.0,371.0 847.0,371.0 847.0,350.0" marker-end="url(#ah-ov)"/>
-<path class="edge dashed" d="M1003.0,392.0 C1003.0,371.0 1003.0,371.0 1003.0,350.0" marker-end="url(#ah-ov)"/>
-<a href="#p-found"><g class="node t-def" transform="translate(445.0,0.0)"><rect width="180" height="52" rx="7"/><text class="otx" x="90.0" y="22" text-anchor="middle">Computation kit</text><text class="osb" x="90.0" y="39" text-anchor="middle">K1 to K4</text></g></a>
-<a href="#p-found"><g class="node t-def" transform="translate(445.0,98.0)"><rect width="180" height="52" rx="7"/><text class="otx" x="90.0" y="22" text-anchor="middle">The group M23</text><text class="osb" x="90.0" y="39" text-anchor="middle">M1 to M8</text></g></a>
-<a href="#p-achiral"><g class="node t-def" transform="translate(133.0,196.0)"><rect width="180" height="52" rx="7"/><text class="otx" x="90.0" y="22" text-anchor="middle">Nielsen classes</text><text class="osb" x="90.0" y="39" text-anchor="middle">and braids, N1 to N5</text></g></a>
-<a href="#p-A"><g class="node t-def" transform="translate(476.2,196.0)"><rect width="180" height="52" rx="7"/><text class="otx" x="90.0" y="22" text-anchor="middle">Parabolic cohomology</text><text class="osb" x="90.0" y="39" text-anchor="middle">PC1 to PC4</text></g></a>
-<a href="#p-found"><g class="node t-def" transform="translate(710.2,196.0)"><rect width="180" height="52" rx="7"/><text class="otx" x="90.0" y="22" text-anchor="middle">Golay code</text><text class="osb" x="90.0" y="39" text-anchor="middle">C1 to C7</text></g></a>
-<a href="#p-EF"><g class="node res" transform="translate(0.0,294.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Result F</text><text class="osb" x="67.0" y="39" text-anchor="middle">57 class vectors</text></g></a>
-<a href="#p-achiral"><g class="node res" transform="translate(156.0,294.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Achiral paper</text><text class="osb" x="67.0" y="39" text-anchor="middle">Thm 1.1 to 1.3</text></g></a>
-<a href="#p-EF"><g class="node res" transform="translate(312.0,294.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Result E</text><text class="osb" x="67.0" y="39" text-anchor="middle">real structure</text></g></a>
-<a href="#p-B"><g class="node res" transform="translate(468.0,294.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Result B</text><text class="osb" x="67.0" y="39" text-anchor="middle">curve of Huang et al.</text></g></a>
-<a href="#p-A"><g class="node res" transform="translate(624.0,294.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Result A</text><text class="osb" x="67.0" y="39" text-anchor="middle">Golay Lagrangian</text></g></a>
-<a href="#p-C"><g class="node res" transform="translate(780.0,294.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Result C</text><text class="osb" x="67.0" y="39" text-anchor="middle">Steiner labelling</text></g></a>
-<a href="#p-D"><g class="node res" transform="translate(936.0,294.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Result D</text><text class="osb" x="67.0" y="39" text-anchor="middle">duads and heptads</text></g></a>
-<a href="#r-J42"><g class="node t-H" transform="translate(156.0,392.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Riemann existence,</text><text class="osb" x="67.0" y="39" text-anchor="middle">Hurwitz spaces</text></g></a>
-<a href="#r-E6"><g class="node t-X" transform="translate(312.0,392.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Real algebraic</text><text class="osb" x="67.0" y="39" text-anchor="middle">curves</text></g></a>
-<a href="#r-B7"><g class="node t-X" transform="translate(468.0,392.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Point counts,</text><text class="osb" x="67.0" y="39" text-anchor="middle">Weil, Tate</text></g></a>
-<a href="#r-A4"><g class="node t-X" transform="translate(624.0,392.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Etale cohomology,</text><text class="osb" x="67.0" y="39" text-anchor="middle">Jacobians</text></g></a>
-<a href="#r-S10"><g class="node t-X" transform="translate(780.0,392.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">p-adic values,</text><text class="osb" x="67.0" y="39" text-anchor="middle">Gal of f1 and f2</text></g></a>
-<a href="#r-D6"><g class="node t-X" transform="translate(936.0,392.0)"><rect width="134" height="52" rx="7"/><text class="otx" x="67.0" y="22" text-anchor="middle">Quotient curves,</text><text class="osb" x="67.0" y="39" text-anchor="middle">table of subgroups</text></g></a>
-</g></svg></div>
+    <div class="scroll">@@OVERVIEW@@</div>
     <figcaption><b>Figure 1.</b> Five modules (top) carry the seven results (blue outline). Each arrow is the shortest chain of dependence; the detailed figures below show every use. The group, its Steiner system and the Golay code are computed from the generators printed by Huang et al.; nothing about M23 is imported from the ATLAS. Dashed boxes are mathematics that Mathlib does not have: one of them enters as a named hypothesis, the others mark where the formal statements stop.</figcaption>
   </figure>
 </section>
@@ -196,435 +156,17 @@ code{font:400 .88em var(--mono)}
   <h2>What each result becomes</h2>
   <div class="scroll"><table class="res">
     <thead><tr><th>Result</th><th>Machine-checked in Lean</th><th>Stays outside</th></tr></thead>
-    <tbody><tr><th scope="row">Achiral, Theorem 1.1 (parity)</th><td>J31: an etale Q-algebra of odd degree has a real embedding.</td><td>That the seven covers are the complex points of a Q-algebra (J42).</td></tr><tr><th scope="row">Achiral, Theorem 1.2 and Proposition 4.1</th><td>N5, J41, J44: seven classes, 42 = 7 x 6 under braids, conjugation fixes exactly three. J12: with J42 as hypothesis, exactly three real embeddings.</td><td>Lemma 4.2, the topological computation of complex conjugation, inside J42.</td></tr><tr><th scope="row">Achiral, Theorem 1.3 and Lemma 7.1</th><td>J51: the published triple is a fixed class. M5: M23 is its own normalizer in S23, without the ATLAS.</td><td>Nothing.</td></tr><tr><th scope="row">A</th><td>A1: for every product-one tuple in M23, W is half-dimensional and isotropic. A3: lifts to 2^11:M23. A5: the theta characteristic count.</td><td>A4: the identification with Jac(X)[2], the Weil pairing and the Galois action.</td></tr><tr><th scope="row">B</th><td>B1: W is Lagrangian for the published triple. E5: conjugation is a transvection on W. B3: fifteen lifts. B4: the group lemma for A8.</td><td>B5 to B7: point counts, good reduction, surjectivity onto A8, End = Z.</td></tr><tr><th scope="row">C</th><td>S1, S2: two cyclic systems and the sign rule. S4, S5, S6: the stabilizer of J5 and the invariants. S7, S8, S9: distinct sums, Tschirnhaus, the labelling criterion.</td><td>S10: the values J5(f1), J5(f2), the resolvents, the family. S3: the lemma for all Steiner systems.</td></tr><tr><th scope="row">D</th><td>D1, D2: Gassmann equivalent and not conjugate. D4: the two fields of degree 253 of any M23-polynomial are arithmetically equivalent and not isomorphic. D5: the fibre above 0.</td><td>D6: the curves of genus 46. D7: minimality of 253.</td></tr><tr><th scope="row">E</th><td>E2: the real roots of an M23-polynomial form a heptad. E3, E4, E5: c0, the oval graph 2, 1, 1, fixed spaces 5, 4, 4 and 3, 2, 2. F1, F2: the class vectors (C, 23A, 23B).</td><td>E6: that the graph and the operator compute X(R) and Jac(X)(R)[2].</td></tr><tr><th scope="row">F</th><td>F3: sizes and real points of all 57 class vectors.</td><td>The cross-check against the character table.</td></tr></tbody>
+    <tbody>@@RESULTS@@</tbody>
   </table></div>
 </section>
 
-<section id="p-found"><h2>Foundations: kit, group and code</h2><figure><div class="scroll"><svg class="graph" role="img" aria-label="Everything rests on one checked stabilizer chain for the two published generators. The order of M23, the Steiner system and the Golay code are computed from them; nothing about M23 is imported." viewBox="0 0 1082 848" width="1082" height="848">
-<defs><marker id="ah-found" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M485.0,64.0 C485.0,83.5 375.0,83.5 375.0,103.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M485.0,64.0 C485.0,83.5 155.0,83.5 155.0,103.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M485.0,64.0 C485.0,83.5 815.0,83.5 815.0,103.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M485.0,64.0 C485.0,83.5 595.0,83.5 595.0,103.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M595.0,172.0 C595.0,191.5 736.2,191.5 736.2,211.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M595.0,172.0 C595.0,191.5 484.2,191.5 484.2,211.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M375.0,172.0 C375.0,191.5 484.2,191.5 484.2,211.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M595.0,172.0 C595.0,191.5 264.2,191.5 264.2,211.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M155.0,172.0 C155.0,191.5 264.2,191.5 264.2,211.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M484.2,280.0 C484.2,318.0 288.0,318.0 288.0,356.0 C288.0,391.5 231.0,391.5 231.0,427.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M264.2,280.0 C264.2,318.0 256.0,318.0 256.0,356.0 C256.0,391.5 231.0,391.5 231.0,427.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M130.0,388.0 C130.0,407.5 231.0,407.5 231.0,427.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M484.2,280.0 C484.2,299.5 130.0,299.5 130.0,319.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M155.0,172.0 C155.0,210.0 138.2,210.0 138.2,248.0 C138.2,283.5 130.0,283.5 130.0,319.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M736.2,280.0 C736.2,299.5 854.0,299.5 854.0,319.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M484.2,280.0 C484.2,299.5 854.0,299.5 854.0,319.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M484.2,280.0 C484.2,299.5 634.0,299.5 634.0,319.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M264.2,280.0 C264.2,299.5 414.0,299.5 414.0,319.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M815.0,172.0 C815.0,210.0 610.2,210.0 610.2,248.0 C610.2,283.5 414.0,283.5 414.0,319.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M414.0,388.0 C414.0,407.5 451.0,407.5 451.0,427.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M451.0,496.0 C451.0,515.5 460.7,515.5 460.7,535.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M451.0,496.0 C451.0,534.0 586.7,534.0 586.7,572.0 C586.7,607.5 537.0,607.5 537.0,643.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M460.7,604.0 C460.7,623.5 537.0,623.5 537.0,643.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M537.0,712.0 C537.0,731.5 545.9,731.5 545.9,751.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M815.0,172.0 C815.0,191.5 956.2,191.5 956.2,211.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M451.0,496.0 C451.0,515.5 240.7,515.5 240.7,535.0" marker-end="url(#ah-found)"/>
-<path class="edge" d="M155.0,172.0 C155.0,210.0 88.3,210.0 88.3,248.0 C88.3,302.0 4.0,302.0 4.0,356.0 C4.0,410.0 105.0,410.0 105.0,464.0 C105.0,499.5 240.7,499.5 240.7,535.0" marker-end="url(#ah-found)"/>
-<a href="#r-K1"><g class="node t-def" transform="translate(387.0,0.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">K1</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">definition</text>
-<text class="ntx" x="12" y="38">Permutations of 23 points,</text>
-<text class="ntx" x="12" y="53">computable</text>
-</g></a>
-<a href="#r-K2"><g class="node t-P" transform="translate(277.0,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">K2</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Schreier-Sims chain is</text>
-<text class="ntx" x="12" y="53">sound</text>
-</g></a>
-<a href="#r-K3"><g class="node t-P" transform="translate(57.0,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">K3</text><text class="mk part" x="34" y="20"><title>in part in Lean</title>◐</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Orbit certificates</text>
-</g></a>
-<a href="#r-K4"><g class="node t-def" transform="translate(717.0,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">K4</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">definition</text>
-<text class="ntx" x="12" y="38">Vectors over F2 as bit</text>
-<text class="ntx" x="12" y="53">masks</text>
-</g></a>
-<a href="#r-M1"><g class="node t-def" transform="translate(497.0,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M1</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">definition</text>
-<text class="ntx" x="12" y="38">g1, g2, g3 and M23 = &lt;g1,</text>
-<text class="ntx" x="12" y="53">g2&gt;</text>
-</g></a>
-<a href="#r-M2"><g class="node t-K" transform="translate(638.2,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M2</text><text class="mk part" x="34" y="20"><title>in part in Lean</title>◐</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">g1 g2 g3 = 1, cycle types,</text>
-<text class="ntx" x="12" y="53">M23 in A23</text>
-</g></a>
-<a href="#r-M3"><g class="node t-K" transform="translate(386.2,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M3</text><text class="mk part" x="34" y="20"><title>in part in Lean</title>◐</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">|M23| = 10 200 960,</text>
-<text class="ntx" x="12" y="53">4-transitive</text>
-</g></a>
-<a href="#r-M4"><g class="node t-K" transform="translate(166.2,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M4</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Steiner system: 253 heptads</text>
-</g></a>
-<a href="#r-M5"><g class="node t-P" transform="translate(133.0,432.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M5</text><text class="mk part" x="34" y="20"><title>in part in Lean</title>◐</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Aut(S) = M23 = N(M23) in</text>
-<text class="ntx" x="12" y="53">S23</text>
-</g></a>
-<a href="#r-M6"><g class="node t-K" transform="translate(32.0,324.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M6</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">One class of involutions</text>
-<text class="ntx" x="12" y="53">(3795)</text>
-</g></a>
-<a href="#r-M7"><g class="node t-P" transform="translate(756.0,324.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M7</text><text class="mk part" x="34" y="20"><title>in part in Lean</title>◐</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Order 23: classes 23A and</text>
-<text class="ntx" x="12" y="53">23B</text>
-</g></a>
-<a href="#r-M8"><g class="node t-N" transform="translate(536.0,324.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">M8</text><text class="tag" x="184" y="20" text-anchor="end">compiled</text>
-<text class="ntx" x="12" y="38">Census of all elements by</text>
-<text class="ntx" x="12" y="53">cycle type</text>
-</g></a>
-<a href="#r-C1"><g class="node t-def" transform="translate(316.0,324.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C1</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">definition</text>
-<text class="ntx" x="12" y="38">Modules P, P0, G, G0, Q</text>
-</g></a>
-<a href="#r-C2"><g class="node t-K" transform="translate(353.0,432.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C2</text><text class="mk part" x="34" y="20"><title>in part in Lean</title>◐</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">G-perp = G0, dimensions 12</text>
-<text class="ntx" x="12" y="53">and 11</text>
-</g></a>
-<a href="#r-C3"><g class="node t-K" transform="translate(362.7,540.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C3</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">The Golay code is perfect</text>
-</g></a>
-<a href="#r-C4"><g class="node t-P" transform="translate(439.0,648.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C4</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Coset leaders: invariants</text>
-<text class="ntx" x="12" y="53">are exact</text>
-</g></a>
-<a href="#r-C5"><g class="node t-P" transform="translate(447.9,756.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C5</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">dim of fixed spaces: (c(g)</text>
-<text class="ntx" x="12" y="53">- 1)/2</text>
-</g></a>
-<a href="#r-C6"><g class="node t-K" transform="translate(858.2,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C6</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Two cyclic codes G+ and G-</text>
-</g></a>
-<a href="#r-C7"><g class="node t-K" transform="translate(142.7,540.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C7</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">G0 is irreducible</text>
-</g></a>
-</g></svg></div><figcaption><b>Figure 2.</b> Everything rests on one checked stabilizer chain for the two published generators. The order of M23, the Steiner system and the Golay code are computed from them; nothing about M23 is imported.</figcaption></figure></section>
-<section id="p-achiral"><h2>The achiral fixed point paper</h2><figure><div class="scroll"><svg class="graph" role="img" aria-label="Theorems 1.2 and 1.3 and Proposition 4.1 become unconditional statements about triples of permutations. The one dashed box is the classical theory that turns classes of triples into points of the Hurwitz scheme." viewBox="0 0 783 632" width="783" height="632">
-<defs><marker id="ah-achiral" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M336.6,64.0 C336.6,83.5 333.3,83.5 333.3,103.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M333.3,172.0 C333.3,191.5 344.9,191.5 344.9,211.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M344.9,280.0 C344.9,299.5 194.2,299.5 194.2,319.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M154.9,263.0 C154.9,291.0 194.2,291.0 194.2,319.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M336.6,64.0 C336.6,83.5 553.3,83.5 553.3,103.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M526.6,47.0 C526.6,75.0 553.3,75.0 553.3,103.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M686.6,47.0 C686.6,75.0 553.3,75.0 553.3,103.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M344.9,280.0 C344.9,299.5 450.3,299.5 450.3,319.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M553.3,172.0 C553.3,210.0 510.0,210.0 510.0,248.0 C510.0,283.5 450.3,283.5 450.3,319.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M194.2,388.0 C194.2,407.5 98.0,407.5 98.0,427.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M553.3,172.0 C553.3,210.0 470.9,210.0 470.9,248.0 C470.9,302.0 320.2,302.0 320.2,356.0 C320.2,391.5 98.0,391.5 98.0,427.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M98.0,496.0 C98.0,515.5 129.8,515.5 129.8,535.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M318.0,496.0 C318.0,515.5 349.8,515.5 349.8,535.0" marker-end="url(#ah-achiral)"/>
-<path class="edge" d="M98.0,496.0 C98.0,515.5 349.8,515.5 349.8,535.0" marker-end="url(#ah-achiral)"/>
-<path class="edge dashed" d="M538.0,496.0 C538.0,515.5 349.8,515.5 349.8,535.0" marker-end="url(#ah-achiral)"/>
-<a href="#r-M7"><g class="port t-P" transform="translate(86.9,233.0)"><title>Order 23: classes 23A and 23B</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M7</text><text class="ptx" x="33" y="19.5">Order 23: clas…</text></g></a>
-<a href="#r-M3"><g class="port t-K" transform="translate(458.6,17.0)"><title>|M23| = 10 200 960, 4-transitive</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M3</text><text class="ptx" x="33" y="19.5">|M23| = 10 200…</text></g></a>
-<a href="#r-K3"><g class="port t-P" transform="translate(618.6,17.0)"><title>Orbit certificates</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">K3</text><text class="ptx" x="33" y="19.5">Orbit certific…</text></g></a>
-<a href="#r-N1"><g class="node t-def" transform="translate(238.6,0.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">N1</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">definition</text>
-<text class="ntx" x="12" y="38">Inner Nielsen class</text>
-</g></a>
-<a href="#r-N2"><g class="node t-P" transform="translate(235.3,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">N2</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Braid moves Q1 and Q2</text>
-</g></a>
-<a href="#r-N3"><g class="node t-P" transform="translate(246.9,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">N3</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Three points: pure braids</text>
-<text class="ntx" x="12" y="53">act trivially</text>
-</g></a>
-<a href="#r-N4"><g class="node t-P" transform="translate(96.2,324.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">N4</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Conjugation map on triples</text>
-</g></a>
-<a href="#r-N5"><g class="node t-K" transform="translate(455.3,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">N5</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">|Ni(2A, 23A, 23B)| = 7</text>
-</g></a>
-<a href="#r-J31"><g class="node t-P" transform="translate(220.0,432.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">J31</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Parity: odd degree gives a</text>
-<text class="ntx" x="12" y="53">real embedding</text>
-</g></a>
-<a href="#r-J41"><g class="node t-P" transform="translate(352.3,324.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">J41</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Prop 4.1: 42 classes, 7</text>
-<text class="ntx" x="12" y="53">orbits of 6</text>
-</g></a>
-<a href="#r-J44"><g class="node t-K" transform="translate(0.0,432.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">J44</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Thm 4.4: conjugation fixes</text>
-<text class="ntx" x="12" y="53">3 of 7</text>
-</g></a>
-<a href="#r-J51"><g class="node t-K" transform="translate(31.8,540.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">J51</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Prop 5.1: the HJLPPZ triple</text>
-<text class="ntx" x="12" y="53">is fixed</text>
-</g></a>
-<a href="#r-J42"><g class="node t-H" transform="translate(440.0,432.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">J42</text><text class="tag" x="184" y="20" text-anchor="end">assumed</text>
-<text class="ntx" x="12" y="38">Hurwitz algebra L with</text>
-<text class="ntx" x="12" y="53">Hom(L, C) = Ni</text>
-</g></a>
-<a href="#r-J12"><g class="node t-P" transform="translate(251.8,540.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">J12</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Thm 1.1, 1.2: three real</text>
-<text class="ntx" x="12" y="53">embeddings</text>
-</g></a>
-</g></svg></div><figcaption><b>Figure 3.</b> Theorems 1.2 and 1.3 and Proposition 4.1 become unconditional statements about triples of permutations. The one dashed box is the classical theory that turns classes of triples into points of the Hurwitz scheme.</figcaption></figure></section>
-<section id="p-A"><h2>Result A: the Golay Lagrangian</h2><figure><div class="scroll"><svg class="graph" role="img" aria-label="The proof of the paper is kept: perfectness gives exactness of invariants (C4), which gives the exact sequence in parabolic cohomology. The formal theorem lives in the algebraic model; its translation to Jac(X)[2] is outside." viewBox="0 0 1229 416" width="1229" height="416">
-<defs><marker id="ah-A" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M516.2,64.0 C516.2,83.5 98.0,83.5 98.0,103.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M516.2,64.0 C516.2,83.5 318.0,83.5 318.0,103.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M516.2,64.0 C516.2,83.5 538.0,83.5 538.0,103.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M98.0,172.0 C98.0,191.5 547.2,191.5 547.2,211.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M318.0,172.0 C318.0,191.5 547.2,191.5 547.2,211.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M538.0,172.0 C538.0,191.5 547.2,191.5 547.2,211.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M728.0,155.0 C728.0,183.0 547.2,183.0 547.2,211.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M888.0,155.0 C888.0,183.0 547.2,183.0 547.2,211.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M516.2,64.0 C516.2,102.0 984.0,102.0 984.0,140.0 C984.0,175.5 1086.3,175.5 1086.3,211.0" marker-end="url(#ah-A)"/>
-<path class="edge" d="M1133.3,47.0 C1133.3,93.5 1133.3,93.5 1133.3,140.0 C1133.3,175.5 1086.3,175.5 1086.3,211.0" marker-end="url(#ah-A)"/>
-<path class="edge dashed" d="M547.2,280.0 C547.2,299.5 555.1,299.5 555.1,319.0" marker-end="url(#ah-A)"/>
-<a href="#r-C4"><g class="port t-P" transform="translate(660.0,125.0)"><title>Coset leaders: invariants are exact</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">C4</text><text class="ptx" x="33" y="19.5">Coset leaders:…</text></g></a>
-<a href="#r-C5"><g class="port t-P" transform="translate(820.0,125.0)"><title>dim of fixed spaces: (c(g) - 1)/2</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">C5</text><text class="ptx" x="33" y="19.5">dim of fixed s…</text></g></a>
-<a href="#r-C2"><g class="port t-K" transform="translate(1065.3,17.0)"><title>G-perp = G0, dimensions 12 and 11</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">C2</text><text class="ptx" x="33" y="19.5">G-perp = G0, d…</text></g></a>
-<a href="#r-PC1"><g class="node t-def" transform="translate(418.2,0.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">PC1</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">definition</text>
-<text class="ntx" x="12" y="38">Parabolic cohomology</text>
-<text class="ntx" x="12" y="53">H1par(g; V)</text>
-</g></a>
-<a href="#r-PC2"><g class="node t-P" transform="translate(0.0,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">PC2</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Short exact sequence in</text>
-<text class="ntx" x="12" y="53">H1par</text>
-</g></a>
-<a href="#r-PC3"><g class="node t-P" transform="translate(220.0,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">PC3</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Dimension formula</text>
-</g></a>
-<a href="#r-PC4"><g class="node t-P" transform="translate(440.0,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">PC4</text><text class="mk done" x="41" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Cup product and isotropy</text>
-</g></a>
-<a href="#r-A1"><g class="node t-P" transform="translate(449.2,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">A1</text><text class="mk done" x="34" y="20"><title>proved in Lean</title>✓</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Theorem A, algebraic form</text>
-</g></a>
-<a href="#r-A3"><g class="node t-P" transform="translate(988.3,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">A3</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Lifts to 2^11:M23</text>
-<text class="ntx" x="12" y="53">correspond to W</text>
-</g></a>
-<a href="#r-A5"><g class="node t-P" transform="translate(198.2,0.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">A5</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Theta characteristics:</text>
-<text class="ntx" x="12" y="53">linear algebra</text>
-</g></a>
-<a href="#r-A4"><g class="node t-X" transform="translate(457.1,324.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">A4</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">Theorem A on Jac(X)[2]</text>
-</g></a>
-</g></svg></div><figcaption><b>Figure 4.</b> The proof of the paper is kept: perfectness gives exactness of invariants (C4), which gives the exact sequence in parabolic cohomology. The formal theorem lives in the algebraic model; its translation to Jac(X)[2] is outside.</figcaption></figure></section>
-<section id="p-B"><h2>Result B: the curve of Huang et al.</h2><figure><div class="scroll"><svg class="graph" role="img" aria-label="Parts (ii) and (iv) are finite and formal. Parts (i) and (iii) rest on point counts and on the Weil and Tate theorems, and stay outside." viewBox="0 0 1197 382" width="1197" height="382">
-<defs><marker id="ah-B" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M178.0,121.0 C178.0,149.0 258.0,149.0 258.0,177.0" marker-end="url(#ah-B)"/>
-<path class="edge" d="M338.0,121.0 C338.0,149.0 258.0,149.0 258.0,177.0" marker-end="url(#ah-B)"/>
-<path class="edge" d="M68.0,229.0 C68.0,257.0 180.8,257.0 180.8,285.0" marker-end="url(#ah-B)"/>
-<path class="edge" d="M258.0,246.0 C258.0,265.5 180.8,265.5 180.8,285.0" marker-end="url(#ah-B)"/>
-<path class="edge" d="M448.0,229.0 C448.0,257.0 455.8,257.0 455.8,285.0" marker-end="url(#ah-B)"/>
-<path class="edge" d="M258.0,246.0 C258.0,265.5 455.8,265.5 455.8,285.0" marker-end="url(#ah-B)"/>
-<path class="edge" d="M608.0,229.0 C608.0,257.0 455.8,257.0 455.8,285.0" marker-end="url(#ah-B)"/>
-<path class="edge dashed" d="M631.1,138.0 C631.1,157.5 798.0,157.5 798.0,177.0" marker-end="url(#ah-B)"/>
-<path class="edge dashed" d="M851.1,138.0 C851.1,157.5 798.0,157.5 798.0,177.0" marker-end="url(#ah-B)"/>
-<path class="edge dashed" d="M1071.1,138.0 C1071.1,157.5 798.0,157.5 798.0,177.0" marker-end="url(#ah-B)"/>
-<path class="edge dashed" d="M505.1,30.0 C505.1,68.0 505.1,68.0 505.1,106.0 C505.1,141.5 798.0,141.5 798.0,177.0" marker-end="url(#ah-B)"/>
-<a href="#r-A1"><g class="port t-P" transform="translate(110.0,91.0)"><title>Theorem A, algebraic form</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">A1</text><text class="ptx" x="33" y="19.5">Theorem A, alg…</text></g></a>
-<a href="#r-M2"><g class="port t-K" transform="translate(270.0,91.0)"><title>g1 g2 g3 = 1, cycle types, M23 in A23</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M2</text><text class="ptx" x="33" y="19.5">g1 g2 g3 = 1,…</text></g></a>
-<a href="#r-E3"><g class="port t-K" transform="translate(0.0,199.0)"><title>c0 for the three real classes</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">E3</text><text class="ptx" x="33" y="19.5">c0 for the thr…</text></g></a>
-<a href="#r-A3"><g class="port t-P" transform="translate(380.0,199.0)"><title>Lifts to 2^11:M23 correspond to W</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">A3</text><text class="ptx" x="33" y="19.5">Lifts to 2^11:…</text></g></a>
-<a href="#r-C7"><g class="port t-K" transform="translate(540.0,199.0)"><title>G0 is irreducible</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">C7</text><text class="ptx" x="33" y="19.5">G0 is irreduci…</text></g></a>
-<a href="#r-A4"><g class="port t-X" transform="translate(437.1,0.0)"><title>Theorem A on Jac(X)[2]</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">A4</text><text class="ptx" x="33" y="19.5">Theorem A on J…</text></g></a>
-<a href="#r-B1"><g class="node t-K" transform="translate(160.0,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">B1</text><text class="mk part" x="34" y="20"><title>in part in Lean</title>◐</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">W is Lagrangian for the</text>
-<text class="ntx" x="12" y="53">HJLPPZ triple</text>
-</g></a>
-<a href="#r-E5"><g class="node t-K" transform="translate(82.8,290.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">E5</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Conjugation on H1par and on</text>
-<text class="ntx" x="12" y="53">W</text>
-</g></a>
-<a href="#r-B3"><g class="node t-K" transform="translate(357.8,290.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">B3</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Fifteen lifts, all</text>
-<text class="ntx" x="12" y="53">generating</text>
-</g></a>
-<a href="#r-B4"><g class="node t-N" transform="translate(533.1,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">B4</text><text class="tag" x="184" y="20" text-anchor="end">compiled</text>
-<text class="ntx" x="12" y="38">Orders 15 and 7 generate</text>
-<text class="ntx" x="12" y="53">GL4(F2)</text>
-</g></a>
-<a href="#r-B5"><g class="node t-X" transform="translate(753.1,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">B5</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">Point counts on F(T, V) = 0</text>
-</g></a>
-<a href="#r-B6"><g class="node t-X" transform="translate(973.1,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">B6</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">Good reduction, Weil, Tate</text>
-</g></a>
-<a href="#r-B7"><g class="node t-X" transform="translate(700.0,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">B7</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">Thm B (i), (iii): image A8,</text>
-<text class="ntx" x="12" y="53">End = Z</text>
-</g></a>
-</g></svg></div><figcaption><b>Figure 5.</b> Parts (ii) and (iv) are finite and formal. Parts (i) and (iii) rest on point counts and on the Weil and Tate theorems, and stay outside.</figcaption></figure></section>
-<section id="p-C"><h2>Result C: Steiner labelling and invariants</h2><figure><div class="scroll"><svg class="graph" role="img" aria-label="The statements about the group and its invariants are formal. The numerical values for f1 and f2 are outside." viewBox="0 0 1498 598" width="1498" height="598">
-<defs><marker id="ah-C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M127.4,30.0 C127.4,49.5 127.4,49.5 127.4,69.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M412.4,30.0 C412.4,68.0 253.4,68.0 253.4,106.0 C253.4,141.5 239.7,141.5 239.7,177.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M349.4,121.0 C349.4,149.0 239.7,149.0 239.7,177.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M127.4,138.0 C127.4,157.5 239.7,157.5 239.7,177.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M239.7,246.0 C239.7,265.5 98.0,265.5 98.0,285.0" marker-end="url(#ah-C)"/>
-<path class="edge dashed" d="M239.7,246.0 C239.7,265.5 350.0,265.5 350.0,285.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M412.4,30.0 C412.4,49.5 571.4,49.5 571.4,69.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M655.4,30.0 C655.4,49.5 823.4,49.5 823.4,69.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M823.4,30.0 C823.4,49.5 823.4,49.5 823.4,69.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M1371.5,30.0 C1371.5,49.5 1371.5,49.5 1371.5,69.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M655.4,30.0 C655.4,68.0 445.4,68.0 445.4,106.0 C445.4,141.5 459.7,141.5 459.7,177.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M655.4,30.0 C655.4,68.0 697.4,68.0 697.4,106.0 C697.4,141.5 710.9,141.5 710.9,177.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M239.7,246.0 C239.7,284.0 224.0,284.0 224.0,322.0 C224.0,357.5 176.8,357.5 176.8,393.0" marker-end="url(#ah-C)"/>
-<path class="edge" d="M98.0,354.0 C98.0,373.5 176.8,373.5 176.8,393.0" marker-end="url(#ah-C)"/>
-<path class="edge dashed" d="M176.8,462.0 C176.8,481.5 187.4,481.5 187.4,501.0" marker-end="url(#ah-C)"/>
-<a href="#r-K4"><g class="port t-def" transform="translate(59.4,0.0)"><title>Vectors over F2 as bit masks</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">K4</text><text class="ptx" x="33" y="19.5">Vectors over F…</text></g></a>
-<a href="#r-M5"><g class="port t-P" transform="translate(344.4,0.0)"><title>Aut(S) = M23 = N(M23) in S23</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M5</text><text class="ptx" x="33" y="19.5">Aut(S) = M23 =…</text></g></a>
-<a href="#r-M7"><g class="port t-P" transform="translate(281.4,91.0)"><title>Order 23: classes 23A and 23B</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M7</text><text class="ptx" x="33" y="19.5">Order 23: clas…</text></g></a>
-<a href="#r-M3"><g class="port t-K" transform="translate(587.4,0.0)"><title>|M23| = 10 200 960, 4-transitive</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M3</text><text class="ptx" x="33" y="19.5">|M23| = 10 200…</text></g></a>
-<a href="#r-M4"><g class="port t-K" transform="translate(755.4,0.0)"><title>Steiner system: 253 heptads</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M4</text><text class="ptx" x="33" y="19.5">Steiner system…</text></g></a>
-<a href="#r-M8"><g class="port t-N" transform="translate(1303.5,0.0)"><title>Census of all elements by cycle type</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M8</text><text class="ptx" x="33" y="19.5">Census of all…</text></g></a>
-<a href="#r-C6"><g class="node t-K" transform="translate(29.4,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">C6</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Two cyclic codes G+ and G-</text>
-</g></a>
-<a href="#r-S1"><g class="node t-P" transform="translate(141.7,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S1</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Two cyclic Steiner systems</text>
-</g></a>
-<a href="#r-S2"><g class="node t-P" transform="translate(0.0,290.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S2</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Sign of an element of order</text>
-<text class="ntx" x="12" y="53">23</text>
-</g></a>
-<a href="#r-S3"><g class="node t-X" transform="translate(252.0,290.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S3</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">Lemma 2.1 for all Steiner</text>
-<text class="ntx" x="12" y="53">systems</text>
-</g></a>
-<a href="#r-S4"><g class="node t-P" transform="translate(473.4,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S4</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">The stabilizer of J5 is M23</text>
-</g></a>
-<a href="#r-S5"><g class="node t-P" transform="translate(725.4,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S5</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Invariants of degree at</text>
-<text class="ntx" x="12" y="53">most 5</text>
-</g></a>
-<a href="#r-S6"><g class="node t-N" transform="translate(1273.5,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S6</text><text class="tag" x="184" y="20" text-anchor="end">compiled</text>
-<text class="ntx" x="12" y="38">Molien table</text>
-</g></a>
-<a href="#r-S7"><g class="node t-P" transform="translate(361.7,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S7</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Heptad sums are distinct</text>
-</g></a>
-<a href="#r-S8"><g class="node t-P" transform="translate(612.9,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S8</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Covariants are Tschirnhaus</text>
-<text class="ntx" x="12" y="53">maps</text>
-</g></a>
-<a href="#r-S9"><g class="node t-P" transform="translate(78.8,398.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S9</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Labelling criterion with T5</text>
-</g></a>
-<a href="#r-S10"><g class="node t-X" transform="translate(89.4,506.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">S10</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">J5(f1), J5(f2), resolvents</text>
-</g></a>
-</g></svg></div><figcaption><b>Figure 6.</b> The statements about the group and its invariants are formal. The numerical values for f1 and f2 are outside.</figcaption></figure></section>
-<section id="p-D"><h2>Result D: duads and heptads</h2><figure><div class="scroll"><svg class="graph" role="img" aria-label="The equality of the two permutation characters is checked on every element. With Perlis&#x27;s theorem it gives the arithmetic equivalence of the two fields of degree 253 for every M23-polynomial." viewBox="0 0 1215 308" width="1215" height="308">
-<defs><marker id="ah-D" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M448.0,47.0 C448.0,75.0 488.9,75.0 488.9,103.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M608.0,47.0 C608.0,75.0 488.9,75.0 488.9,103.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M928.9,47.0 C928.9,75.0 928.9,75.0 928.9,103.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M608.0,47.0 C608.0,75.0 928.9,75.0 928.9,103.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M488.9,172.0 C488.9,191.5 832.6,191.5 832.6,211.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M928.9,172.0 C928.9,191.5 832.6,191.5 832.6,211.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M708.9,172.0 C708.9,191.5 832.6,191.5 832.6,211.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M1118.9,155.0 C1118.9,183.0 832.6,183.0 832.6,211.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M608.0,47.0 C608.0,75.0 268.9,75.0 268.9,103.0" marker-end="url(#ah-D)"/>
-<path class="edge" d="M288.0,47.0 C288.0,75.0 268.9,75.0 268.9,103.0" marker-end="url(#ah-D)"/>
-<path class="edge dashed" d="M488.9,172.0 C488.9,191.5 400.1,191.5 400.1,211.0" marker-end="url(#ah-D)"/>
-<path class="edge dashed" d="M268.9,172.0 C268.9,191.5 400.1,191.5 400.1,211.0" marker-end="url(#ah-D)"/>
-<a href="#r-M8"><g class="port t-N" transform="translate(380.0,17.0)"><title>Census of all elements by cycle type</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M8</text><text class="ptx" x="33" y="19.5">Census of all…</text></g></a>
-<a href="#r-M4"><g class="port t-K" transform="translate(540.0,17.0)"><title>Steiner system: 253 heptads</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M4</text><text class="ptx" x="33" y="19.5">Steiner system…</text></g></a>
-<a href="#r-M3"><g class="port t-K" transform="translate(860.9,17.0)"><title>|M23| = 10 200 960, 4-transitive</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M3</text><text class="ptx" x="33" y="19.5">|M23| = 10 200…</text></g></a>
-<a href="#r-S7"><g class="port t-P" transform="translate(1050.9,125.0)"><title>Heptad sums are distinct</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">S7</text><text class="ptx" x="33" y="19.5">Heptad sums ar…</text></g></a>
-<a href="#r-M6"><g class="port t-K" transform="translate(220.0,17.0)"><title>One class of involutions (3795)</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M6</text><text class="ptx" x="33" y="19.5">One class of i…</text></g></a>
-<a href="#r-D1"><g class="node t-N" transform="translate(390.9,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">D1</text><text class="tag" x="184" y="20" text-anchor="end">compiled</text>
-<text class="ntx" x="12" y="38">Fixed duads = fixed heptads</text>
-</g></a>
-<a href="#r-D2"><g class="node t-K" transform="translate(830.9,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">D2</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">The two stabilizers are not</text>
-<text class="ntx" x="12" y="53">conjugate</text>
-</g></a>
-<a href="#r-D3"><g class="node t-P" transform="translate(610.9,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">D3</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Gassmann implies equal zeta</text>
-<text class="ntx" x="12" y="53">functions</text>
-</g></a>
-<a href="#r-D4"><g class="node t-P" transform="translate(734.6,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">D4</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Cor 6.2: two fields of</text>
-<text class="ntx" x="12" y="53">degree 253</text>
-</g></a>
-<a href="#r-D5"><g class="node t-K" transform="translate(170.9,108.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">D5</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">C(g1) on heptads and on</text>
-<text class="ntx" x="12" y="53">duads</text>
-</g></a>
-<a href="#r-D6"><g class="node t-X" transform="translate(302.1,216.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">D6</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">Cor 6.3: curves of genus 46</text>
-</g></a>
-<a href="#r-D7"><g class="node t-X" transform="translate(0.0,0.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">D7</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">253 is the least such index</text>
-</g></a>
-</g></svg></div><figcaption><b>Figure 7.</b> The equality of the two permutation characters is checked on every element. With Perlis&#x27;s theorem it gives the arithmetic equivalence of the two fields of degree 253 for every M23-polynomial.</figcaption></figure></section>
-<section id="p-EF"><h2>Results E and F: real structure and other class vectors</h2><figure><div class="scroll"><svg class="graph" role="img" aria-label="Part (i) is a complete theorem about polynomials. The oval count and the action on W are formal as combinatorics; their geometric meaning is outside." viewBox="0 0 1234 382" width="1234" height="382">
-<defs><marker id="ah-EF" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ah"/></marker></defs>
-<g transform="translate(14,14)">
-<path class="edge" d="M68.0,30.0 C68.0,49.5 148.0,49.5 148.0,69.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M228.0,30.0 C228.0,49.5 148.0,49.5 148.0,69.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M148.0,138.0 C148.0,157.5 129.6,157.5 129.6,177.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M413.4,30.0 C413.4,49.5 413.4,49.5 413.4,69.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M413.4,138.0 C413.4,157.5 349.6,157.5 349.6,177.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M413.4,138.0 C413.4,157.5 569.6,157.5 569.6,177.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M603.4,121.0 C603.4,149.0 569.6,149.0 569.6,177.0" marker-end="url(#ah-EF)"/>
-<path class="edge dashed" d="M349.6,246.0 C349.6,265.5 461.5,265.5 461.5,285.0" marker-end="url(#ah-EF)"/>
-<path class="edge dashed" d="M569.6,246.0 C569.6,265.5 461.5,265.5 461.5,285.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M784.5,30.0 C784.5,49.5 888.3,49.5 888.3,69.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M944.5,30.0 C944.5,49.5 888.3,49.5 888.3,69.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M944.5,30.0 C944.5,49.5 1108.3,49.5 1108.3,69.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M784.5,30.0 C784.5,68.0 730.3,68.0 730.3,106.0 C730.3,141.5 789.6,141.5 789.6,177.0" marker-end="url(#ah-EF)"/>
-<path class="edge" d="M944.5,30.0 C944.5,68.0 762.3,68.0 762.3,106.0 C762.3,141.5 789.6,141.5 789.6,177.0" marker-end="url(#ah-EF)"/>
-<a href="#r-M6"><g class="port t-K" transform="translate(0.0,0.0)"><title>One class of involutions (3795)</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M6</text><text class="ptx" x="33" y="19.5">One class of i…</text></g></a>
-<a href="#r-M4"><g class="port t-K" transform="translate(160.0,0.0)"><title>Steiner system: 253 heptads</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M4</text><text class="ptx" x="33" y="19.5">Steiner system…</text></g></a>
-<a href="#r-J44"><g class="port t-K" transform="translate(345.4,0.0)"><title>Thm 4.4: conjugation fixes 3 of 7</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">J44</text><text class="ptx" x="40" y="19.5">Thm 4.4: conju…</text></g></a>
-<a href="#r-B1"><g class="port t-K" transform="translate(535.4,91.0)"><title>W is Lagrangian for the HJLPPZ triple</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">B1</text><text class="ptx" x="33" y="19.5">W is Lagrangia…</text></g></a>
-<a href="#r-N4"><g class="port t-P" transform="translate(716.5,0.0)"><title>Conjugation map on triples</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">N4</text><text class="ptx" x="33" y="19.5">Conjugation ma…</text></g></a>
-<a href="#r-M8"><g class="port t-N" transform="translate(876.5,0.0)"><title>Census of all elements by cycle type</title><rect width="136" height="30" rx="15"/><text class="pid" x="12" y="19.5">M8</text><text class="ptx" x="33" y="19.5">Census of all…</text></g></a>
-<a href="#r-E1"><g class="node t-K" transform="translate(50.0,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">E1</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Involutions fix a heptad</text>
-</g></a>
-<a href="#r-E2"><g class="node t-P" transform="translate(31.6,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">E2</text><text class="tag" x="184" y="20" text-anchor="end">proof</text>
-<text class="ntx" x="12" y="38">Thm E (i): real roots form</text>
-<text class="ntx" x="12" y="53">a heptad</text>
-</g></a>
-<a href="#r-E3"><g class="node t-K" transform="translate(315.4,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">E3</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">c0 for the three real</text>
-<text class="ntx" x="12" y="53">classes</text>
-</g></a>
-<a href="#r-E4"><g class="node t-K" transform="translate(251.6,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">E4</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Oval graph: 2, 1, 1</text>
-<text class="ntx" x="12" y="53">components</text>
-</g></a>
-<a href="#r-E5"><g class="node t-K" transform="translate(471.6,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">E5</text><text class="tag" x="184" y="20" text-anchor="end">kernel</text>
-<text class="ntx" x="12" y="38">Conjugation on H1par and on</text>
-<text class="ntx" x="12" y="53">W</text>
-</g></a>
-<a href="#r-E6"><g class="node t-X" transform="translate(363.5,290.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">E6</text><text class="tag" x="184" y="20" text-anchor="end">outside</text>
-<text class="ntx" x="12" y="38">X(R) and Jac(X)(R)[2]</text>
-</g></a>
-<a href="#r-F1"><g class="node t-N" transform="translate(790.3,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">F1</text><text class="tag" x="184" y="20" text-anchor="end">compiled</text>
-<text class="ntx" x="12" y="38">Class vectors (C, 23A, 23B)</text>
-</g></a>
-<a href="#r-F2"><g class="node t-N" transform="translate(1010.3,74.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">F2</text><text class="tag" x="184" y="20" text-anchor="end">compiled</text>
-<text class="ntx" x="12" y="38">8A: no real structure</text>
-</g></a>
-<a href="#r-F3"><g class="node t-N" transform="translate(691.6,182.0)"><rect width="196" height="64" rx="7"/><text class="nid" x="12" y="20">F3</text><text class="tag" x="184" y="20" text-anchor="end">compiled</text>
-<text class="ntx" x="12" y="38">Result F: 57 class vectors</text>
-</g></a>
-</g></svg></div><figcaption><b>Figure 8.</b> Part (i) is a complete theorem about polynomials. The oval count and the action on W are formal as combinatorics; their geometric meaning is outside.</figcaption></figure></section>
+@@FIGS@@
 
 <section>
   <h2>Order of work</h2>
   <div class="scroll"><table>
     <thead><tr><th>Phase</th><th>Content</th><th>Nodes</th></tr></thead>
-    <tbody><tr><td class="num">1</td><th scope="row">Achiral paper</th><td>K1 to K3, M1 to M7, N1 to N5, J31 to J51, J12</td></tr><tr><td class="num">2</td><th scope="row">Results A and B, finite parts</th><td>K4, C1 to C5, C7, PC1 to PC4, A1, A3, A5, B1, B3, E3, E5</td></tr><tr><td class="num">3</td><th scope="row">Results D, E, F, finite parts</th><td>M8, D1, D2, D5, E1, E2, E4, F1 to F3, B4</td></tr><tr><td class="num">4</td><th scope="row">Result C and number fields</th><td>C6, S1, S2, S4 to S9, D3, D4</td></tr></tbody>
+    <tbody>@@PHASES@@</tbody>
   </table></div>
 </section>
 
@@ -651,18 +193,7 @@ code{font:400 .88em var(--mono)}
 <section>
   <h2>Register of boxes</h2>
   <p class="prose">J is the achiral paper, GM the Golay manuscript. G is the Golay code, G0 its even subcode, Q = P0/G0. Click a box in any figure to land on its row.</p>
-  <h3>Computation kit <code>M23.Kit</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-K1"><td class="id">K1<span class="chip t-def">definition</span></td><td><b>Permutations of 23 points, computable.</b> A computable type Perm23 with multiplication and inverse, and an injective homomorphism to Mathlib&#x27;s Equiv.Perm (Fin 23).<div class="lean"><span class="st done">✓ proved</span> <code>M23.Kit.code, code_injective, code_mul</code></div></td><td>Definition with correctness lemmas.</td><td class="src"></td><td class="src"></td></tr><tr id="r-K2"><td class="id">K2<span class="chip t-P">proof</span></td><td><b>Schreier-Sims chain is sound.</b> If a stabilizer chain (base, transversals, each element a word in the generators) passes the Schreier check, then the generated subgroup has order the product of the transversal sizes, sifting decides membership, and every element is a unique product of transversal elements.<div class="lean"><span class="st done">✓ proved</span> <code>M23.Kit.chain_spec</code></div></td><td>Proof of the classical theorem, once, for all chains. This is new library code; an existing Lean library will be used if one turns out to be adequate.</td><td class="src"></td><td class="src"><a href="#r-K1">K1</a></td></tr><tr id="r-K3"><td class="id">K3<span class="chip t-P">proof</span></td><td><b>Orbit certificates.</b> A finite list that contains x and is closed under the generators and their inverses is the orbit of x.<div class="lean"><span class="st part">◐ in part</span> <code>M23.Kit.conj_mem_tree (a closed list contains the class)</code></div></td><td>Short proof over Mathlib&#x27;s orbits.</td><td class="src"></td><td class="src"><a href="#r-K1">K1</a></td></tr><tr id="r-K4"><td class="id">K4<span class="chip t-def">definition</span></td><td><b>Vectors over F2 as bit masks.</b> F2^23 as natural numbers below 2^23, with sum, dot product, weight, the action of Perm23, and the span of a list as the set of its combinations; equivalence with Fin 23 -&gt; ZMod 2.<div class="lean"><span class="st done">✓ proved</span> <code>M23.Kit.vec, permRep_vec, hammingNorm_vec, dot_vec, exists_comb</code></div></td><td>Definition with correctness lemmas.</td><td class="src"></td><td class="src"><a href="#r-K1">K1</a></td></tr></tbody></table></div>
-<h3>The group M23 <code>M23.Group</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-M1"><td class="id">M1<span class="chip t-def">definition</span></td><td><b>g1, g2, g3 and M23 = &lt;g1, g2&gt;.</b> The three permutations printed in HJLPPZ, Section 3.1, and M23 defined as the subgroup of S23 generated by g1 and g2.<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.M23, generators_as_printed</code></div></td><td>Definition.</td><td class="src">GM 1.5; J 7.3</td><td class="src"><a href="#r-K1">K1</a></td></tr><tr id="r-M2"><td class="id">M2<span class="chip t-K">kernel</span></td><td><b>g1 g2 g3 = 1, cycle types, M23 in A23.</b> g1 g2 g3 = 1; g1 has cycle type 1^7 2^8, g2 and g3 are 23-cycles; all three are even, so M23 lies in the alternating group.<div class="lean"><span class="st part">◐ in part</span> <code>Mathieu.g₁_mul_g₂_mul_g₃ (product one)</code></div></td><td>Kernel evaluation.</td><td class="src">GM 1.5</td><td class="src"><a href="#r-M1">M1</a></td></tr><tr id="r-M3"><td class="id">M3<span class="chip t-K">kernel</span></td><td><b>|M23| = 10 200 960, 4-transitive.</b> The order of &lt;g1, g2&gt; is 23.22.21.20.16.3, and the group is 4-transitive on the 23 points.<div class="lean"><span class="st part">◐ in part</span> <code>Mathieu.card_M23, mem_M23_iff (the order)</code></div></td><td>One stabilizer chain checked by the kernel, then K2.</td><td class="src">GM 2.1, 9</td><td class="src"><a href="#r-M1">M1</a> <a href="#r-K2">K2</a></td></tr><tr id="r-M4"><td class="id">M4<span class="chip t-K">kernel</span></td><td><b>Steiner system: 253 heptads.</b> The orbit S of Fix(g1) under M23 has 253 members of size 7, every 4-subset of the 23 points lies in exactly one of them, and M23 preserves S.</td><td>Orbit certificate (K3) and a count over the 8855 four-subsets.</td><td class="src">GM 2.1</td><td class="src"><a href="#r-M1">M1</a> <a href="#r-K3">K3</a></td></tr><tr id="r-M6"><td class="id">M6<span class="chip t-K">kernel</span></td><td><b>One class of involutions (3795).</b> The conjugacy class 2A of g1 has 3795 elements, C(g1) has order 2688, and every involution of M23 lies in 2A.</td><td>Orbit certificate for the class; Sylow&#x27;s theorem (Mathlib) reduces &#x27;every involution&#x27; to the 127 nonidentity elements of one Sylow 2-subgroup.</td><td class="src">GM 2.2</td><td class="src"><a href="#r-M3">M3</a> <a href="#r-K3">K3</a></td></tr><tr id="r-M7"><td class="id">M7<span class="chip t-P">proof</span></td><td><b>Order 23: classes 23A and 23B.</b> C(g2) = &lt;g2&gt;. Every element of order 23 is conjugate in M23 to g2 or to g3, not to both, and 23B = 23A^-1. An element x of order 23 lies in 23A exactly when the permutations of S23 conjugating g2 to x are even.<div class="lean"><span class="st part">◐ in part</span> <code>M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂</code></div></td><td>Sylow (Mathlib), the centralizer of a 23-cycle (Mathlib), an explicit element of order 11 normalizing &lt;g2&gt;, and M2.</td><td class="src">GM 2.1; J 2</td><td class="src"><a href="#r-M2">M2</a> <a href="#r-M3">M3</a></td></tr><tr id="r-M5"><td class="id">M5<span class="chip t-P">proof</span></td><td><b>Aut(S) = M23 = N(M23) in S23.</b> The automorphism group of the Steiner system S is M23, and M23 is its own normalizer in S23 (Lemma 7.1 of J).<div class="lean"><span class="st part">◐ in part</span> <code>Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)</code></div></td><td>Normalizer (done): Sylow&#x27;s theorem for the prime 23 reduces to the 22 permutations that fix a point and normalize &lt;g2&gt;; the kernel checks that each lies in M23 or moves g1 outside. The paper quotes Out(M23) = 1 from the ATLAS; the formal proof does not need it. Aut(S) (to do): bound the stabilizer chain of Aut(S) by 23.22.21.20.16.3 using S, with a kernel-checked propagation certificate for the last step.</td><td class="src">J Lemma 7.1; GM 2.1</td><td class="src"><a href="#r-M3">M3</a> <a href="#r-M4">M4</a> <a href="#r-M6">M6</a></td></tr><tr id="r-M8"><td class="id">M8<span class="chip t-N">compiled</span></td><td><b>Census of all elements by cycle type.</b> The number of elements of M23 of each of the twelve cycle types (GM Table 1), and for each element its numbers of fixed points, fixed duads and fixed heptads.</td><td>Enumeration of all 10 200 960 elements through the normal form of K2.</td><td class="src">GM Table 1</td><td class="src"><a href="#r-M3">M3</a></td></tr></tbody></table></div>
-<h3>Golay code <code>M23.Golay</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-C1"><td class="id">C1<span class="chip t-def">definition</span></td><td><b>Modules P, P0, G, G0, Q.</b> P = F2^23 with the dot product; P0 the even-weight vectors; G the span of the 253 heptads (the Golay code); G0 = G meet P0; Q = P0/G0.<div class="lean"><span class="st done">✓ proved</span> <code>PermModule.P0, Mathieu.golay, golay₀</code></div></td><td>Definition.</td><td class="src">GM 2.3</td><td class="src"><a href="#r-M4">M4</a> <a href="#r-K4">K4</a></td></tr><tr id="r-C2"><td class="id">C2<span class="chip t-K">kernel</span></td><td><b>G-perp = G0, dimensions 12 and 11.</b> dim G = 12, dim G0 = 11, the orthogonal of G is G0, G = G0 + &lt;1&gt;, and M23 preserves G and G0. The form on P0 is alternating and nondegenerate and G0 is Lagrangian in P0.<div class="lean"><span class="st part">◐ in part</span> <code>Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_stable, golay_lagrangian (not yet: the form on P0 is alternating)</code></div></td><td>Row reduction certificates.</td><td class="src">GM (1), 2.3</td><td class="src"><a href="#r-C1">C1</a></td></tr><tr id="r-C3"><td class="id">C3<span class="chip t-K">kernel</span></td><td><b>The Golay code is perfect.</b> Every coset of G in P contains exactly one vector of weight at most 3; the minimum weight of G is 7.<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.golay_perfect, min_weight</code></div></td><td>The 2048 vectors of weight at most 3 have pairwise distinct syndromes.</td><td class="src">GM 2.3</td><td class="src"><a href="#r-C2">C2</a></td></tr><tr id="r-C4"><td class="id">C4<span class="chip t-P">proof</span></td><td><b>Coset leaders: invariants are exact.</b> For every subgroup H of M23 the sequence 0 -&gt; G0^H -&gt; P0^H -&gt; Q^H -&gt; 0 is exact. Proved for any code C of odd length with C = C-perp + &lt;1&gt; that is perfect, and any group preserving it.<div class="lean"><span class="st done">✓ proved</span> <code>PerfectCode.exists_fixed_lift, leader_fixed</code></div></td><td>The proof of the paper: an H-stable coset has an H-fixed leader.</td><td class="src">GM Lemma 2.3</td><td class="src"><a href="#r-C2">C2</a> <a href="#r-C3">C3</a></td></tr><tr id="r-C5"><td class="id">C5<span class="chip t-P">proof</span></td><td><b>dim of fixed spaces: (c(g) - 1)/2.</b> If g in M23 has c(g) cycles, then G0 and Q both have a fixed space of dimension (c(g) - 1)/2 under g.<div class="lean"><span class="st done">✓ proved</span> <code>PerfectCode.finrank_fixed_even, finrank_fixed_quot</code></div></td><td>C4 and the equality of fixed dimensions on a module and its dual.</td><td class="src">GM Cor 2.4</td><td class="src"><a href="#r-C4">C4</a></td></tr><tr id="r-C6"><td class="id">C6<span class="chip t-K">kernel</span></td><td><b>Two cyclic codes G+ and G-.</b> z^23 - 1 = (z - 1) g+ g- over F2; each cyclic code is perfect [23,12,7] with weights 1, 253, 506, 1288, 1288, 506, 253, 1; its heptads form Steiner systems S+ and S-, invariant under the shift and under multiplication by squares, and exchanged by i -&gt; -i.</td><td>Kernel evaluation on bit masks.</td><td class="src">GM 2.1</td><td class="src"><a href="#r-K4">K4</a></td></tr><tr id="r-C7"><td class="id">C7<span class="chip t-K">kernel</span></td><td><b>G0 is irreducible.</b> The 2047 nonzero vectors of G0 form three M23-orbits, of sizes 506, 1288 and 253 (weights 8, 12, 16), and each orbit spans G0.</td><td>Three orbit certificates and three rank certificates.</td><td class="src">GM 2.3</td><td class="src"><a href="#r-C2">C2</a> <a href="#r-K3">K3</a></td></tr></tbody></table></div>
-<h3>Parabolic cohomology <code>M23.Parabolic</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-PC1"><td class="id">PC1<span class="chip t-def">definition</span></td><td><b>Parabolic cohomology H1par(g; V).</b> For a tuple g = (g1, ..., gr) with product 1 in a group acting on an F2-space V: cocycles are tuples (c_i) in V^r satisfying the relation of the product; parabolic ones have c_i in V(1 + g_i); coboundaries are (a(1 + g_i)). H1par is the quotient.<div class="lean"><span class="st done">✓ proved</span> <code>Parabolic.Zpar, Bpar, H1par</code></div></td><td>Definition (the model of GM Section 9, for any r).</td><td class="src">GM 9</td><td class="src"></td></tr><tr id="r-PC2"><td class="id">PC2<span class="chip t-P">proof</span></td><td><b>Short exact sequence in H1par.</b> Let 0 -&gt; A -&gt; B -&gt; C -&gt; 0 be exact, and exact on invariants under each g_i. If C has no invariants and A no coinvariants under the group generated by the g_i, then 0 -&gt; H1par(A) -&gt; H1par(B) -&gt; H1par(C) -&gt; 0 is exact.<div class="lean"><span class="st done">✓ proved</span> <code>Parabolic.H1par.map_injective, H1par.exact, H1par.map_surjective</code></div></td><td>Diagram chase in the explicit model.</td><td class="src">GM Thm 4.1 (a), (b)</td><td class="src"><a href="#r-PC1">PC1</a></td></tr><tr id="r-PC3"><td class="id">PC3<span class="chip t-P">proof</span></td><td><b>Dimension formula.</b> If V has no invariants and no coinvariants, dim H1par(g; V) = (r - 2) dim V - sum of dim V^(g_i).<div class="lean"><span class="st done">✓ proved</span> <code>Parabolic.finrank_H1par</code></div></td><td>Rank count.</td><td class="src">GM Thm 4.1 (c)</td><td class="src"><a href="#r-PC1">PC1</a></td></tr><tr id="r-PC4"><td class="id">PC4<span class="chip t-P">proof</span></td><td><b>Cup product and isotropy.</b> An invariant bilinear form on V induces a pairing on H1par(g; V), given by an explicit formula on cocycles and independent of representatives. It vanishes on the image of H1par of a totally isotropic submodule.<div class="lean"><span class="st done">✓ proved</span> <code>Parabolic.cup, cup_nondegenerate, cup_eq_zero_of_isotropic</code></div></td><td>Direct verification. The formula is fixed against the literature before coding and tested on the seven triples.</td><td class="src">GM Thm 4.1 (c)</td><td class="src"><a href="#r-PC1">PC1</a></td></tr></tbody></table></div>
-<h3>Nielsen classes and braids <code>M23.Nielsen</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-N1"><td class="id">N1<span class="chip t-def">definition</span></td><td><b>Inner Nielsen class.</b> Ni(C1, C2, C3): triples (x1, x2, x3) with x_i in the conjugacy class C_i, x1 x2 x3 = 1, generating the group, up to simultaneous conjugation.<div class="lean"><span class="st done">✓ proved</span> <code>Nielsen.Ni, NiIn</code></div></td><td>Definition, for any group.</td><td class="src">J 1, 2</td><td class="src"></td></tr><tr id="r-N2"><td class="id">N2<span class="chip t-P">proof</span></td><td><b>Braid moves Q1 and Q2.</b> Q1(x1, x2, x3) = (x1 x2 x1^-1, x1, x3) and Q2(x1, x2, x3) = (x1, x2 x3 x2^-1, x2) preserve product one and generation, commute with conjugation and permute the class vector.<div class="lean"><span class="st done">✓ proved</span> <code>Nielsen.Triple.braid, Q₁_mem_Ni, Q₂_mem_Ni</code></div></td><td>Direct computation.</td><td class="src">J 4</td><td class="src"><a href="#r-N1">N1</a></td></tr><tr id="r-N3"><td class="id">N3<span class="chip t-P">proof</span></td><td><b>Three points: pure braids act trivially.</b> For triples, Q1^2 is conjugation by x1 x2 and Q2^2 is conjugation by x2 x3, and Q1 Q2 is the rotation (x1, x2, x3) -&gt; (x3, x1, x2). So when the three classes are distinct, every braid orbit on the union over the six orderings meets each ordering exactly once.<div class="lean"><span class="st done">✓ proved</span> <code>Nielsen.Triple.Q₁_Q₁, Q₂_Q₂, Nielsen.ncard_braidOrbit, braidOrbit_inter_all</code></div></td><td>Two lines of algebra, for every group. This makes J Prop 4.1 a consequence of |Ni| = 7; the remark in J that it is special to this passport should be revised.</td><td class="src">J Prop 4.1</td><td class="src"><a href="#r-N2">N2</a></td></tr><tr id="r-N4"><td class="id">N4<span class="chip t-P">proof</span></td><td><b>Conjugation map on triples.</b> c(x1, x2, x3) = (x3^-1, x2^-1, x1^-1). Followed by the rotation Q1 Q2 it is (x1^-1, x3^-1, x2^-1), the formula of HJLPPZ; it induces an involution of Ni(2A, 23A, 23B).<div class="lean"><span class="st done">✓ proved</span> <code>Nielsen.Triple.Q₁_Q₂_mirror, Nielsen.braidOrbit_mirror, Mathieu.kappa_T</code></div></td><td>Algebra, with 23B = 23A^-1 from M7.</td><td class="src">J Lemma 4.2 (formula only)</td><td class="src"><a href="#r-N3">N3</a> <a href="#r-M7">M7</a></td></tr><tr id="r-N5"><td class="id">N5<span class="chip t-K">kernel</span></td><td><b>|Ni(2A, 23A, 23B)| = 7.</b> Exactly 161 = 7.23 elements a of 2A have (a g2)^-1 in 23B; they form 7 orbits under &lt;g2&gt;; each pair (a, g2) generates M23. Hence the Nielsen class has 7 elements, with the representatives of J Table 1.<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.ncard_NiIn, NiIn_eq</code></div></td><td>Scan of the 3795 conjugates of g1 (K3). Conjugacy of a g2 to g3^-1 is one membership test, because the permutation conjugating one 23-cycle to another and fixing a point is unique. Generation by explicit words (the paper uses the list of maximal subgroups instead).</td><td class="src">J 2, 7; GM 3</td><td class="src"><a href="#r-N1">N1</a> <a href="#r-M3">M3</a> <a href="#r-K3">K3</a></td></tr></tbody></table></div>
-<h3>The achiral fixed point paper <code>M23.Achiral</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-J31"><td class="id">J31<span class="chip t-P">proof</span></td><td><b>Parity: odd degree gives a real embedding.</b> For a Q-algebra L with finitely many complex points, complex conjugation is an involution of Hom(L, C) with fixed set Hom(L, R). The number of real points is congruent to the number of complex points modulo 2; if the latter is odd there is a real point.<div class="lean"><span class="st done">✓ proved</span> <code>Nielsen.realPtEquiv, card_realPt_modEq, nonempty_realPt_of_odd</code></div></td><td>Mathlib: fixed points of an involution modulo 2. For an etale algebra the number of complex points is the degree; J42 supplies the count directly.</td><td class="src">J Prop 3.1, Cor 3.2 (Thm 1.1)</td><td class="src"></td></tr><tr id="r-J41"><td class="id">J41<span class="chip t-P">proof</span></td><td><b>Prop 4.1: 42 classes, 7 orbits of 6.</b> Over the six orderings of (2A, 23A, 23B) there are 42 classes of triples, in 7 braid orbits of size 6, each with one class of every ordering.<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.proposition_4_1</code></div></td><td>N3 and N5.</td><td class="src">J Prop 4.1</td><td class="src"><a href="#r-N3">N3</a> <a href="#r-N5">N5</a></td></tr><tr id="r-J44"><td class="id">J44<span class="chip t-K">kernel</span></td><td><b>Thm 4.4: conjugation fixes 3 of 7.</b> The involution c fixes exactly three of the seven classes and exchanges the other four in two pairs: (2 6)(3 5) in the numbering of J Table 1.<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.theorem_4_4</code></div></td><td>Explicit conjugating elements of M23, one for each class, checked by the kernel.</td><td class="src">J Thm 4.4 (Thm 1.2)</td><td class="src"><a href="#r-N4">N4</a> <a href="#r-N5">N5</a></td></tr><tr id="r-J51"><td class="id">J51<span class="chip t-K">kernel</span></td><td><b>Prop 5.1: the HJLPPZ triple is fixed.</b> The triple (g1, g2, g3) of HJLPPZ represents class 1 of J Table 1, one of the three fixed classes.<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.proposition_5_1, theorem_1_3</code></div></td><td>Kernel evaluation.</td><td class="src">J Prop 5.1 (Thm 1.3)</td><td class="src"><a href="#r-J44">J44</a></td></tr><tr id="r-J42"><td class="id">J42<span class="chip t-H">assumed</span></td><td><b>Hurwitz algebra L with Hom(L, C) = Ni.</b> There is a finite etale Q-algebra L with a bijection Hom(L, C) = Ni(2A, 23A, 23B) under which complex conjugation acts by c.</td><td>Not formalized: the Riemann existence theorem, the fundamental group of the punctured sphere, Hurwitz spaces (Fried and Voelklein) and J Lemma 4.2. Stated in Lean as the structure Nielsen.HurwitzData; theorems that use it take it as an argument.</td><td class="src">J 2, Lemma 4.2</td><td class="src"></td></tr><tr id="r-J12"><td class="id">J12<span class="chip t-P">proof</span></td><td><b>Thm 1.1, 1.2: three real embeddings.</b> For every L as in J42: L has at least one real embedding by parity alone, and exactly three.<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.theorem_1_1, theorem_1_2</code></div></td><td>J31 and J44.</td><td class="src">J Thm 1.1, 1.2</td><td class="src"><a href="#r-J31">J31</a> <a href="#r-J44">J44</a> <a href="#r-J42">J42</a></td></tr></tbody></table></div>
-<h3>Result A: the Golay Lagrangian <code>M23.ResultA</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-A1"><td class="id">A1<span class="chip t-P">proof</span></td><td><b>Theorem A, algebraic form.</b> For every tuple in M23 with product 1 generating a transitive group, W = H1par(G0) injects into H1par(P0) with quotient H1par(Q); dim H1par(P0) = 2g with g the genus given by Riemann-Hurwitz; dim W = g; and W is isotropic for the cup product. The same proof covers every perfect code C = C-perp + &lt;1&gt; of odd length, for instance the Hamming code [7,4,3].<div class="lean"><span class="st done">✓ proved</span> <code>Mathieu.resultA_exact, resultA_genus, resultA_half, resultA_lagrangian; PerfectCode.isLagrangian, admissible</code></div></td><td>PC2, PC3 and PC4 applied to 0 -&gt; G0 -&gt; P0 -&gt; Q -&gt; 0, with C4 and C5.</td><td class="src">GM Thm A, Thm 4.1, Rem 4.6</td><td class="src"><a href="#r-PC2">PC2</a> <a href="#r-PC3">PC3</a> <a href="#r-PC4">PC4</a> <a href="#r-C4">C4</a> <a href="#r-C5">C5</a></td></tr><tr id="r-A3"><td class="id">A3<span class="chip t-P">proof</span></td><td><b>Lifts to 2^11:M23 correspond to W.</b> W is in bijection with the G0-conjugacy classes of lifts of the tuple to the semidirect product of G0 and M23 in which every entry is G0-conjugate to (g_i, 0).</td><td>Cocycles are lifts; the parabolic condition is the conjugacy condition.</td><td class="src">GM Cor 4.4</td><td class="src"><a href="#r-PC1">PC1</a> <a href="#r-C2">C2</a></td></tr><tr id="r-A5"><td class="id">A5<span class="chip t-P">proof</span></td><td><b>Theta characteristics: linear algebra.</b> In a symplectic F2-space of dimension 2g with a Lagrangian W, the quadratic forms refining the pairing that vanish on W form one coset of 2^g forms of Arf invariant 0; every other coset has 2^(g-1) forms of each Arf invariant; the cosets other than the first correspond to the nonzero linear forms on W.</td><td>Linear algebra over F2.</td><td class="src">GM Prop 4.5</td><td class="src"></td></tr><tr id="r-A4"><td class="id">A4<span class="chip t-X">outside</span></td><td><b>Theorem A on Jac(X)[2].</b> W is a Galois-stable Lagrangian of Jac(X)[2] for the Weil pairing; Jac(X) is isogenous to a principally polarized abelian variety; Frobenius polynomials factor as Q Q^rev modulo 2.</td><td>Needs etale cohomology of curves with its comparison to H1par, Jacobians and the Weil pairing. None of these is in Mathlib, so the statement cannot yet be written in Lean.</td><td class="src">GM Thm A, Cor 4.2, 4.3</td><td class="src"><a href="#r-A1">A1</a></td></tr></tbody></table></div>
-<h3>Result B: the curve of Huang et al. <code>M23.ResultB</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-B1"><td class="id">B1<span class="chip t-K">kernel</span></td><td><b>W is Lagrangian for the HJLPPZ triple.</b> For (g1, g2, g3): H1par(P0) has dimension 8, the cup product on it is nondegenerate and alternating, and W has dimension 4 and equals its own orthogonal. Explicit bases.<div class="lean"><span class="st part">◐ in part</span> <code>Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, orthogonal_WG_Ni, cupP0_nondegenerate (not yet: alternating, bases)</code></div></td><td>A1 and explicit matrices over F2.</td><td class="src">GM Thm 4.8, Rem 4.6</td><td class="src"><a href="#r-A1">A1</a> <a href="#r-M2">M2</a></td></tr><tr id="r-B3"><td class="id">B3<span class="chip t-K">kernel</span></td><td><b>Fifteen lifts, all generating.</b> The triple has exactly 15 lifts to 2^11:M23 with entries conjugate to (g_i, 0), up to conjugacy, and each generates 2^11:M23.</td><td>A3 for the count; generation from C7.</td><td class="src">GM Thm B (iv)</td><td class="src"><a href="#r-A3">A3</a> <a href="#r-B1">B1</a> <a href="#r-C7">C7</a></td></tr><tr id="r-B4"><td class="id">B4<span class="chip t-N">compiled</span></td><td><b>Orders 15 and 7 generate GL4(F2).</b> A subgroup of GL4(F2) containing an element of order 15 and an element of order 7 is the whole group.</td><td>Exhaustive check over the elements of order 7 against one Singer cycle. The paper uses the ATLAS list of maximal subgroups of A8.</td><td class="src">GM Thm 4.8 (ii)</td><td class="src"></td></tr><tr id="r-B5"><td class="id">B5<span class="chip t-X">outside</span></td><td><b>Point counts on F(T, V) = 0.</b> The numbers of points of X over the fields with p^k elements, k at most 4, and the 62 nodes of the plane model, at the primes of GM Table 3.</td><td>Large exact computation on the published equation. A later phase could rerun it as compiled, verified code.</td><td class="src">GM 9, Table 3</td><td class="src"></td></tr><tr id="r-B6"><td class="id">B6<span class="chip t-X">outside</span></td><td><b>Good reduction, Weil, Tate.</b> The reduction criterion GM Lemma 9.1, the Lefschetz trace formula and the Riemann hypothesis for curves, and Tate&#x27;s theorem on endomorphisms.</td><td>Not in Mathlib.</td><td class="src">GM Lemma 9.1, Thm 4.8</td><td class="src"></td></tr><tr id="r-B7"><td class="id">B7<span class="chip t-X">outside</span></td><td><b>Thm B (i), (iii): image A8, End = Z.</b> Galois acts on W through all of GL4(F2) = A8; the A8 field is unramified outside 2, 3, 23; End Jac(X) = Z.</td><td>Follows from B4, B5, B6 and A4. Only B4 is in formal reach.</td><td class="src">GM Thm B (i), (iii)</td><td class="src"><a href="#r-B4">B4</a> <a href="#r-B5">B5</a> <a href="#r-B6">B6</a> <a href="#r-A4">A4</a></td></tr></tbody></table></div>
-<h3>Result C: Steiner labelling and invariants <code>M23.ResultC</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-S1"><td class="id">S1<span class="chip t-P">proof</span></td><td><b>Two cyclic Steiner systems.</b> If a subgroup of Sym(Z/23) is conjugate in S23 to M23 and contains the shift, then its Steiner system is S+ or S-.</td><td>Sylow, the normalizer of the shift (the affine group of order 23.22), the element of order 11 of M7, and M5.</td><td class="src">GM Lemma 2.1</td><td class="src"><a href="#r-M5">M5</a> <a href="#r-M7">M7</a> <a href="#r-C6">C6</a></td></tr><tr id="r-S2"><td class="id">S2<span class="chip t-P">proof</span></td><td><b>Sign of an element of order 23.</b> The sign of an element s of order 23 is well defined, the sign of s^k is the Legendre symbol (k/23) times the sign of s, and g2 has sign -, g3 sign +.</td><td>S1 and kernel evaluation for g2, g3.</td><td class="src">GM Def 2.2</td><td class="src"><a href="#r-S1">S1</a></td></tr><tr id="r-S3"><td class="id">S3<span class="chip t-X">outside</span></td><td><b>Lemma 2.1 for all Steiner systems.</b> A 23-cycle preserves exactly two Steiner systems S(4,7,23), with no assumption that they are isomorphic to S.</td><td>Needs Witt&#x27;s uniqueness theorem for S(4,7,23), a separate project. The applications only use S1.</td><td class="src">GM Lemma 2.1</td><td class="src"><a href="#r-S1">S1</a></td></tr><tr id="r-S4"><td class="id">S4<span class="chip t-P">proof</span></td><td><b>The stabilizer of J5 is M23.</b> A permutation preserving the set of 5-subsets contained in heptads preserves S; hence the stabilizer of J5, and of J7, in S23 is M23.</td><td>The argument of the paper, then M5.</td><td class="src">GM Prop 8.1 (i)</td><td class="src"><a href="#r-M5">M5</a></td></tr><tr id="r-S5"><td class="id">S5<span class="chip t-P">proof</span></td><td><b>Invariants of degree at most 5.</b> M23-invariant polynomials of degree at most 4 are symmetric. M23 has two orbits on 5-subsets, of sizes 5313 and 28336, and in degree 5 the invariants are spanned by the symmetric ones and J5.</td><td>4-transitivity (M3) and one orbit certificate.</td><td class="src">GM Prop 8.1 (ii)</td><td class="src"><a href="#r-M3">M3</a> <a href="#r-M4">M4</a></td></tr><tr id="r-S6"><td class="id">S6<span class="chip t-N">compiled</span></td><td><b>Molien table.</b> The dimensions of the homogeneous components of the invariant ring (GM Table 7), as numbers of orbits on monomials.</td><td>Burnside&#x27;s lemma (Mathlib) and the census M8.</td><td class="src">GM Prop 8.1 (iii)</td><td class="src"><a href="#r-M8">M8</a></td></tr><tr id="r-S7"><td class="id">S7<span class="chip t-P">proof</span></td><td><b>Heptad sums are distinct.</b> If the Galois group of f acts on the roots through M23, in characteristic 0, the 253 heptad sums are pairwise distinct, and so are the 253 duad sums.</td><td>Irreducibility of the augmentation module of a 2-transitive group (to be proved; not in Mathlib).</td><td class="src">GM Lemma 5.4</td><td class="src"><a href="#r-M3">M3</a></td></tr><tr id="r-S8"><td class="id">S8<span class="chip t-P">proof</span></td><td><b>Covariants are Tschirnhaus maps.</b> For an M23-covariant D and an M23-polynomial f there is a unique P of degree at most 22 with D_i(roots) = P(root_i) for all i.</td><td>Galois correspondence (Mathlib).</td><td class="src">GM Prop 8.2</td><td class="src"><a href="#r-M3">M3</a></td></tr><tr id="r-S9"><td class="id">S9<span class="chip t-P">proof</span></td><td><b>Labelling criterion with T5.</b> Label the roots by the powers of a Frobenius element at a prime p where f is irreducible modulo p. Exactly one of T5+ and T5- is fixed by the Galois group; it is an integer of absolute value at most 253 (7M)^5.</td><td>S1, S2 and Frobenius elements (Mathlib).</td><td class="src">GM Prop 5.1</td><td class="src"><a href="#r-S1">S1</a> <a href="#r-S2">S2</a></td></tr><tr id="r-S10"><td class="id">S10<span class="chip t-X">outside</span></td><td><b>J5(f1), J5(f2), resolvents.</b> J5(f1) = 524492, J5(f2) = 61916, the two resolvents of degree 253, and J5 of the family as n(t)/c23(t).</td><td>Exact p-adic arithmetic with large integers, and the theorem of HJLPPZ that f1, f2 have Galois group M23 as a hypothesis. Possible later as compiled, verified computation.</td><td class="src">GM Thm C, 5.2, 5.3</td><td class="src"><a href="#r-S9">S9</a></td></tr></tbody></table></div>
-<h3>Result D: duads and heptads <code>M23.ResultD</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-D1"><td class="id">D1<span class="chip t-N">compiled</span></td><td><b>Fixed duads = fixed heptads.</b> Every element of M23 fixes as many duads as heptads. Hence every element has the same cycle type on the 253 duads as on the 253 heptads.</td><td>Read off the census M8. A kernel proof through class representatives is possible with more work.</td><td class="src">GM Prop 6.1</td><td class="src"><a href="#r-M8">M8</a> <a href="#r-M4">M4</a></td></tr><tr id="r-D2"><td class="id">D2<span class="chip t-K">kernel</span></td><td><b>The two stabilizers are not conjugate.</b> The stabilizer of a heptad fixes no duad, so it is not conjugate to the stabilizer of a duad.</td><td>Two generators of the heptad stabilizer and their orbits.</td><td class="src">GM 6</td><td class="src"><a href="#r-M3">M3</a> <a href="#r-M4">M4</a></td></tr><tr id="r-D3"><td class="id">D3<span class="chip t-P">proof</span></td><td><b>Gassmann implies equal zeta functions.</b> In a Galois extension of Q with group Gamma, if two subgroups meet every conjugacy class in the same number of elements, their fixed fields have the same splitting type at every unramified prime, hence the same Dedekind zeta function.</td><td>Perlis&#x27;s theorem. Not in Mathlib; a self-contained piece of algebraic number theory and the largest single proof in this plan.</td><td class="src">GM Cor 6.2</td><td class="src"></td></tr><tr id="r-D4"><td class="id">D4<span class="chip t-P">proof</span></td><td><b>Cor 6.2: two fields of degree 253.</b> For every f over Q whose Galois group acts on the roots as M23, the duad field and the heptad field have degree 253, are arithmetically equivalent and are not isomorphic.</td><td>D1, D2, D3, S7 and the Galois correspondence.</td><td class="src">GM Thm D, Cor 6.2</td><td class="src"><a href="#r-D1">D1</a> <a href="#r-D2">D2</a> <a href="#r-D3">D3</a> <a href="#r-S7">S7</a></td></tr><tr id="r-D5"><td class="id">D5<span class="chip t-K">kernel</span></td><td><b>C(g1) on heptads and on duads.</b> C(g1) has orbits of sizes 1, 28, 112, 112 on heptads and 8, 21, 112, 112 on duads: it fixes exactly one heptad, Fix(g1), and no duad.</td><td>Generators of C(g1) with a chain of order 2688, and orbit certificates.</td><td class="src">GM Prop 3.2</td><td class="src"><a href="#r-M4">M4</a> <a href="#r-M6">M6</a></td></tr><tr id="r-D6"><td class="id">D6<span class="chip t-X">outside</span></td><td><b>Cor 6.3: curves of genus 46.</b> The quotients of Y by the two stabilizers have genus 46, isogenous Jacobians and equal zeta functions; one has a rational point above 0.</td><td>Needs quotient curves, Jacobians and decomposition groups of covers.</td><td class="src">GM Cor 6.3</td><td class="src"><a href="#r-D1">D1</a> <a href="#r-D5">D5</a></td></tr><tr id="r-D7"><td class="id">D7<span class="chip t-X">outside</span></td><td><b>253 is the least such index.</b> No two non-conjugate subgroups of index below 253 are Gassmann equivalent.</td><td>Needs all 204 classes of subgroups of M23 (computed with GAP&#x27;s table of marks). Stays a cited computation.</td><td class="src">GM Prop 6.1</td><td class="src"></td></tr></tbody></table></div>
-<h3>Result E: real structure <code>M23.ResultE</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-E1"><td class="id">E1<span class="chip t-K">kernel</span></td><td><b>Involutions fix a heptad.</b> An element of M23 of order at most 2 fixes all 23 points or exactly 7, and these 7 form a heptad.</td><td>M6 and M4.</td><td class="src">GM Prop 7.1</td><td class="src"><a href="#r-M6">M6</a> <a href="#r-M4">M4</a></td></tr><tr id="r-E2"><td class="id">E2<span class="chip t-P">proof</span></td><td><b>Thm E (i): real roots form a heptad.</b> Let f over Q have degree 23, and suppose that in some labelling of the roots its Galois group lies in M23. Then f has 23 real roots or exactly 7, and in the second case they form a heptad.</td><td>Complex conjugation as an element of the Galois group (Mathlib), then E1.</td><td class="src">GM Thm E (i), Prop 7.1</td><td class="src"><a href="#r-E1">E1</a></td></tr><tr id="r-E3"><td class="id">E3<span class="chip t-K">kernel</span></td><td><b>c0 for the three real classes.</b> For each fixed class there is a unique c0 in M23 with c0 g1 c0 = g1^-1 and c0 g2 c0 = g3^-1; it is an involution commuting with g1, and Fix(c0) meets Fix(g1) in 3 points.</td><td>Explicit elements; uniqueness from the trivial centralizer of a generating pair.</td><td class="src">GM Thm E (ii), 7</td><td class="src"><a href="#r-J44">J44</a></td></tr><tr id="r-E4"><td class="id">E4<span class="chip t-K">kernel</span></td><td><b>Oval graph: 2, 1, 1 components.</b> The graph on Fix(c0) and Fix(c0 g1) with the gluing rules of GM Thm 7.2 has 2 connected components for the rational class and 1 for each of the other two real classes.</td><td>Kernel evaluation.</td><td class="src">GM Thm E (iii), Thm 7.2</td><td class="src"><a href="#r-E3">E3</a></td></tr><tr id="r-E5"><td class="id">E5<span class="chip t-K">kernel</span></td><td><b>Conjugation on H1par and on W.</b> The operator induced by c0 has a fixed space of dimension 5, 4, 4 on H1par(P0) and 3, 2, 2 on W. For the rational class it is a transvection of W.</td><td>Explicit matrices in the bases of B1.</td><td class="src">GM Thm B (ii), Thm 7.2 (iii)</td><td class="src"><a href="#r-E3">E3</a> <a href="#r-B1">B1</a></td></tr><tr id="r-E6"><td class="id">E6<span class="chip t-X">outside</span></td><td><b>X(R) and Jac(X)(R)[2].</b> The graph of E4 computes the components of X(R); the operator of E5 is complex conjugation on Jac(X)[2]; dim Jac(X)(R)[2] = g + r - 1.</td><td>Needs real algebraic curves and their coverings (Gross and Harris).</td><td class="src">GM Thm 7.2</td><td class="src"><a href="#r-E4">E4</a> <a href="#r-E5">E5</a></td></tr></tbody></table></div>
-<h3>Result F: other class vectors <code>M23.ResultF</code></h3><div class="scroll"><table class="reg"><thead><tr><th>Node</th><th>Statement</th><th>How it is proved</th><th>Source</th><th>Uses</th></tr></thead><tbody><tr id="r-F1"><td class="id">F1<span class="chip t-N">compiled</span></td><td><b>Class vectors (C, 23A, 23B).</b> For C = 3A, 4A, 5A, 6A, 8A the Nielsen classes have 134, 660, 1422, 1632, 2272 elements, of which 16, 42, 32, 72, 0 are fixed by c.</td><td>Compiled enumeration with the class tests of M7 and M8.</td><td class="src">GM Thm E (iv), Prop 7.4</td><td class="src"><a href="#r-N4">N4</a> <a href="#r-M8">M8</a></td></tr><tr id="r-F2"><td class="id">F2<span class="chip t-N">compiled</span></td><td><b>8A: no real structure.</b> No involution of M23 inverts an element of order 8: the elements inverting it have order 4.</td><td>From the census M8.</td><td class="src">GM Prop 7.4</td><td class="src"><a href="#r-M8">M8</a></td></tr><tr id="r-F3"><td class="id">F3<span class="chip t-N">compiled</span></td><td><b>Result F: 57 class vectors.</b> For each of the 57 rational three-point class vectors of M23: the size of the Nielsen class and the number of classes fixed by c, as in data/m23_three_point_nielsen.json.</td><td>Compiled enumeration. The comparison with the character table stays outside.</td><td class="src">GM 7.1; README F</td><td class="src"><a href="#r-N4">N4</a> <a href="#r-M8">M8</a></td></tr></tbody></table></div>
+  @@REGISTER@@
 </section>
 
 </div>
