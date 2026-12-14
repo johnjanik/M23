@@ -15,7 +15,8 @@ The achiral paper [J] is formalized. Of [GM], the statement of Result A about mo
 tuples, Proposition 4.5, Corollary 4.4 on lifts to 2¹¹:M23, the dimensions and the fifteen
 lifts of Result B, the Steiner system, Proposition 3.2 on the centralizer of g₁, the census of Table 1,
 Proposition 6.1 (every element fixes as many duads as heptads), the statement on the class
-8A of Proposition 7.4, and the
+8A of Proposition 7.4, the fact that a transitive subgroup of M23 with an element of order not
+dividing 253 is M23 (the paper quotes the list of maximal subgroups for it), and the
 monodromy side of Result E and of
 Theorem 7.2 (real roots form a heptad; the real structure c₀; the oval graph with 2, 1, 1
 components; conjugation on H¹par(P0) and on the Golay Lagrangian, with the transvection of
@@ -73,6 +74,7 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Table 1 (compiled): the number of elements of M23 of each of the twelve cycle types, 1, 3795, 56672, 318780, 680064, 850080, 1457280, 1275120, 1854720, 1457280, 1360128, 887040; no other cycle type occurs | `table1`, `card_cycleType`, `cycleType_mem_table1`, `census_eq` | `M23/Census.lean`, `M23/CensusCount.lean` |
 | Proposition 6.1 (compiled): every element of M23 maps as many duads to themselves as heptads, so the permutation characters on the 253 duads and on the 253 heptads are equal | `card_fixed_duads_eq_card_fixed_heptads` | `M23/Census.lean` |
 | Proposition 7.4, class 8A: if x ∈ M23 has order 8 and τ ∈ M23 satisfies τ² = 1, then τ x τ⁻¹ ≠ x⁻¹; so the class vector (8A, 23A, 23B) has no real structure | `not_inverted_of_orderOf_eq_eight`, `not_inverted_of_pow_eight` | `M23/OrderEight.lean` |
+| Section 3 ("the only maximal subgroups of order divisible by 23 are the groups 23:11"), without the list of maximal subgroups: the normalizer of ⟨g₂⟩ in M23 has order 253; g₂ and an element of order 23 outside ⟨g₂⟩ generate M23; a subgroup of M23 that is transitive on the 23 points and has an element whose order does not divide 253 is M23 | `Nrm`, `card_Nrm`, `closure_eq_M23_of_pow_23`, `eq_M23_of_conj_not_mem`, `eq_M23_of_transitive` | `M23/Transitive.lean` |
 | Section 7.2 (Result E (ii)): for each of the three real classes, a unique c₀ in Sym(23) with c₀ g₁ c₀⁻¹ = g₁⁻¹ and c₀ g₂ c₀⁻¹ = g₃⁻¹; it lies in M23, is an involution commuting with g₁, fixes 7 points, 3 of them in Fix(g₁) | `c₀`, `real_structure`, `c₀_unique`, `c₀_sq`, `c₀_comm`, `card_fix_c₀`, `card_fix_c₀_g₁` | `M23/Conjugation.lean` |
 | Theorem 7.2 (ii) (Result E (iii)): the graph on Fix(c₀) and Fix(c₀ g₁), glued at ∞ and at 0 by the rules of the paper, has 2 connected components for row 1 (the class of the triple of Huang et al.) and 1 for each of the rows 0 and 4; the same holds for both orientation conventions at ∞ | `ovalGraph`, `oval_infinity`, `card_ovals`, `card_ovals'`, `card_connectedComponent_induce` | `M23/Ovals.lean` |
 | Section 7.2: for a triple with a real structure x, the operator Φ(a₀, a₁, a₂) = (-g₀x⁻¹a₀, -g₁x⁻¹a₂, -g₂x⁻¹a₁) preserves parabolic cocycles and coboundaries, is natural in the module, and is an involution of H¹par when x² = 1 (any group, any representation) | `Parabolic.IsReal`, `conjT_dif`, `conjT_cob`, `rel_conjT`, `conjH`, `conjH_conjH`, `conjH_map`, `conjH_mem_range` | `M23/RealStructure.lean` |
@@ -132,7 +134,7 @@ Everything else in the table is unconditional.
 The Python scripts in `gen/` only search for certificates (a stabilizer chain, conjugating
 elements, words, the list of conjugates of g1, combinations of code words, factorizations
 into elements of odd order, paths in the oval graph, cocycles and dual linear forms, orbit
-trees). Lean
+trees, one subgroup of order 23 from each orbit of the normalizer of ⟨g₂⟩). Lean
 checks every certificate, so a bug in
 the scripts can make the build fail but cannot make a false statement pass.
 
@@ -145,7 +147,9 @@ cd lean && lake exe cache get && lake build
 ```
 
 `lake exe cache get` downloads the compiled Mathlib (about 7 GB unpacked); `lake build`
-then checks this project in two to three minutes on four cores (one of them is the census). The library `M23Native` is compiled to native
+then checks this project in about three and a half minutes on four cores. The two longest
+steps run on one core each: the compiled census, and the kernel computation of
+`M23/TransitiveCheck.lean` (about a minute and a half, with 5 GB of memory). The library `M23Native` is compiled to native
 code with the C compiler that ships with Lean, so no other tool is needed.
 
 To regenerate the data files in `M23/Data/` (they are committed, so this is optional):
@@ -196,6 +200,8 @@ cd lean && python3 gen/emit.py
 | `M23/CensusCount.lean` | Table 1 as data and the compiled count `census_eq`, the only `native_decide` of the project. |
 | `M23/Census.lean` | The census: cycle types (Table 1) and Proposition 6.1. |
 | `M23/OrderEight.lean` | Proposition 7.4 for the class 8A: no involution inverts an element of order 8. |
+| `M23/TransitiveCheck.lean` | Labels of the subgroups of order 23 and the kernel computation of the 163 orbits of the normalizer of ⟨g₂⟩ on them. |
+| `M23/Transitive.lean` | The normalizer of ⟨g₂⟩ has order 253; transitive subgroups of M23. |
 | `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use the compiled census. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |

@@ -138,6 +138,20 @@ node("M8", "N", 3, "Census of all elements by cycle type",
      "the cycle type of Mathlib.",
      "GM Table 1", ["M3"])
 
+node("M9", "K", 3, "Transitive subgroups of M23",
+     "The normalizer N of <g2> in M23 has order 253. A subgroup of M23 that is "
+     "transitive on the 23 points and has an element whose order does not divide "
+     "253 is M23. In particular g2 and any element of order 23 outside <g2> "
+     "generate M23.",
+     "A transitive subgroup contains a conjugate of g2 (Cauchy, Sylow); if it does "
+     "not normalize <g2> it contains a second subgroup of order 23. N acts on the "
+     "subgroups of order 23 other than <g2> with 163 orbits; for one subgroup <y> "
+     "in each, a word in g2 and y equals g1. The kernel computes the 163 orbits "
+     "(40319 subgroups), and |M23| / 253 = 40320 shows that none is missed. The "
+     "papers quote the list of maximal subgroups from the ATLAS; the formal proof "
+     "does not need it.",
+     "GM 2.1 (ATLAS)", ["M3", "M7"])
+
 # ---------------------------------------------------------------- code
 node("C1", "def", 2, "Modules P, P0, G, G0, Q",
      "P = F2^23 with the dot product; P0 the even-weight vectors; G the span of "
@@ -466,8 +480,9 @@ node("E6", "X", 0, "X(R) and Jac(X)(R)[2]",
 node("F1", "N", 3, "Class vectors (C, 23A, 23B)",
      "For C = 3A, 4A, 5A, 6A, 8A the Nielsen classes have 134, 660, 1422, 1632, "
      "2272 elements, of which 16, 42, 32, 72, 0 are fixed by c.",
-     "Compiled enumeration with the class tests of M7 and M8.",
-     "GM Thm E (iv), Prop 7.4", ["N4", "M8"])
+     "Compiled enumeration with the class tests of M7 and M8; a pair generates "
+     "M23 exactly when its group is transitive (M9).",
+     "GM Thm E (iv), Prop 7.4", ["N4", "M8", "M9"])
 node("F2", "K", 3, "8A: no real structure",
      "No element t of M23 with t^2 = 1 inverts an element of order 8.",
      "Sylow's theorem moves the element of order 8 into the subgroup of order "
@@ -479,7 +494,7 @@ node("F3", "N", 3, "Result F: 57 class vectors",
      "the Nielsen class and the number of classes fixed by c, as in "
      "data/m23_three_point_nielsen.json.",
      "Compiled enumeration. The comparison with the character table stays "
-     "outside.", "GM 7.1; README F", ["N4", "M8"])
+     "outside.", "GM 7.1; README F", ["N4", "M8", "M9"])
 
 # Progress: id -> (state, Lean names).  "done": the statement is proved as written;
 # "part": the listed part is proved, the rest is still to do.
@@ -503,6 +518,8 @@ STATUS = {
     "M6": ("done", "Mathieu.involution_conj, involution_mem_C2A, ncard_C2A, "
                    "card_centralizer_G₁, mem_classTree_iff, exists_conj_mem_of_card"),
     "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
+    "M9": ("done", "Mathieu.eq_M23_of_transitive, eq_M23_of_conj_not_mem, "
+                   "closure_eq_M23_of_pow_23, Nrm, card_Nrm"),
     "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
     "C2": ("done", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_eq_sup, "
@@ -569,7 +586,7 @@ PANELS = [
      "Everything rests on one checked stabilizer chain for the two published "
      "generators. The order of M23, the Steiner system and the Golay code are "
      "computed from them; nothing about M23 is imported.",
-     ["K1", "K2", "K3", "K4", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8",
+     ["K1", "K2", "K3", "K4", "M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "M9",
       "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]),
     ("achiral", "The achiral fixed point paper",
      "Theorems 1.2 and 1.3 and Proposition 4.1 become unconditional statements "
@@ -647,7 +664,7 @@ PHASES = [
     (1, "Achiral paper", "K1 to K3, M1 to M7, N1 to N5, J31 to J51, J12"),
     (2, "Results A and B, finite parts", "K4, C1 to C5, C7, C8, PC1 to PC4, A1, A3, "
         "A5, B1, B3, E3, E5"),
-    (3, "Results D, E, F, finite parts", "M8, D1, D2, D5, E1, E2, E4, F1 to F3, B4"),
+    (3, "Results D, E, F, finite parts", "M8, M9, D1, D2, D5, E1, E2, E4, F1 to F3, B4"),
     (4, "Result C and number fields", "C6, S1, S2, S4 to S9, D3, D4"),
 ]
 
