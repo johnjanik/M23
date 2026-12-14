@@ -32,4 +32,5 @@ import M23.Transitive
 import M23.Even
 import M23.FourTransitive
 import M23.Classes23
+import M23.AutSteiner
 import M23.Audit

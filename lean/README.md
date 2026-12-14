@@ -42,6 +42,7 @@ by compiled code; every other row is checked by the kernel alone.
 | Theorem 1.1: a real point, by parity | `theorem_1_1` (conditional, see below) | `M23/Achiral.lean` |
 | Theorem 1.2: degree 7, exactly three real embeddings | `card_complexPt`, `theorem_1_2` (conditional) | `M23/Achiral.lean` |
 | Lemma 7.1: N(M23) = M23 in S23; the centralizer is trivial | `normalizer_M23`, `centralizer_M23` | `M23/Normalizer.lean` |
+| Lemma 7.1: the automorphism group of the Steiner system S(4, 7, 23) is M23; a permutation of the 23 points that maps heptads to heptads lies in M23 | `AutS`, `AutS_eq`, `mem_M23_of_pres` | `M23/AutSteiner.lean` |
 
 All names are in the namespace `Mathieu` unless another namespace is written.
 
@@ -208,6 +209,7 @@ cd lean && python3 gen/emit.py
 | `M23/Even.lean` | Cycle types of the generators; M23 lies in the alternating group. |
 | `M23/FourTransitive.lean` | M23 is 4-transitive; the table entries of the first six levels of the chain. |
 | `M23/Classes23.lean` | The two classes of elements of order 23 and the parity criterion. |
+| `M23/AutSteiner.lean` | The automorphism group of the Steiner system is M23. |
 | `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use the compiled census. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |

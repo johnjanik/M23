@@ -34,6 +34,7 @@ import M23.Transitive
 import M23.Even
 import M23.FourTransitive
 import M23.Classes23
+import M23.AutSteiner
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -672,6 +673,18 @@ import M23.Classes23
 /-- info: 'Mathieu.conj_g₃_iff_odd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.conj_g₃_iff_odd
+
+/-- info: 'Mathieu.mem_M23_of_pres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mem_M23_of_pres
+
+/-- info: 'Mathieu.AutS_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.AutS_eq
+
+/-- info: 'Mathieu.eq_one_of_pres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.eq_one_of_pres
 
 /-! ### Theorems that use the compiled census -/
 

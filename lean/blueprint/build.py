@@ -128,9 +128,11 @@ node("M5", "P", 1, "Aut(S) = M23 = N(M23) in S23",
      "Normalizer (done): Sylow's theorem for the prime 23 reduces to the 22 "
      "permutations that fix a point and normalize <g2>; the kernel checks that "
      "each lies in M23 or moves g1 outside. The paper quotes Out(M23) = 1 from "
-     "the ATLAS; the formal proof does not need it. Aut(S) (to do): bound the "
-     "stabilizer chain of Aut(S) by 23.22.21.20.16.3 using S, with a "
-     "kernel-checked propagation certificate for the last step.",
+     "the ATLAS; the formal proof does not need it. Aut(S): a permutation that "
+     "maps heptads to heptads is brought by 4-transitivity (M3) and by entries of "
+     "the levels 4 and 5 of the chain to one that fixes 0, ..., 5; a heptad with "
+     "four fixed points is mapped to itself (M4), and the kernel checks a list "
+     "of 17 steps showing that the remaining points are fixed.",
      "J Lemma 7.1; GM 2.1", ["M3", "M4", "M6"])
 node("M8", "N", 3, "Census of all elements by cycle type",
      "The number of elements of M23 of each of the twelve cycle types (GM Table "
@@ -520,7 +522,7 @@ STATUS = {
                    "syl8_check"),
     "M6": ("done", "Mathieu.involution_conj, involution_mem_C2A, ncard_C2A, "
                    "card_centralizer_G₁, mem_classTree_iff, exists_conj_mem_of_card"),
-    "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
+    "M5": ("done", "Mathieu.AutS_eq, mem_M23_of_pres, normalizer_M23, centralizer_M23"),
     "M9": ("done", "Mathieu.eq_M23_of_transitive, eq_M23_of_conj_not_mem, "
                    "closure_eq_M23_of_pow_23, Nrm, card_Nrm"),
     "M7": ("done", "Mathieu.centralizer_g₂, conj_of_order_23, mk_eq_C23A_or_C23B, C23B_eq_mk_inv, conj_g₂_iff_even, C23A_ne_C23B"),
