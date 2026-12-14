@@ -173,6 +173,11 @@ def emit_bases():
     bases.emit(OUT, HEADER)
 
 
+def emit_classreps():
+    import classreps
+    classreps.emit(OUT, HEADER)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     emit_gens()
@@ -189,3 +194,4 @@ if __name__ == "__main__":
     emit_classes23()
     emit_autsteiner()
     emit_bases()
+    emit_classreps()

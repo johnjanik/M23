@@ -488,8 +488,11 @@ node("E6", "X", 0, "X(R) and Jac(X)(R)[2]",
 node("F1", "N", 3, "Class vectors (C, 23A, 23B)",
      "For C = 3A, 4A, 5A, 6A, 8A the Nielsen classes have 134, 660, 1422, 1632, "
      "2272 elements, of which 16, 42, 32, 72, 0 are fixed by c.",
-     "Compiled enumeration with the class tests of M7 and M8; a pair generates "
-     "M23 exactly when its group is transitive (M9).",
+     "Every class has a representative ((g2 c)^-1, g2, c) with c = h g3 h^-1, and "
+     "h is determined up to 23 x 23 choices. One compiled pass counts the h by the "
+     "cycle type of g2 h g3 h^-1 and tests 23 candidates for a real structure. "
+     "Such a triple generates M23 by M9. The five classes are determined by the "
+     "cycle type: compiled centralizer orders against the census M8.",
      "GM Thm E (iv), Prop 7.4", ["N4", "M8", "M9"])
 node("F2", "K", 3, "8A: no real structure",
      "No element t of M23 with t^2 = 1 inverts an element of order 8.",
@@ -529,6 +532,7 @@ STATUS = {
     "M9": ("done", "Mathieu.eq_M23_of_transitive, eq_M23_of_conj_not_mem, "
                    "closure_eq_M23_of_pow_23, Nrm, card_Nrm"),
     "M7": ("done", "Mathieu.centralizer_g₂, conj_of_order_23, mk_eq_C23A_or_C23B, C23B_eq_mk_inv, conj_g₂_iff_even, C23A_ne_C23B"),
+    "F1": ("done", "Mathieu.ncard_classVectors, ncard_real_classVectors, ncard_classVector, ncard_real_classVector, mk_eq_Cl_iff, tri_fiber, kappa_tri_iff; ncensus_eq, cen_eq (compiled)"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
     "C2": ("done", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_eq_sup, "
                    "golay_stable, golay_lagrangian, PerfectCode.dot0_self"),

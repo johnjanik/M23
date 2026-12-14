@@ -6,12 +6,14 @@ the theorem below it starts to depend on anything other than the three standard 
 Lean with Mathlib (`propext`, `Classical.choice`, `Quot.sound`).  In particular no theorem
 there uses `sorry`, a custom axiom, or compiled evaluation.
 
-**Theorems that use the compiled census.**  The last part lists the theorems that depend on
-one compiled evaluation, `Mathieu.census_eq` (`native_decide` in `M23.CensusCount`).  Lean
-records such an evaluation as an axiom named after the theorem,
-`Mathieu.census_eq._native.native_decide.ax_1_1`; it stands for trust in the Lean compiler
-and in the compiled functions of `M23Native.Census`.  The guards pin the dependency: these
-theorems use that one evaluation and the three standard axioms, and nothing else.
+**Theorems that use compiled evaluations.**  The last part lists the theorems that depend
+on one of the three compiled evaluations of the project (`native_decide`):
+`Mathieu.census_eq` in `M23.CensusCount`, and `Mathieu.cen_eq`, `Mathieu.ncensus_eq` in
+`M23.ClassCount`.  Lean records such an evaluation as an axiom named after the theorem,
+for example `Mathieu.census_eq._native.native_decide.ax_1_1`; it stands for trust in the
+Lean compiler and in the compiled functions of `M23Native.Census` and `M23Native.Classes`.
+The guards pin the dependency: each theorem uses the evaluations listed with it and the
+three standard axioms, and nothing else.
 
 The theorems `theorem_1_1` and `theorem_1_2` are conditional: they take an argument of type
 `Nielsen.HurwitzData`, the hypothesis from geometry described in `M23.RealPoints`.  A
@@ -36,6 +38,7 @@ import M23.FourTransitive
 import M23.Classes23
 import M23.AutSteiner
 import M23.Bases
+import M23.ClassVectors
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -711,7 +714,47 @@ import M23.Bases
 #guard_msgs in
 #print axioms Mathieu.WG_eq_span
 
-/-! ### Theorems that use the compiled census -/
+/-- info: 'M23.Kit.ncard_eq_mul_of_fibers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.ncard_eq_mul_of_fibers
+
+/-- info: 'M23.Kit.card_flag' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.card_flag
+
+/-- info: 'M23.Kit.invA_arr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.invA_arr
+
+/-- info: 'M23.Kit.realTest_arr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.realTest_arr
+
+/-- info: 'M23.Kit.commutes_arr' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.commutes_arr
+
+/-- info: 'Mathieu.cycleType_rep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cycleType_rep
+
+/-- info: 'Mathieu.rep_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.rep_mem
+
+/-- info: 'Mathieu.kappa_tri_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.kappa_tri_iff
+
+/-- info: 'Mathieu.real_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.real_iff
+
+/-- info: 'Mathieu.realB_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.realB_iff
+
+/-! ### Theorems that use compiled evaluations -/
 
 /--
 info: 'Mathieu.census_eq' depends on axioms: [propext, Mathieu.census_eq._native.native_decide.ax_1_1]
@@ -745,3 +788,98 @@ info: 'Mathieu.card_fixed_duads_eq_card_fixed_heptads' depends on axioms: [prope
 -/
 #guard_msgs in
 #print axioms Mathieu.card_fixed_duads_eq_card_fixed_heptads
+
+/--
+info: 'Mathieu.cen_eq' depends on axioms: [propext, Mathieu.cen_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.cen_eq
+
+/--
+info: 'Mathieu.ncensus_eq' depends on axioms: [propext, Mathieu.ncensus_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.ncensus_eq
+
+/--
+info: 'Mathieu.card_centralizer_rep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.card_centralizer_rep
+
+/--
+info: 'Mathieu.conj_rep_of_cycleType' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.conj_rep_of_cycleType
+
+/--
+info: 'Mathieu.mk_eq_Cl_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.mk_eq_Cl_iff
+
+/--
+info: 'Mathieu.tri_fiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.tri_fiber
+
+/--
+info: 'Mathieu.ncard_classVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1,
+ Mathieu.census_eq._native.native_decide.ax_1_1,
+ Mathieu.ncensus_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.ncard_classVector
+
+/--
+info: 'Mathieu.ncard_real_classVector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1,
+ Mathieu.census_eq._native.native_decide.ax_1_1,
+ Mathieu.ncensus_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.ncard_real_classVector
+
+/--
+info: 'Mathieu.ncard_classVectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1,
+ Mathieu.census_eq._native.native_decide.ax_1_1,
+ Mathieu.ncensus_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.ncard_classVectors
+
+/--
+info: 'Mathieu.ncard_real_classVectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.cen_eq._native.native_decide.ax_1_1,
+ Mathieu.census_eq._native.native_decide.ax_1_1,
+ Mathieu.ncensus_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.ncard_real_classVectors
