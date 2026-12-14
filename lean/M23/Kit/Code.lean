@@ -194,4 +194,35 @@ def wf : List Level → Bool
   | [] => true
   | L :: rest => L.ok rest && wf rest
 
+/-- The code of the `n`-th power. -/
+def powCode (x : Nat) : Nat → Nat
+  | 0 => idCode
+  | n + 1 => comp x (powCode x n)
+
+/-- The list `a, g a g⁻¹, g² a g⁻², …` with `n` terms. -/
+def conjOrbit (g : Pair) : Nat → Nat → List Nat
+  | 0, _ => []
+  | n + 1, a => a :: conjOrbit g n (conjBy g a)
+
+/-- A binary tree of numbers. -/
+inductive Tree where
+  | leaf : Tree
+  | node : Tree → Nat → Tree → Tree
+
+/-- The numbers in a tree. -/
+def Tree.toList : Tree → List Nat
+  | .leaf => []
+  | .node l k r => l.toList ++ k :: r.toList
+
+/-- Look for `x`, going left when `x` is below the key and right when it is above.
+Whatever the shape of the tree, the answer `true` is given only for numbers in it. -/
+def Tree.mem (x : Nat) : Tree → Bool
+  | .leaf => false
+  | .node l k r => bif Nat.blt x k then l.mem x else bif Nat.blt k x then r.mem x else true
+
+/-- A test holds for all numbers in a tree. -/
+def Tree.all (p : Nat → Bool) : Tree → Bool
+  | .leaf => true
+  | .node l k r => l.all p && (p k && r.all p)
+
 end M23.Kit
