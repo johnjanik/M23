@@ -13,8 +13,8 @@ dependencies between them, is in `blueprint/BLUEPRINT.md`.
 
 The achiral paper [J] is formalized. Of [GM], the statement of Result A about monodromy
 tuples, Proposition 4.5, Corollary 4.4 on lifts to 2¹¹:M23, the dimensions and the fifteen
-lifts of Result B, the Steiner system and the real structure c₀ of Result E (ii) are
-formalized (second table below); the remaining parts of Results B to F are in progress.
+lifts of Result B, the Steiner system, and parts (i) and (ii) of Result E (real roots
+form a heptad; the real structure c₀) are formalized (second table below); the remaining parts of Results B to F are in progress.
 
 | Statement of [J] | Lean | File |
 |---|---|---|
@@ -59,6 +59,8 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Corollary 4.4 for M23: W ≃ H¹par(G₀) ≃ classes of lifts to 2¹¹:M23, a group of order 20 891 566 080; if the tuple generates M23, the nonzero classes are the generating lifts | `wgEquiv`, `liftsEquiv`, `corollary_lifting`, `lift_generates_iff`, `card_twoM23` | `M23/ResultB.lean` |
 | Result B, lifts: for every triple of Ni(2A, 23A, 23B), in particular the triple of Huang et al., 16 classes of lifts, of which the 15 nonzero ones generate 2¹¹:M23 | `card_lifts_Ni`, `ncard_nonzero_Ni`, `lifts_generate_Ni`, `resultB_lifts` | `M23/ResultB.lean` |
 | Section 2.1: the Steiner system S(4,7,23). The heptads (images of Fix(g1) under M23) are the supports of the code words of weight 7; two distinct heptads share at most 3 points; every 4-set lies in exactly one heptad; there are 253 | `IsHeptad`, `isHeptad_iff`, `weight7_orbit`, `heptad_inter`, `steiner`, `ncard_heptads` | `M23/Steiner.lean` |
+| Section 2.2: every involution of M23 is conjugate to g₁ (Sylow's theorem and a subgroup of order 128); the class 2A has 3795 elements and the centralizer of g₁ has order 2688 | `involution_conj`, `involution_mem_C2A`, `ncard_C2A`, `card_centralizer_G₁`, `exists_conj_mem_of_card`, `card_Syl` | `M23/Sylow.lean` |
+| Proposition 7.1 (Result E (i)): an element of M23 of order at most 2 is the identity or fixes a heptad; if the complex roots of f ∈ ℚ[x] are labelled by the 23 points so that the Galois group acts through M23, then all roots are real or the real roots form a heptad; f has 23 or 7 real roots | `involution_fix`, `real_roots_heptad`, `card_real_roots` | `M23/RealRoots.lean` |
 | Section 7.2 (Result E (ii)): for each of the three real classes, a unique c₀ in Sym(23) with c₀ g₁ c₀⁻¹ = g₁⁻¹ and c₀ g₂ c₀⁻¹ = g₃⁻¹; it lies in M23, is an involution commuting with g₁, fixes 7 points, 3 of them in Fix(g₁) | `c₀`, `real_structure`, `c₀_unique`, `c₀_sq`, `c₀_comm`, `card_fix_c₀`, `card_fix_c₀_g₁` | `M23/Conjugation.lean` |
 
 Result A is formalized as a statement about the monodromy tuple: H¹par(P0) is the parabolic
@@ -153,6 +155,8 @@ cd lean && python3 gen/emit.py
 | `M23/ResultB.lean` | Corollary 4.4 for M23 and the fifteen lifts of Result B. |
 | `M23/Conjugation.lean` | The real structure c₀ of the three real classes. |
 | `M23/Steiner.lean` | The Steiner system S(4,7,23) from the Golay code. |
+| `M23/Sylow.lean` | One class of involutions: a Sylow 2-subgroup, the class 2A, the centralizer of g₁. |
+| `M23/RealRoots.lean` | Result E (i): involutions fix a heptad; real roots of a polynomial with group in M23. |
 | `M23/Audit.lean` | Axiom audit. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |

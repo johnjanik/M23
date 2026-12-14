@@ -18,4 +18,6 @@ import M23.Stabilizer
 import M23.ResultB
 import M23.Conjugation
 import M23.Steiner
+import M23.Sylow
+import M23.RealRoots
 import M23.Audit

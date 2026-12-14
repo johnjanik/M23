@@ -106,6 +106,21 @@ theorem conj_mem_tree {t : Tree} {S : Set P23} {g : P23} (hg : code g ∈ t.toLi
     exact hh
   exact hM hh' g hg
 
+/-- A list that passes the test `sortedLt` is strictly increasing. -/
+theorem sortedLt_spec : ∀ {l : List ℕ}, sortedLt l = true → l.Pairwise (· < ·)
+  | [], _ => List.Pairwise.nil
+  | [_], _ => List.pairwise_singleton _ _
+  | a :: b :: rest, h => by
+    simp only [sortedLt, Bool.and_eq_true, Nat.blt_eq] at h
+    have ih := sortedLt_spec (l := b :: rest) h.2
+    refine List.pairwise_cons.mpr ⟨fun c hc => ?_, ih⟩
+    rcases List.mem_cons.mp hc with rfl | hc
+    · exact h.1
+    · exact lt_trans h.1 ((List.pairwise_cons.mp ih).1 c hc)
+
+theorem sortedLt_nodup {l : List ℕ} (h : sortedLt l = true) : l.Nodup :=
+  (sortedLt_spec h).imp ne_of_lt
+
 /-! ### Permutations from a list of pairs -/
 
 theorem isInvPair_getD {l : List Pair} (h : l.all (fun e => isInvPair e.1 e.2) = true) (i : ℕ) :

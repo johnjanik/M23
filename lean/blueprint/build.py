@@ -105,8 +105,11 @@ node("M4", "K", 1, "Steiner system: 253 heptads",
 node("M6", "K", 1, "One class of involutions (3795)",
      "The conjugacy class 2A of g1 has 3795 elements, C(g1) has order 2688, and "
      "every involution of M23 lies in 2A.",
-     "Orbit certificate for the class; Sylow's theorem (Mathlib) reduces 'every "
-     "involution' to the 127 nonidentity elements of one Sylow 2-subgroup.",
+     "Sylow's theorem (Mathlib) reduces 'every involution' to a subgroup of "
+     "order 128 given by a chain; the kernel lists its 128 elements and checks a "
+     "conjugator for each of the 35 involutions. The 3795 listed permutations "
+     "are involutions of M23, so they are the class; the centralizer order "
+     "follows from the orbit formula.",
      "GM 2.2", ["M3", "K3"])
 node("M7", "P", 1, "Order 23: classes 23A and 23B",
      "C(g2) = <g2>. Every element of order 23 is conjugate in M23 to g2 or to g3, "
@@ -476,6 +479,8 @@ STATUS = {
     "M3": ("part", "Mathieu.card_M23, mem_M23_iff (the order)"),
     "M4": ("done", "Mathieu.IsHeptad, isHeptad_iff, heptad_inter, steiner, ncard_heptads, "
                    "weight7_orbit"),
+    "M6": ("done", "Mathieu.involution_conj, involution_mem_C2A, ncard_C2A, "
+                   "card_centralizer_G₁, mem_classTree_iff, exists_conj_mem_of_card"),
     "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
     "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
@@ -500,6 +505,8 @@ STATUS = {
                    "ker_domRestrict₂; Mathieu.exists_theta, theta_count_Ni"),
     "B1": ("part", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, "
                    "orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self (not yet: bases)"),
+    "E1": ("done", "Mathieu.involution_fix, involution_fix_card"),
+    "E2": ("done", "Mathieu.real_roots_heptad, card_real_roots, conjRoots"),
     "E3": ("done", "Mathieu.c₀, real_structure, c₀_unique, c₀_sq, c₀_comm, card_fix_c₀_g₁"),
     "N1": ("done", "Nielsen.Ni, NiIn"),
     "N2": ("done", "Nielsen.Triple.braid, Q₁_mem_Ni, Q₂_mem_Ni"),

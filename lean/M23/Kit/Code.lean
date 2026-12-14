@@ -204,6 +204,11 @@ def allProds : List Level → List Nat
   | [] => [idCode]
   | L :: rest => L.entries.flatMap fun e => (allProds rest).map (comp e.1)
 
+/-- The list is strictly increasing. -/
+def sortedLt : List Nat → Bool
+  | a :: b :: rest => Nat.blt a b && sortedLt (b :: rest)
+  | _ => true
+
 /-- The products of consecutive pairs of entries of a list of permutations, each entry
 carrying a number. -/
 def pairProds : List (Pair × Nat) → List Nat

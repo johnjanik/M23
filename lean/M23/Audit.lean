@@ -18,6 +18,7 @@ import M23.Lagrangian
 import M23.ResultB
 import M23.Conjugation
 import M23.Steiner
+import M23.RealRoots
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -380,3 +381,49 @@ import M23.Steiner
 /-- info: 'Mathieu.ncard_heptads' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.ncard_heptads
+
+/-! ### One class of involutions; Result E (i) -/
+
+/-- info: 'Mathieu.exists_conj_mem_of_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_conj_mem_of_card
+
+/-- info: 'Mathieu.card_Syl' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_Syl
+
+/-- info: 'Mathieu.involution_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_conj
+
+/-- info: 'Mathieu.involution_mem_C2A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_mem_C2A
+
+/-- info: 'Mathieu.mem_classTree_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mem_classTree_iff
+
+/-- info: 'Mathieu.ncard_C2A' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_C2A
+
+/-- info: 'Mathieu.card_centralizer_G₁' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_centralizer_G₁
+
+/-- info: 'Mathieu.involution_fix' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_fix
+
+/-- info: 'Mathieu.involution_fix_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.involution_fix_card
+
+/-- info: 'Mathieu.real_roots_heptad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.real_roots_heptad
+
+/-- info: 'Mathieu.card_real_roots' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_real_roots

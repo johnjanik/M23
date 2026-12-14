@@ -128,6 +128,11 @@ def emit_lifts():
     lifts.emit(OUT, HEADER)
 
 
+def emit_sylow():
+    import sylow
+    sylow.emit(OUT, HEADER)
+
+
 def emit_steiner():
     import steiner
     steiner.emit(OUT, HEADER)
@@ -141,3 +146,4 @@ if __name__ == "__main__":
     emit_golay()
     emit_lifts()
     emit_steiner()
+    emit_sylow()
