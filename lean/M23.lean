@@ -4,4 +4,7 @@ import M23.Passport
 import M23.RealPoints
 import M23.Achiral
 import M23.Normalizer
+import M23.Parabolic
+import M23.Cup
+import M23.Lagrangian
 import M23.Audit

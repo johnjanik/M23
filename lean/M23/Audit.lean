@@ -14,6 +14,7 @@ appears in the statement.
 -/
 import M23.Achiral
 import M23.Normalizer
+import M23.Lagrangian
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -70,3 +71,25 @@ import M23.Normalizer
 /-- info: 'Nielsen.card_realPt_modEq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Nielsen.card_realPt_modEq
+
+/-! ### Parabolic cohomology (abstract part of Results A and B) -/
+
+/-- info: 'Parabolic.finrank_H1par' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.finrank_H1par
+
+/-- info: 'Parabolic.H1par.exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.H1par.exact
+
+/-- info: 'Parabolic.cup_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.cup_nondegenerate
+
+/-- info: 'Parabolic.IsLagrangian.finrank_H1par_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.IsLagrangian.finrank_H1par_eq
+
+/-- info: 'Parabolic.IsLagrangian.orthogonal_W' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.IsLagrangian.orthogonal_W
