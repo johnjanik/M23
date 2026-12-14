@@ -487,4 +487,188 @@ theorem ncard_braidOrbit {C₁ C₂ C₃ : ConjClasses G} (h12 : C₁ ≠ C₂) 
   · simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or]
     exact ⟨d01, d02, d03, d04, d05⟩
 
+/-! ### Orbits and orderings -/
+
+theorem mem_braidOrbit_self (x : Cls G) : x ∈ braidOrbit x := Relation.EqvGen.refl x
+
+theorem braidOrbit_eq_of_mem {x y : Cls G} (h : y ∈ braidOrbit x) :
+    braidOrbit y = braidOrbit x := by
+  ext z
+  exact ⟨fun hz => Relation.EqvGen.trans _ _ _ h hz,
+    fun hz => Relation.EqvGen.trans _ _ _ (Relation.EqvGen.symm _ _ h) hz⟩
+
+theorem braidOrbit_q₁ (x : Cls G) : braidOrbit (q₁ x) = braidOrbit x :=
+  braidOrbit_eq_of_mem (Relation.EqvGen.rel x (q₁ x) (Or.inl rfl))
+
+theorem braidOrbit_q₂ (x : Cls G) : braidOrbit (q₂ x) = braidOrbit x :=
+  braidOrbit_eq_of_mem (Relation.EqvGen.rel x (q₂ x) (Or.inr rfl))
+
+/-- [Janik26, Lemma 4.2], combinatorial part: the braid orbit of the tuple of the complex
+conjugate cover is the braid orbit of `kappa`. -/
+theorem braidOrbit_mirror {t : Triple G} (h : t.prod = 1) :
+    braidOrbit (cls (mirror t)) = braidOrbit (kappaCls (cls t)) := by
+  rw [kappaCls_cls, ← Q₁_Q₂_mirror h, ← q₁_cls, ← q₂_cls, braidOrbit_q₁, braidOrbit_q₂]
+
+/-- Distinct classes of one ordering lie in distinct braid orbits. -/
+theorem braidOrbit_injOn {C₁ C₂ C₃ : ConjClasses G} (h12 : C₁ ≠ C₂) (h13 : C₁ ≠ C₃)
+    (h23 : C₂ ≠ C₃) : Set.InjOn braidOrbit (NiIn C₁ C₂ C₃) := by
+  intro x hx y hy hxy
+  have h : y ∈ braidOrbit x ∩ NiIn C₁ C₂ C₃ := by
+    refine ⟨?_, hy⟩
+    rw [hxy]
+    exact mem_braidOrbit_self y
+  rw [braidOrbit_inter h12 h13 h23 hx] at h
+  exact (Set.mem_singleton_iff.mp h).symm
+
+/-- A braid orbit meets each of the six orderings in exactly one class. -/
+theorem braidOrbit_inter_all {C₁ C₂ C₃ : ConjClasses G} (h12 : C₁ ≠ C₂) (h13 : C₁ ≠ C₃)
+    (h23 : C₂ ≠ C₃) {x : Cls G} (hx : x ∈ NiIn C₁ C₂ C₃) :
+    braidOrbit x ∩ NiIn C₁ C₂ C₃ = {x} ∧
+    braidOrbit x ∩ NiIn C₂ C₁ C₃ = {q₁ x} ∧
+    braidOrbit x ∩ NiIn C₁ C₃ C₂ = {q₂ x} ∧
+    braidOrbit x ∩ NiIn C₃ C₁ C₂ = {q₁ (q₂ x)} ∧
+    braidOrbit x ∩ NiIn C₂ C₃ C₁ = {q₂ (q₁ x)} ∧
+    braidOrbit x ∩ NiIn C₃ C₂ C₁ = {q₁ (q₂ (q₁ x))} := by
+  have m1 := q₁_mem_NiIn hx
+  have m2 := q₂_mem_NiIn hx
+  have m3 := q₁_mem_NiIn m2
+  have m4 := q₂_mem_NiIn m1
+  have m5 := q₁_mem_NiIn m4
+  have e1 : braidOrbit (q₁ x) = braidOrbit x := braidOrbit_q₁ x
+  have e2 : braidOrbit (q₂ x) = braidOrbit x := braidOrbit_q₂ x
+  have e3 : braidOrbit (q₁ (q₂ x)) = braidOrbit x := (braidOrbit_q₁ _).trans e2
+  have e4 : braidOrbit (q₂ (q₁ x)) = braidOrbit x := (braidOrbit_q₂ _).trans e1
+  have e5 : braidOrbit (q₁ (q₂ (q₁ x))) = braidOrbit x := (braidOrbit_q₁ _).trans e4
+  refine ⟨braidOrbit_inter h12 h13 h23 hx, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [← e1]
+    exact braidOrbit_inter h12.symm h23 h13 m1
+  · rw [← e2]
+    exact braidOrbit_inter h13 h12 h23.symm m2
+  · rw [← e3]
+    exact braidOrbit_inter h13.symm h23.symm h12 m3
+  · rw [← e4]
+    exact braidOrbit_inter h23 h12.symm h13.symm m4
+  · rw [← e5]
+    exact braidOrbit_inter h23.symm h13.symm h12.symm m5
+
+theorem q₁_image_NiIn (C₁ C₂ C₃ : ConjClasses G) : q₁ '' NiIn C₁ C₂ C₃ = NiIn C₂ C₁ C₃ := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact q₁_mem_NiIn hx
+  · intro hy
+    exact ⟨q₁ y, q₁_mem_NiIn hy, q₁_q₁ (prodOne_of_mem_NiIn hy)⟩
+
+theorem q₂_image_NiIn (C₁ C₂ C₃ : ConjClasses G) : q₂ '' NiIn C₁ C₂ C₃ = NiIn C₁ C₃ C₂ := by
+  ext y
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    exact q₂_mem_NiIn hx
+  · intro hy
+    exact ⟨q₂ y, q₂_mem_NiIn hy, q₂_q₂ (prodOne_of_mem_NiIn hy)⟩
+
+/-- Exchanging the first two classes does not change the number of classes of triples. -/
+theorem ncard_NiIn_swap₁₂ (C₁ C₂ C₃ : ConjClasses G) :
+    (NiIn C₂ C₁ C₃).ncard = (NiIn C₁ C₂ C₃).ncard := by
+  rw [← q₁_image_NiIn]
+  apply Set.InjOn.ncard_image
+  intro x hx y hy hxy
+  rw [← q₁_q₁ (prodOne_of_mem_NiIn hx), hxy, q₁_q₁ (prodOne_of_mem_NiIn hy)]
+
+/-- Exchanging the last two classes does not change the number of classes of triples. -/
+theorem ncard_NiIn_swap₂₃ (C₁ C₂ C₃ : ConjClasses G) :
+    (NiIn C₁ C₃ C₂).ncard = (NiIn C₁ C₂ C₃).ncard := by
+  rw [← q₂_image_NiIn]
+  apply Set.InjOn.ncard_image
+  intro x hx y hy hxy
+  rw [← q₂_q₂ (prodOne_of_mem_NiIn hx), hxy, q₂_q₂ (prodOne_of_mem_NiIn hy)]
+
+/-- The classes of triples that realize the three conjugacy classes in some order. -/
+def NiInAll (C₁ C₂ C₃ : ConjClasses G) : Set (Cls G) :=
+  NiIn C₁ C₂ C₃ ∪ NiIn C₂ C₁ C₃ ∪ NiIn C₁ C₃ C₂ ∪ NiIn C₃ C₁ C₂ ∪ NiIn C₂ C₃ C₁ ∪ NiIn C₃ C₂ C₁
+
+theorem disjoint_NiIn {C₁ C₂ C₃ D₁ D₂ D₃ : ConjClasses G}
+    (h : C₁ ≠ D₁ ∨ C₂ ≠ D₂ ∨ C₃ ≠ D₃) : Disjoint (NiIn C₁ C₂ C₃) (NiIn D₁ D₂ D₃) := by
+  rw [Set.disjoint_left]
+  intro x hx hx'
+  obtain ⟨e1, e2, e3⟩ := classes_unique hx hx'
+  rcases h with h | h | h
+  exacts [h e1, h e2, h e3]
+
+/-- The set of all orderings is the union of the braid orbits of the classes of one
+ordering. -/
+theorem NiInAll_eq_iUnion (C₁ C₂ C₃ : ConjClasses G) :
+    NiInAll C₁ C₂ C₃ = ⋃ x ∈ NiIn C₁ C₂ C₃, braidOrbit x := by
+  ext y
+  simp only [Set.mem_iUnion, exists_prop]
+  constructor
+  · intro hy
+    simp only [NiInAll, Set.mem_union] at hy
+    rcases hy with ((((hy | hy) | hy) | hy) | hy) | hy
+    · exact ⟨y, hy, mem_braidOrbit_self y⟩
+    · refine ⟨q₁ y, q₁_mem_NiIn hy, ?_⟩
+      rw [braidOrbit_q₁]
+      exact mem_braidOrbit_self y
+    · refine ⟨q₂ y, q₂_mem_NiIn hy, ?_⟩
+      rw [braidOrbit_q₂]
+      exact mem_braidOrbit_self y
+    · refine ⟨q₂ (q₁ y), q₂_mem_NiIn (q₁_mem_NiIn hy), ?_⟩
+      rw [braidOrbit_q₂, braidOrbit_q₁]
+      exact mem_braidOrbit_self y
+    · refine ⟨q₁ (q₂ y), q₁_mem_NiIn (q₂_mem_NiIn hy), ?_⟩
+      rw [braidOrbit_q₁, braidOrbit_q₂]
+      exact mem_braidOrbit_self y
+    · refine ⟨q₁ (q₂ (q₁ y)), q₁_mem_NiIn (q₂_mem_NiIn (q₁_mem_NiIn hy)), ?_⟩
+      rw [braidOrbit_q₁, braidOrbit_q₂, braidOrbit_q₁]
+      exact mem_braidOrbit_self y
+  · rintro ⟨x, hx, hy⟩
+    rw [braidOrbit_eq (prodOne_of_mem_NiIn hx)] at hy
+    simp only [six, Set.mem_insert_iff, Set.mem_singleton_iff] at hy
+    simp only [NiInAll, Set.mem_union]
+    rcases hy with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx))))
+    · exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inr (q₁_mem_NiIn hx)))))
+    · exact Or.inl (Or.inl (Or.inl (Or.inr (q₂_mem_NiIn hx))))
+    · exact Or.inl (Or.inl (Or.inr (q₁_mem_NiIn (q₂_mem_NiIn hx))))
+    · exact Or.inl (Or.inr (q₂_mem_NiIn (q₁_mem_NiIn hx)))
+    · exact Or.inr (q₁_mem_NiIn (q₂_mem_NiIn (q₁_mem_NiIn hx)))
+
+instance [Finite G] : Finite (Triple G) :=
+  Finite.of_injective (fun t : Triple G => (t.a, t.b, t.c)) (by
+    intro s t h
+    simp only [Prod.mk.injEq] at h
+    exact Triple.ext h.1 h.2.1 h.2.2)
+
+/-- **Three branch points, distinct classes.**  Over the six orderings there are six
+times as many classes of triples as for one ordering. -/
+theorem ncard_NiInAll [Finite G] {C₁ C₂ C₃ : ConjClasses G} (h12 : C₁ ≠ C₂) (h13 : C₁ ≠ C₃)
+    (h23 : C₂ ≠ C₃) : (NiInAll C₁ C₂ C₃).ncard = 6 * (NiIn C₁ C₂ C₃).ncard := by
+  have e1 : (NiIn C₂ C₁ C₃).ncard = (NiIn C₁ C₂ C₃).ncard := ncard_NiIn_swap₁₂ _ _ _
+  have e2 : (NiIn C₁ C₃ C₂).ncard = (NiIn C₁ C₂ C₃).ncard := ncard_NiIn_swap₂₃ _ _ _
+  have e3 : (NiIn C₃ C₁ C₂).ncard = (NiIn C₁ C₂ C₃).ncard := (ncard_NiIn_swap₁₂ _ _ _).trans e2
+  have e4 : (NiIn C₂ C₃ C₁).ncard = (NiIn C₁ C₂ C₃).ncard := (ncard_NiIn_swap₂₃ _ _ _).trans e1
+  have e5 : (NiIn C₃ C₂ C₁).ncard = (NiIn C₁ C₂ C₃).ncard := (ncard_NiIn_swap₁₂ _ _ _).trans e4
+  have d01 : Disjoint (NiIn C₁ C₂ C₃) (NiIn C₂ C₁ C₃) := disjoint_NiIn (Or.inl h12)
+  have d02 : Disjoint (NiIn C₁ C₂ C₃) (NiIn C₁ C₃ C₂) := disjoint_NiIn (Or.inr (Or.inl h23))
+  have d12 : Disjoint (NiIn C₂ C₁ C₃) (NiIn C₁ C₃ C₂) := disjoint_NiIn (Or.inl h12.symm)
+  have d03 : Disjoint (NiIn C₁ C₂ C₃) (NiIn C₃ C₁ C₂) := disjoint_NiIn (Or.inl h13)
+  have d13 : Disjoint (NiIn C₂ C₁ C₃) (NiIn C₃ C₁ C₂) := disjoint_NiIn (Or.inl h23)
+  have d23 : Disjoint (NiIn C₁ C₃ C₂) (NiIn C₃ C₁ C₂) := disjoint_NiIn (Or.inl h13)
+  have d04 : Disjoint (NiIn C₁ C₂ C₃) (NiIn C₂ C₃ C₁) := disjoint_NiIn (Or.inl h12)
+  have d14 : Disjoint (NiIn C₂ C₁ C₃) (NiIn C₂ C₃ C₁) := disjoint_NiIn (Or.inr (Or.inl h13))
+  have d24 : Disjoint (NiIn C₁ C₃ C₂) (NiIn C₂ C₃ C₁) := disjoint_NiIn (Or.inl h12)
+  have d34 : Disjoint (NiIn C₃ C₁ C₂) (NiIn C₂ C₃ C₁) := disjoint_NiIn (Or.inl h23.symm)
+  have d05 : Disjoint (NiIn C₁ C₂ C₃) (NiIn C₃ C₂ C₁) := disjoint_NiIn (Or.inl h13)
+  have d15 : Disjoint (NiIn C₂ C₁ C₃) (NiIn C₃ C₂ C₁) := disjoint_NiIn (Or.inl h23)
+  have d25 : Disjoint (NiIn C₁ C₃ C₂) (NiIn C₃ C₂ C₁) := disjoint_NiIn (Or.inl h13)
+  have d35 : Disjoint (NiIn C₃ C₁ C₂) (NiIn C₃ C₂ C₁) := disjoint_NiIn (Or.inr (Or.inl h12))
+  have d45 : Disjoint (NiIn C₂ C₃ C₁) (NiIn C₃ C₂ C₁) := disjoint_NiIn (Or.inl h23)
+  rw [NiInAll,
+    Set.ncard_union_eq (by simp only [Set.disjoint_union_left]; exact ⟨⟨⟨⟨d05, d15⟩, d25⟩, d35⟩, d45⟩),
+    Set.ncard_union_eq (by simp only [Set.disjoint_union_left]; exact ⟨⟨⟨d04, d14⟩, d24⟩, d34⟩),
+    Set.ncard_union_eq (by simp only [Set.disjoint_union_left]; exact ⟨⟨d03, d13⟩, d23⟩),
+    Set.ncard_union_eq (by simp only [Set.disjoint_union_left]; exact ⟨d02, d12⟩),
+    Set.ncard_union_eq d01, e1, e2, e3, e4, e5]
+  ring
+
 end Nielsen
