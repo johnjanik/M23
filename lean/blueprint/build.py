@@ -131,9 +131,11 @@ node("M5", "P", 1, "Aut(S) = M23 = N(M23) in S23",
      "J Lemma 7.1; GM 2.1", ["M3", "M4", "M6"])
 node("M8", "N", 3, "Census of all elements by cycle type",
      "The number of elements of M23 of each of the twelve cycle types (GM Table "
-     "1), and for each element its numbers of fixed points, fixed duads and fixed "
-     "heptads.",
-     "Enumeration of all 10 200 960 elements through the normal form of K2.",
+     "1); no other cycle type occurs.",
+     "One compiled pass over all 10 200 960 elements, as products of table "
+     "entries of the chain of K2 (about a minute). The kernel checks that the "
+     "pass visits every element once and that the computed profile determines "
+     "the cycle type of Mathlib.",
      "GM Table 1", ["M3"])
 
 # ---------------------------------------------------------------- code
@@ -389,10 +391,12 @@ node("S10", "X", 0, "J5(f1), J5(f2), resolvents",
 
 # ---------------------------------------------------------------- D
 node("D1", "N", 3, "Fixed duads = fixed heptads",
-     "Every element of M23 fixes as many duads as heptads. Hence every element "
-     "has the same cycle type on the 253 duads as on the 253 heptads.",
-     "Read off the census M8. A kernel proof through class representatives is "
-     "possible with more work.", "GM Prop 6.1", ["M8", "M4"])
+     "Every element of M23 maps as many duads to themselves as heptads: the two "
+     "permutation characters of degree 253 are equal. Applied to the powers of "
+     "an element, this gives the same cycle type on duads as on heptads.",
+     "Counted for every element in the compiled pass of M8. A kernel proof "
+     "through Burnside's lemma is possible with more work.",
+     "GM Prop 6.1", ["M8", "M4"])
 node("D2", "K", 3, "The two stabilizers are not conjugate",
      "The stabilizer of a heptad fixes no duad, so it is not conjugate to the "
      "stabilizer of a duad, by any permutation of the 23 points.",
@@ -464,9 +468,12 @@ node("F1", "N", 3, "Class vectors (C, 23A, 23B)",
      "2272 elements, of which 16, 42, 32, 72, 0 are fixed by c.",
      "Compiled enumeration with the class tests of M7 and M8.",
      "GM Thm E (iv), Prop 7.4", ["N4", "M8"])
-node("F2", "N", 3, "8A: no real structure",
-     "No involution of M23 inverts an element of order 8: the elements inverting "
-     "it have order 4.", "From the census M8.", "GM Prop 7.4", ["M8"])
+node("F2", "K", 3, "8A: no real structure",
+     "No element t of M23 with t^2 = 1 inverts an element of order 8.",
+     "Sylow's theorem moves the element of order 8 into the subgroup of order "
+     "128 of M6, which has 16 such elements; for each of them and each of the "
+     "3795 involutions t the kernel checks that (t y)^2 is not 1. No compiled "
+     "code is needed.", "GM Prop 7.4", ["M6"])
 node("F3", "N", 3, "Result F: 57 class vectors",
      "For each of the 57 rational three-point class vectors of M23: the size of "
      "the Nielsen class and the number of classes fixed by c, as in "
@@ -488,6 +495,11 @@ STATUS = {
     "M3": ("part", "Mathieu.card_M23, mem_M23_iff (the order)"),
     "M4": ("done", "Mathieu.IsHeptad, isHeptad_iff, heptad_inter, steiner, ncard_heptads, "
                    "weight7_orbit"),
+    "M8": ("done", "Mathieu.card_cycleType, cycleType_mem_table1, table1, census_eq "
+                   "(compiled); M23.Kit.sumProds_chain, Mathieu.cycleType_eq_iff (kernel)"),
+    "D1": ("done", "Mathieu.card_fixed_duads_eq_card_fixed_heptads; ncard_fixed (kernel)"),
+    "F2": ("done", "Mathieu.not_inverted_of_orderOf_eq_eight, not_inverted_of_pow_eight, "
+                   "syl8_check"),
     "M6": ("done", "Mathieu.involution_conj, involution_mem_C2A, ncard_C2A, "
                    "card_centralizer_G₁, mem_classTree_iff, exists_conj_mem_of_card"),
     "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),

@@ -24,4 +24,7 @@ import M23.Ovals
 import M23.RealStructure
 import M23.ConjCohomology
 import M23.Centralizer
+import M23.CensusCount
+import M23.Census
+import M23.OrderEight
 import M23.Audit

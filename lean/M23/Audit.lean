@@ -1,11 +1,17 @@
 /-
 Axiom audit.
 
-Each `#guard_msgs` block fails the build if the theorem below it starts to depend on
-anything other than the three standard axioms of Lean with Mathlib (`propext`,
-`Classical.choice`, `Quot.sound`).  In particular no theorem here uses `sorry`, a custom
-axiom, or compiled evaluation (`native_decide`, which would show up as `Lean.ofReduceBool`
-and `Lean.trustCompiler`).
+**Kernel-checked theorems.**  Each `#guard_msgs` block of the first part fails the build if
+the theorem below it starts to depend on anything other than the three standard axioms of
+Lean with Mathlib (`propext`, `Classical.choice`, `Quot.sound`).  In particular no theorem
+there uses `sorry`, a custom axiom, or compiled evaluation.
+
+**Theorems that use the compiled census.**  The last part lists the theorems that depend on
+one compiled evaluation, `Mathieu.census_eq` (`native_decide` in `M23.CensusCount`).  Lean
+records such an evaluation as an axiom named after the theorem,
+`Mathieu.census_eq._native.native_decide.ax_1_1`; it stands for trust in the Lean compiler
+and in the compiled functions of `M23Native.Census`.  The guards pin the dependency: these
+theorems use that one evaluation and the three standard axioms, and nothing else.
 
 The theorems `theorem_1_1` and `theorem_1_2` are conditional: they take an argument of type
 `Nielsen.HurwitzData`, the hypothesis from geometry described in `M23.RealPoints`.  A
@@ -22,6 +28,8 @@ import M23.RealRoots
 import M23.Ovals
 import M23.ConjCohomology
 import M23.Centralizer
+import M23.Census
+import M23.OrderEight
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -564,3 +572,66 @@ import M23.Centralizer
 /-- info: 'Mathieu.stabilizers_not_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.stabilizers_not_conj
+
+/-- info: 'M23.Kit.sumProds_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.sumProds_chain
+
+/-- info: 'M23.Kit.card_bucket' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23.Kit.card_bucket
+
+/-- info: 'Mathieu.card_per' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_per
+
+/-- info: 'Mathieu.cycleType_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cycleType_eq_iff
+
+/-- info: 'Mathieu.ncard_fixed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_fixed
+
+/-- info: 'Mathieu.not_inverted_of_pow_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.not_inverted_of_pow_eight
+
+/-- info: 'Mathieu.not_inverted_of_orderOf_eq_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.not_inverted_of_orderOf_eq_eight
+
+/-! ### Theorems that use the compiled census -/
+
+/--
+info: 'Mathieu.census_eq' depends on axioms: [propext, Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.census_eq
+
+/--
+info: 'Mathieu.card_cycleType' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.card_cycleType
+
+/--
+info: 'Mathieu.cycleType_mem_table1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.cycleType_mem_table1
+
+/--
+info: 'Mathieu.card_fixed_duads_eq_card_fixed_heptads' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.card_fixed_duads_eq_card_fixed_heptads

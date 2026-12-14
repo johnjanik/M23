@@ -11,5 +11,12 @@ name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
 
+# The functions evaluated by compiled code (`native_decide`).  This library has no
+# imports and is compiled to native code, so that the census of `M23.Census` runs in
+# about a minute.
+[[lean_lib]]
+name = "M23Native"
+precompileModules = true
+
 [[lean_lib]]
 name = "M23"

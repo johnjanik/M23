@@ -173,9 +173,9 @@ code{font:400 .88em var(--mono)}
 <section class="prose">
   <h2>Decisions taken</h2>
   <ol class="dec">
-    <li><b>Compiled checks.</b> Compiled evaluation is allowed for exactly seven boxes (M8, D1, F1, F2, F3, S6, B4), which run over all 10 200 960 elements of M23 or a comparable search. Every other box is checked by the kernel. Phase 1 needed none: the achiral theorems depend only on Lean's three standard axioms, and the build verifies this in <code>M23/Audit.lean</code>.</li>
+    <li><b>Compiled checks.</b> Compiled evaluation was allowed for seven boxes (M8, D1, F1, F2, F3, S6, B4), which run over all 10 200 960 elements of M23 or a comparable search. Every other box is checked by the kernel. So far the project contains one compiled evaluation, the census of M8, on which D1 also depends; F2 turned out to be within reach of the kernel. The achiral theorems of Phase 1 depend only on Lean's three standard axioms. The build verifies both facts in <code>M23/Audit.lean</code>, which lists the theorems that use the census separately.</li>
     <li><b>Geometry.</b> Mathlib has no Riemann existence theorem, no Hurwitz spaces, no Jacobians and no etale cohomology. The achiral theorems about the Hurwitz algebra take J42 as an explicit hypothesis, the structure <code>Nielsen.HurwitzData</code>; A4, B5 to B7, D6, E6 and S10 stay cited mathematics.</li>
-    <li><b>Toolchain.</b> Lean 4.36.0 with Mathlib v4.36.0. After the compiled Mathlib is downloaded, the project builds in about one minute.</li>
+    <li><b>Toolchain.</b> Lean 4.36.0 with Mathlib v4.36.0. After the compiled Mathlib is downloaded, the project builds in two to three minutes on four cores.</li>
   </ol>
 </section>
 
