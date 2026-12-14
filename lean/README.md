@@ -11,7 +11,9 @@ dependencies between them, is in `blueprint/BLUEPRINT.md`.
 
 ## Status
 
-The achiral paper [J] is formalized. Results A to F of [GM] are next.
+The achiral paper [J] is formalized. Of [GM], the statement of Result A about monodromy
+tuples and the dimensions of Result B are formalized (second table below); the remaining
+parts of Results B to F are in progress.
 
 | Statement of [J] | Lean | File |
 |---|---|---|
@@ -30,6 +32,28 @@ The achiral paper [J] is formalized. Results A to F of [GM] are next.
 | Lemma 7.1: N(M23) = M23 in S23; the centralizer is trivial | `normalizer_M23`, `centralizer_M23` | `M23/Normalizer.lean` |
 
 All names are in the namespace `Mathieu` unless another namespace is written.
+
+| Statement of [GM] | Lean | File |
+|---|---|---|
+| Section 9: parabolic cohomology of a tuple with product one, for any group, field and number of branch points | `Parabolic.Zpar`, `Bpar`, `H1par` | `M23/Parabolic.lean` |
+| Theorem 4.1 (a), (b), abstract form: short exact sequence in parabolic cohomology | `Parabolic.H1par.map_injective`, `H1par.exact`, `H1par.map_surjective` | `M23/Parabolic.lean` |
+| Dimension formula: dim H¹par = (r − 2) dim V − ∑ dim V^{gᵢ} | `Parabolic.finrank_H1par` | `M23/Parabolic.lean` |
+| Cup product on parabolic cohomology; Poincaré duality; vanishing on isotropic submodules | `Parabolic.cup`, `cup_nondegenerate`, `cup_eq_zero_of_isotropic` | `M23/Cup.lean` |
+| Theorem 4.1, abstract form: an invariant Lagrangian of the coefficients gives a Lagrangian of H¹par | `Parabolic.IsLagrangian.exact`, `finrank_H1par_eq`, `orthogonal_W` | `M23/Lagrangian.lean` |
+| Lemma 2.3 (coset leaders) and Corollary 2.4 (fixed spaces), for every perfect code C = C^⊥ ⊕ ⟨𝟙⟩ of odd length | `PerfectCode.exists_fixed_lift`, `finrank_fixed_even`, `finrank_fixed_quot` | `M23/PerfectCode.lean` |
+| Remark 4.6: Theorem 4.1 for every such code (Golay, Hamming) | `PerfectCode.isLagrangian`, `admissible`, `finrank_H1par_P0` | `M23/PerfectCode.lean` |
+| Section 2.3: the Golay code G is stable under M23, has dimension 12 and minimum weight 7 | `golay_stable`, `finrank_golay`, `card_golay`, `min_weight` | `M23/Golay.lean` |
+| Equation (1): G^⊥ = G ∩ P0; G is perfect | `golay_orth`, `one_mem_golay`, `golay_perfect` | `M23/Golay.lean` |
+| The even Golay code G₀ has dimension 11 and is an M23-stable Lagrangian of P0 | `finrank_golay₀`, `golay_lagrangian` | `M23/ResultA.lean` |
+| Theorem 4.1 (Result A) for every tuple of M23 with product one generating a transitive group: exact sequence, dim H¹par(P0) from Riemann-Hurwitz, dim W = half, W^⊥ = W | `resultA_exact`, `resultA_genus`, `resultA_half`, `resultA_lagrangian`, `cupP0_nondegenerate` | `M23/ResultA.lean` |
+| Remark 4.6 and Result B, dimensions: for every triple of Ni(2A, 23A, 23B), dim H¹par(P0) = 8 and W is a Lagrangian of dimension 4 | `finrank_H1par_Ni`, `finrank_WG_Ni`, `orthogonal_WG_Ni`, `resultB_dimensions` | `M23/ResultA.lean` |
+
+Result A is formalized as a statement about the monodromy tuple: H¹par(P0) is the parabolic
+cohomology of the tuple with coefficients in the even-weight vectors of 𝔽₂²³, with its cup
+product. The identification of this space with H¹(X, 𝔽₂) = Jac(X)[2], of the cup product
+with the Weil pairing, and the action of the Galois group belong to the étale cohomology of
+curves, which Mathlib does not have; they are not formalized and nothing in the table
+depends on them.
 
 ## What is assumed
 
@@ -96,6 +120,14 @@ cd lean && python3 gen/emit.py
 | `M23/RealPoints.lean` | Real points, parity, and the hypothesis `HurwitzData`. |
 | `M23/Achiral.lean` | Proposition 4.1, Theorem 4.4, Proposition 5.1, Theorems 1.1 to 1.3. |
 | `M23/Normalizer.lean` | Lemma 7.1. |
+| `M23/Parabolic.lean` | Parabolic cohomology of a tuple: exact sequence and dimension formula. |
+| `M23/Cup.lean` | The cup product and Poincaré duality for parabolic cohomology. |
+| `M23/Lagrangian.lean` | The abstract Lagrangian theorem. |
+| `M23/PermModule.lean` | The permutation module kⁿ, the form u · v, the subspace P0, fixed spaces and cycles. |
+| `M23/PerfectCode.lean` | Perfect binary codes: coset leaders, fixed spaces, Theorem 4.1 for any such code. |
+| `M23/Kit/BitCode.lean`, `M23/Kit/Bits.lean` | Vectors of 𝔽₂²³ as bit masks, and the link with `Fin 23 → ZMod 2`. |
+| `M23/Golay.lean` | The Golay code of M23: dimension, minimum weight, dual, perfectness. |
+| `M23/ResultA.lean` | Result A for M23, and the dimensions for the Nielsen class. |
 | `M23/Audit.lean` | Axiom audit. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |
@@ -124,6 +156,22 @@ A triple in the Nielsen class is conjugate to one of the form (x, g2, (x g2)⁻�
    23 are disjoint.
 5. Each row generates M23: g2 is written as a word in g1 and the second entry of the row.
 
+## How the Golay code is handled
+
+The seven fixed points of g1 form a heptad. The Golay code is defined as the span of the
+images of its indicator vector under M23, so it is stable by definition. The images of the
+heptad under the first twelve powers of g2 are a basis: the kernel checks that their span
+is stable under g1 and g2, and evaluates all 4096 combinations once, which gives the
+dimension 12 and the minimum weight 7. The equality G^⊥ = G ∩ P0 follows from
+u · v = (u · 𝟙)(v · 𝟙) on the basis and a count of dimensions, and perfectness from the
+count 2¹² (1 + 23 + 253 + 1771) = 2²³, as in the paper.
+
+The theorem on Lagrangians is proved once, for any representation with an invariant
+symmetric nondegenerate form and an invariant subspace equal to its orthogonal
+(`M23/Lagrangian.lean`), then for any perfect code (`M23/PerfectCode.lean`), and only then
+applied to M23. The dimensions 8 and 4 are obtained from the cycle numbers 15, 1, 1 of a
+triple of the Nielsen class, with no matrix computation.
+
 ## Differences from the paper
 
 * **Proposition 4.1 holds for every group.** For three branch points the squares of the
@@ -138,6 +186,9 @@ A triple in the Nielsen class is conjugate to one of the form (x, g2, (x g2)⁻�
   right-action convention of the paper, with no inversion (`generators_as_printed`,
   `g₁_mul_g₂_mul_g₃`). The sentence saying that they follow a left-action convention should
   be checked against this.
+* **Result A needs transitivity only.** The formal statement asks that the tuple generate
+  a transitive subgroup of M23, which is the connectedness of the cover; no element of
+  order 23 is used, in contrast with the proof of Theorem 4.1 (b) in the paper.
 * **Parity.** Corollary 3.2 is proved for any ℚ-algebra with finitely many complex points,
   in terms of the number of those points. For a finite étale algebra this number is the
   degree, a fact not needed here because `HurwitzData` supplies the count directly.

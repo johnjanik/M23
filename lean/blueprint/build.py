@@ -75,8 +75,9 @@ node("K3", "P", 1, "Orbit certificates",
      "inverses is the orbit of x.", "Short proof over Mathlib's orbits.", "", ["K1"])
 node("K4", "def", 2, "Vectors over F2 as bit masks",
      "F2^23 as natural numbers below 2^23, with sum, dot product, weight, the "
-     "action of Perm23, and row reduction with a rank certificate; equivalence "
-     "with Fin 23 -> ZMod 2.", "Definition with correctness lemmas.", "", ["K1"])
+     "action of Perm23, and the span of a list as the set of its combinations; "
+     "equivalence with Fin 23 -> ZMod 2.", "Definition with correctness lemmas.",
+     "", ["K1"])
 
 # ---------------------------------------------------------------- group
 node("M1", "def", 1, "g1, g2, g3 and M23 = <g1, g2>",
@@ -449,11 +450,26 @@ STATUS = {
     "K1": ("done", "M23.Kit.code, code_injective, code_mul"),
     "K2": ("done", "M23.Kit.chain_spec"),
     "K3": ("part", "M23.Kit.conj_mem_tree (a closed list contains the class)"),
+    "K4": ("done", "M23.Kit.vec, permRep_vec, hammingNorm_vec, dot_vec, exists_comb"),
     "M1": ("done", "Mathieu.M23, generators_as_printed"),
     "M2": ("part", "Mathieu.g₁_mul_g₂_mul_g₃ (product one)"),
     "M3": ("part", "Mathieu.card_M23, mem_M23_iff (the order)"),
     "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
     "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
+    "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
+    "C2": ("part", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_stable, "
+                   "golay_lagrangian (not yet: the form on P0 is alternating)"),
+    "C3": ("done", "Mathieu.golay_perfect, min_weight"),
+    "C4": ("done", "PerfectCode.exists_fixed_lift, leader_fixed"),
+    "C5": ("done", "PerfectCode.finrank_fixed_even, finrank_fixed_quot"),
+    "PC1": ("done", "Parabolic.Zpar, Bpar, H1par"),
+    "PC2": ("done", "Parabolic.H1par.map_injective, H1par.exact, H1par.map_surjective"),
+    "PC3": ("done", "Parabolic.finrank_H1par"),
+    "PC4": ("done", "Parabolic.cup, cup_nondegenerate, cup_eq_zero_of_isotropic"),
+    "A1": ("done", "Mathieu.resultA_exact, resultA_genus, resultA_half, "
+                   "resultA_lagrangian; PerfectCode.isLagrangian, admissible"),
+    "B1": ("part", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, "
+                   "orthogonal_WG_Ni, cupP0_nondegenerate (not yet: alternating, bases)"),
     "N1": ("done", "Nielsen.Ni, NiIn"),
     "N2": ("done", "Nielsen.Triple.braid, Q₁_mem_Ni, Q₂_mem_Ni"),
     "N3": ("done", "Nielsen.Triple.Q₁_Q₁, Q₂_Q₂, Nielsen.ncard_braidOrbit, braidOrbit_inter_all"),

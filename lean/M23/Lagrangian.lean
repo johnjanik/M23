@@ -33,6 +33,55 @@ theorem sub_one_apply (ρ : Representation k Γ V) (γ : Γ) (x : V) :
     (ρ γ - 1) x = ρ γ x - x := by
   simp
 
+/-- The fixed space of `γ` on an invariant subspace `A` is the fixed space on `V` cut by
+`A`. -/
+theorem map_ker_subrepresentation (ρ : Representation k Γ V) (A : Submodule k V)
+    (hA : ∀ γ, A ≤ A.comap (ρ γ)) (γ : Γ) :
+    (LinearMap.ker (ρ.subrepresentation A hA γ - 1)).map A.subtype =
+      LinearMap.ker (ρ γ - 1) ⊓ A := by
+  have memF : ∀ x, x ∈ LinearMap.ker (ρ γ - 1) ↔ ρ γ x = x := fun x => by
+    rw [LinearMap.mem_ker, sub_one_apply, sub_eq_zero]
+  ext x
+  simp only [Submodule.mem_map, Submodule.mem_inf, memF]
+  constructor
+  · rintro ⟨a, ha, rfl⟩
+    refine ⟨?_, a.2⟩
+    have h1 := congrArg Subtype.val (LinearMap.mem_ker.mp ha)
+    simpa [sub_eq_zero] using h1
+  · rintro ⟨hx, hxA⟩
+    refine ⟨⟨x, hxA⟩, LinearMap.mem_ker.mpr (Subtype.ext ?_), rfl⟩
+    simp [hx]
+
+theorem finrank_ker_subrepresentation (ρ : Representation k Γ V) (A : Submodule k V)
+    (hA : ∀ γ, A ≤ A.comap (ρ γ)) (γ : Γ) :
+    Module.finrank k (LinearMap.ker (ρ γ - 1) ⊓ A : Submodule k V) =
+      Module.finrank k (LinearMap.ker (ρ.subrepresentation A hA γ - 1)) := by
+  rw [← map_ker_subrepresentation ρ A hA γ]
+  exact Submodule.finrank_map_subtype_eq _ _
+
+/-- Conjugate elements have fixed spaces of the same dimension. -/
+theorem finrank_fixed_conj [FiniteDimensional k V] (ρ : Representation k Γ V) (h γ : Γ) :
+    finrank k (LinearMap.ker (ρ (h * γ * h⁻¹) - 1)) = finrank k (LinearMap.ker (ρ γ - 1)) := by
+  have key : ∀ h γ : Γ, finrank k (LinearMap.ker (ρ γ - 1)) ≤
+      finrank k (LinearMap.ker (ρ (h * γ * h⁻¹) - 1)) := by
+    intro h γ
+    have hinj : Function.Injective (ρ h) := fun x y hxy => by
+      have e := congrArg (ρ h⁻¹) hxy
+      rwa [← map_mul_apply, ← map_mul_apply, inv_mul_cancel, map_one] at e
+    have hle : (LinearMap.ker (ρ γ - 1)).map (ρ h) ≤ LinearMap.ker (ρ (h * γ * h⁻¹) - 1) := by
+      rintro _ ⟨x, hx, rfl⟩
+      rw [SetLike.mem_coe, LinearMap.mem_ker, sub_one_apply, sub_eq_zero] at hx
+      rw [LinearMap.mem_ker, sub_one_apply, sub_eq_zero, map_mul_apply, map_mul_apply,
+        ← map_mul_apply ρ h⁻¹ h, inv_mul_cancel, map_one, one_apply_eq_self, hx]
+    calc finrank k (LinearMap.ker (ρ γ - 1))
+        = finrank k ((LinearMap.ker (ρ γ - 1)).map (ρ h)) :=
+          (Submodule.equivMapOfInjective (ρ h) hinj _).finrank_eq
+      _ ≤ _ := Submodule.finrank_mono hle
+  refine le_antisymm ?_ (key h γ)
+  have e := key h⁻¹ (h * γ * h⁻¹)
+  have e' : h⁻¹ * (h * γ * h⁻¹) * h⁻¹⁻¹ = γ := by group
+  rwa [e'] at e
+
 /-- An invariant subspace that is its own orthogonal for an invariant symmetric
 nondegenerate form. -/
 structure IsLagrangian (ρ : Representation k Γ V) (B : LinearMap.BilinForm k V)
@@ -106,25 +155,7 @@ space of `γ` on `A` has half the dimension of its fixed space on `V`
 theorem finrank_fixed (γ : Γ) (hloc : ∀ v, ρ γ v - v ∈ A → ∃ u, ρ γ u = u ∧ v - u ∈ A) :
     finrank k (LinearMap.ker (ρ γ - 1)) =
       2 * finrank k (LinearMap.ker (ρ.subrepresentation A h.stable γ - 1)) := by
-  have memF : ∀ x, x ∈ LinearMap.ker (ρ γ - 1) ↔ ρ γ x = x := fun x => by
-    rw [LinearMap.mem_ker, sub_one_apply, sub_eq_zero]
-  -- the fixed space on `A`
-  have e0 : (LinearMap.ker (ρ.subrepresentation A h.stable γ - 1)).map A.subtype =
-      LinearMap.ker (ρ γ - 1) ⊓ A := by
-    ext x
-    simp only [Submodule.mem_map, Submodule.mem_inf, memF]
-    constructor
-    · rintro ⟨a, ha, rfl⟩
-      refine ⟨?_, a.2⟩
-      have h1 := congrArg Subtype.val (LinearMap.mem_ker.mp ha)
-      simpa [sub_eq_zero] using h1
-    · rintro ⟨hx, hxA⟩
-      refine ⟨⟨x, hxA⟩, LinearMap.mem_ker.mpr (Subtype.ext ?_), rfl⟩
-      simp [hx]
-  have e0' : finrank k (LinearMap.ker (ρ γ - 1) ⊓ A : Submodule k V) =
-      finrank k (LinearMap.ker (ρ.subrepresentation A h.stable γ - 1)) := by
-    rw [← e0]
-    exact Submodule.finrank_map_subtype_eq _ _
+  have e0' := finrank_ker_subrepresentation ρ A h.stable γ
   -- rank and nullity of `γ - 1` on `A`
   have hker : LinearMap.ker ((ρ γ - 1) ∘ₗ A.subtype) =
       LinearMap.ker (ρ.subrepresentation A h.stable γ - 1) := by
@@ -174,6 +205,46 @@ theorem finrank_fixed (γ : Γ) (hloc : ∀ v, ρ γ v - v ∈ A → ∃ u, ρ �
   have e6 := Submodule.finrank_le (A ⊔ LinearMap.ker (ρ γ - 1))
   rw [e4] at e1
   rw [inf_comm] at e3
+  omega
+
+/-- Under the same hypothesis the fixed space of `γ` on `V/A` has the dimension of its
+fixed space on `A`. -/
+theorem finrank_fixed_quot (γ : Γ)
+    (hloc : ∀ v, ρ γ v - v ∈ A → ∃ u, ρ γ u = u ∧ v - u ∈ A) :
+    finrank k (LinearMap.ker (ρ.quotient A h.stable γ - 1)) =
+      finrank k (LinearMap.ker (ρ.subrepresentation A h.stable γ - 1)) := by
+  have hmap : (LinearMap.ker (ρ γ - 1)).map A.mkQ =
+      LinearMap.ker (ρ.quotient A h.stable γ - 1) := by
+    ext c
+    rw [LinearMap.mem_ker, sub_one_apply, sub_eq_zero]
+    constructor
+    · rintro ⟨v, hv, rfl⟩
+      have hv' : ρ γ v = v := by
+        have := LinearMap.mem_ker.mp hv
+        rwa [sub_one_apply, sub_eq_zero] at this
+      show A.mkQ (ρ γ v) = A.mkQ v
+      rw [hv']
+    · intro hc
+      obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective A c
+      rw [Representation.quotient_apply, Submodule.mapQ_apply, Submodule.Quotient.eq] at hc
+      obtain ⟨u, hu, hvu⟩ := hloc v hc
+      refine ⟨u, LinearMap.mem_ker.mpr (by rw [sub_one_apply, hu, sub_self]), ?_⟩
+      refine (Submodule.Quotient.eq A).mpr ?_
+      have : u - v = -(v - u) := by abel
+      rw [this]
+      exact A.neg_mem hvu
+  have e1 := LinearMap.finrank_range_add_finrank_ker
+    (A.mkQ ∘ₗ (LinearMap.ker (ρ γ - 1)).subtype)
+  have hrange : finrank k (LinearMap.range (A.mkQ ∘ₗ (LinearMap.ker (ρ γ - 1)).subtype)) =
+      finrank k (LinearMap.ker (ρ.quotient A h.stable γ - 1)) := by
+    rw [LinearMap.range_comp, Submodule.range_subtype, hmap]
+  have hker : finrank k (LinearMap.ker (A.mkQ ∘ₗ (LinearMap.ker (ρ γ - 1)).subtype)) =
+      finrank k (LinearMap.ker (ρ.subrepresentation A h.stable γ - 1)) := by
+    rw [LinearMap.ker_comp, Submodule.ker_mkQ,
+      ← Submodule.finrank_map_subtype_eq (LinearMap.ker (ρ γ - 1)), Submodule.map_comap_subtype]
+    exact finrank_ker_subrepresentation ρ A h.stable γ
+  have e2 := h.finrank_fixed γ hloc
+  rw [hrange, hker] at e1
   omega
 
 variable {r : ℕ} {g : Fin r → Γ}

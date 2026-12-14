@@ -7,4 +7,8 @@ import M23.Normalizer
 import M23.Parabolic
 import M23.Cup
 import M23.Lagrangian
+import M23.PermModule
+import M23.PerfectCode
+import M23.Golay
+import M23.ResultA
 import M23.Audit

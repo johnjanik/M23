@@ -4,6 +4,7 @@ defaultTargets = ["M23"]
 
 [leanOptions]
 autoImplicit = false
+maxSynthPendingDepth = 3
 
 [[require]]
 name = "mathlib"

@@ -15,6 +15,7 @@ appears in the statement.
 import M23.Achiral
 import M23.Normalizer
 import M23.Lagrangian
+import M23.ResultA
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -93,3 +94,85 @@ import M23.Lagrangian
 /-- info: 'Parabolic.IsLagrangian.orthogonal_W' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Parabolic.IsLagrangian.orthogonal_W
+
+/-! ### Perfect codes, the Golay code, Result A and the dimensions of Result B -/
+
+/-- info: 'PerfectCode.isLagrangian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.isLagrangian
+
+/-- info: 'PerfectCode.exists_fixed_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.exists_fixed_lift
+
+/-- info: 'PerfectCode.admissible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.admissible
+
+/-- info: 'PerfectCode.finrank_fixed_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.finrank_fixed_even
+
+/-- info: 'PerfectCode.finrank_H1par_P0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms PerfectCode.finrank_H1par_P0
+
+/-- info: 'Mathieu.golay_stable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_stable
+
+/-- info: 'Mathieu.finrank_golay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_golay
+
+/-- info: 'Mathieu.min_weight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.min_weight
+
+/-- info: 'Mathieu.golay_orth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_orth
+
+/-- info: 'Mathieu.golay_perfect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_perfect
+
+/-- info: 'Mathieu.golay_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.golay_lagrangian
+
+/-- info: 'Mathieu.resultA_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_exact
+
+/-- info: 'Mathieu.resultA_genus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_genus
+
+/-- info: 'Mathieu.resultA_half' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_half
+
+/-- info: 'Mathieu.resultA_lagrangian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultA_lagrangian
+
+/-- info: 'Mathieu.cupP0_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cupP0_nondegenerate
+
+/-- info: 'Mathieu.finrank_H1par_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_H1par_Ni
+
+/-- info: 'Mathieu.finrank_WG_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_WG_Ni
+
+/-- info: 'Mathieu.orthogonal_WG_Ni' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.orthogonal_WG_Ni
+
+/-- info: 'Mathieu.resultB_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.resultB_dimensions

@@ -118,8 +118,14 @@ def emit_nielsen():
     open(os.path.join(OUT, "Involutions.lean"), "w").write("\n".join(out) + "\n")
 
 
+def emit_golay():
+    import golay
+    golay.emit(OUT, HEADER)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     emit_gens()
     emit_chain()
     emit_nielsen()
+    emit_golay()
