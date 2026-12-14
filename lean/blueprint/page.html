@@ -1,0 +1,190 @@
+<title>M23 formalization blueprint</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Plan for formalizing the M23 inverse Galois results in Lean 4. Dependency diagrams of every definition and theorem, from the published generators of M23 to the achiral fixed point theorems and Results A to F of the Golay manuscript. Each node is marked as proof, kernel check, compiled check, assumed or outside. Also called a blueprint, proof map or dependency graph.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column for prose, full-width scrollable bands for the graphs and the register. */
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --fg:#17212b; --muted:#566573; --line:#d3dae1; --accent:#1c57b0; --edge:#6b7a88;
+  --def-bg:#ffffff; --def-ln:#7d8b98;
+  --p-bg:#e3edfb; --p-ln:#3f78d1;
+  --k-bg:#dff3ea; --k-ln:#2f9468;
+  --n-bg:#fdf0d2; --n-ln:#b8820c;
+  --h-bg:#f1ecfd; --h-ln:#7a5bd0;
+  --x-bg:#eceff2; --x-ln:#8b98a5;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f151b; --surface:#172029; --fg:#e4ebf1; --muted:#9aa9b6; --line:#2b3843; --accent:#86b4ff; --edge:#8795a2;
+  --def-bg:#172029; --def-ln:#6f7d8a;
+  --p-bg:#1a2e4c; --p-ln:#6a9cea;
+  --k-bg:#15382b; --k-ln:#4bb98a;
+  --n-bg:#3d310f; --n-ln:#dcaa38;
+  --h-bg:#2a2247; --h-ln:#a993f2;
+  --x-bg:#1b232b; --x-ln:#6c7985;
+  color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#172029; --fg:#e4ebf1; --muted:#9aa9b6; --line:#2b3843; --accent:#86b4ff; --edge:#8795a2;
+  --def-bg:#172029; --def-ln:#6f7d8a;
+  --p-bg:#1a2e4c; --p-ln:#6a9cea;
+  --k-bg:#15382b; --k-ln:#4bb98a;
+  --n-bg:#3d310f; --n-ln:#dcaa38;
+  --h-bg:#2a2247; --h-ln:#a993f2;
+  --x-bg:#1b232b; --x-ln:#6c7985;
+  color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 15.5px/1.55 var(--sans);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:36px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+.prose{max-width:70ch}
+h1{font:600 2rem/1.15 var(--sans);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font:600 1.3rem/1.25 var(--sans);margin:0 0 12px;text-wrap:balance}
+h3{font:600 1rem/1.3 var(--sans);margin:26px 0 8px}
+h3 code{font:400 .82rem var(--mono);color:var(--muted);margin-left:6px}
+p{margin:0 0 10px}
+a{color:var(--accent)}
+.eyebrow{font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.lead{font-size:1.06rem;margin-top:14px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.stats div{display:flex;flex-direction:column}
+.stats b{font:600 1.5rem/1.1 var(--sans);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.86rem}
+section{min-width:0}
+.t-def{--tbg:var(--def-bg);--tln:var(--def-ln)}
+.t-P{--tbg:var(--p-bg);--tln:var(--p-ln)}
+.t-K{--tbg:var(--k-bg);--tln:var(--k-ln)}
+.t-N{--tbg:var(--n-bg);--tln:var(--n-ln)}
+.t-H{--tbg:var(--h-bg);--tln:var(--h-ln)}
+.t-X{--tbg:var(--x-bg);--tln:var(--x-ln)}
+ul.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px 28px}
+.lg{display:flex;gap:12px;align-items:flex-start;min-width:0}
+.lg .sw{flex:none;width:34px;height:22px;margin-top:2px;border-radius:5px;background:var(--tbg);border:1.5px solid var(--tln)}
+.lg.t-H .sw,.lg.t-X .sw{border-style:dashed}
+.lg b{font-weight:600}
+.lg .n{color:var(--muted);font-size:.84rem;margin-left:6px;font-variant-numeric:tabular-nums}
+.lg p{margin:2px 0 0;color:var(--muted);font-size:.9rem;line-height:1.45}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+figure{margin:0}
+figure .scroll{padding:16px}
+figcaption{color:var(--muted);font-size:.9rem;margin-top:10px;max-width:86ch}
+figcaption b{color:var(--fg);font-weight:600}
+svg.graph{display:block;max-width:none;margin:0 auto}
+svg.graph text{font-family:var(--sans)}
+.node rect{fill:var(--tbg);stroke:var(--tln);stroke-width:1.4}
+.t-H rect,.t-X rect{stroke-dasharray:5 4}
+.nid{font:600 12.5px var(--mono);fill:var(--fg)}
+svg.graph .nid,svg.graph .pid{font-family:var(--mono)}
+.tag{font:500 9.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;fill:var(--tln)}
+.ntx{font:400 12px var(--sans);fill:var(--fg)}
+.t-X .ntx{fill:var(--muted)}
+.node.res rect{fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.otx{font:600 12.5px var(--sans);fill:var(--fg)}
+.osb{font:400 11.5px var(--sans);fill:var(--muted)}
+.port rect{fill:var(--bg);stroke:var(--tln);stroke-width:1.2}
+.pid{font:600 11.5px var(--mono);fill:var(--fg)}
+.ptx{font:400 11px var(--sans);fill:var(--muted)}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.15}
+.edge.dashed{stroke-dasharray:4 4}
+.ah{fill:var(--edge)}
+svg.graph a{cursor:pointer}
+svg.graph a:hover rect,svg.graph a:focus rect{stroke-width:2.4}
+svg.graph a:focus{outline:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+thead th{font:500 .72rem var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600}
+table.res{min-width:720px}
+table.res th[scope=row]{width:22%}
+table.res td{width:39%}
+table.reg{min-width:940px;table-layout:fixed}
+table.reg th:nth-child(1){width:118px}
+table.reg th:nth-child(2){width:44%}
+table.reg th:nth-child(3){width:29%}
+table.reg th:nth-child(5){width:84px}
+table.reg td.id{font:600 .86rem var(--mono);white-space:nowrap}
+table.reg td:nth-child(3){color:var(--muted)}
+.src{font-size:.82rem;color:var(--muted)}
+td.src a{font-family:var(--mono);margin-right:4px}
+td.num{font-variant-numeric:tabular-nums;width:3rem;color:var(--muted)}
+.chip{display:block;width:max-content;margin-top:5px;padding:1px 7px;border-radius:999px;font:500 .68rem var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--tbg);border:1px solid var(--tln);color:var(--fg)}
+.chip.t-H,.chip.t-X{border-style:dashed}
+tr[id]{scroll-margin-top:16px}
+tr:target td{background:var(--p-bg)}
+ol.dec{margin:0;padding-left:1.25rem;display:flex;flex-direction:column;gap:14px}
+ol.dec b{font-weight:600}
+ul.plain{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:10px}
+code{font:400 .88em var(--mono)}
+</style>
+
+<div class="wrap">
+
+<header class="prose">
+  <p class="eyebrow">Lean 4 · plan only, no code yet</p>
+  <h1>M23 formalization blueprint</h1>
+  <p class="lead">Every definition and theorem needed to formalize the achiral fixed point paper and Results A to F of the Golay manuscript, with the path from the two published generators of M23 to each statement. An arrow from X to Y means that X is used in the proof of Y.</p>
+  <div class="stats">
+    <div><b>@@NODES@@</b><span>definitions and theorems</span></div>
+    <div><b>@@FORMAL@@</b><span>to be machine-checked</span></div>
+    <div><b>1</b><span>named classical hypothesis</span></div>
+    <div><b>@@OUTSIDE@@</b><span>left outside, with reasons</span></div>
+  </div>
+</header>
+
+<section>
+  <h2>How each box is established</h2>
+  <p class="prose">The colour of a box says what a reader has to trust. Kernel checks are a target: a check that proves too slow for the kernel moves to compiled and this page will say so.</p>
+  <ul class="legend">@@LEGEND@@</ul>
+</section>
+
+<section>
+  <h2>The whole plan on one page</h2>
+  <figure>
+    <div class="scroll">@@OVERVIEW@@</div>
+    <figcaption><b>Figure 1.</b> Five modules (top) carry the seven results (blue outline). Each arrow is the shortest chain of dependence; the detailed figures below show every use. The group, its Steiner system and the Golay code are computed from the generators printed by Huang et al.; nothing about M23 is imported from the ATLAS. Dashed boxes are mathematics that Mathlib does not have: one of them enters as a named hypothesis, the others mark where the formal statements stop.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What each result becomes</h2>
+  <div class="scroll"><table class="res">
+    <thead><tr><th>Result</th><th>Machine-checked in Lean</th><th>Stays outside</th></tr></thead>
+    <tbody>@@RESULTS@@</tbody>
+  </table></div>
+</section>
+
+@@FIGS@@
+
+<section>
+  <h2>Order of work</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Phase</th><th>Content</th><th>Nodes</th></tr></thead>
+    <tbody>@@PHASES@@</tbody>
+  </table></div>
+</section>
+
+<section class="prose">
+  <h2>Three decisions before any code</h2>
+  <ol class="dec">
+    <li><b>Compiled checks.</b> Seven boxes (M8, D1, F1, F2, F3, S6, B4) run over all 10 200 960 elements of M23 or a comparable search, which the kernel cannot do. I recommend allowing compiled evaluation for exactly these seven, named in the README, and keeping every other box kernel-checked. Then <code>#print axioms</code> on the achiral theorems and on Theorem A shows only Lean's three standard axioms. The alternative is to drop Result F and prove D1 through class representatives, which costs more work.</li>
+    <li><b>Geometry.</b> Mathlib has no Riemann existence theorem, no Hurwitz spaces, no Jacobians and no etale cohomology. I recommend stating the achiral theorems about the Hurwitz algebra with J42 as an explicit hypothesis, and leaving A4, B5 to B7, D6, E6 and S10 as cited mathematics. The formal content is then the finite group theory and the linear algebra, which is where the papers' own computations live.</li>
+    <li><b>Toolchain.</b> This cloud environment cannot download Lean or Mathlib's prebuilt library today. Once the plan is approved I will ask you to allow those hosts. Without them Mathlib has to be compiled from source, which takes hours in every new session.</li>
+  </ol>
+</section>
+
+<section class="prose">
+  <h2>Found while planning</h2>
+  <ul class="plain">
+    <li><b>Proposition 4.1 of the achiral paper is automatic.</b> For three branch points, Q1 applied twice is conjugation by g3, so the pure braid group always acts trivially on classes of triples (box N3). The parenthesis in the proof that calls this a special feature of the passport should be revised. The proposition and every theorem stand.</li>
+    <li><b>Three ATLAS citations can go.</b> The papers quote Out(M23) = 1, the maximal subgroups of M23 and the maximal subgroups of A8. The formal proofs replace each by a direct finite check (boxes M5, N5, B4).</li>
+    <li><b>Lemma 2.1 of the Golay manuscript uses Witt's uniqueness theorem as stated.</b> Every application only needs the version for systems isomorphic to the M23 one (box S1), which does not.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Register of boxes</h2>
+  <p class="prose">J is the achiral paper, GM the Golay manuscript. G is the Golay code, G0 its even subcode, Q = P0/G0. Click a box in any figure to land on its row.</p>
+  @@REGISTER@@
+</section>
+
+</div>
