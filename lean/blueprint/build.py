@@ -328,7 +328,10 @@ node("A4", "X", 0, "Theorem A on Jac(X)[2]",
 node("B1", "K", 2, "W is Lagrangian for the HJLPPZ triple",
      "For (g1, g2, g3): H1par(P0) has dimension 8, the cup product on it is "
      "nondegenerate and alternating, and W has dimension 4 and equals its own "
-     "orthogonal. Explicit bases.", "A1 and explicit matrices over F2.",
+     "orthogonal. Explicit bases.",
+     "A1 for the dimensions and the Lagrangian property. Bases: eight listed "
+     "cocycles with dual linear forms that vanish on coboundaries (kernel check); "
+     "the first four have primitives in the Golay code, so they lie in W.",
      "GM Thm 4.8, Rem 4.6", ["A1", "M2"])
 node("B3", "K", 2, "Fifteen lifts, all generating",
      "The triple has exactly 16 classes of lifts to 2^11:M23 with entries "
@@ -546,8 +549,7 @@ STATUS = {
     "B3": ("done", "Mathieu.resultB_lifts, card_lifts_Ni, lifts_generate_Ni, card_twoM23"),
     "A5": ("done", "Theta.Refines.shift_vanishes_iff, signSum_shift, sum_coset_eq_zero, "
                    "ker_domRestrict₂; Mathieu.exists_theta, theta_count_Ni"),
-    "B1": ("part", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, "
-                   "orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self (not yet: bases)"),
+    "B1": ("done", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self, basisH1par, basisWG, WG_eq_span"),
     "D2": ("done", "Mathieu.heptad_stabilizer_moves_duad, stabilizers_not_conj"),
     "D5": ("done", "Mathieu.Cen_eq, mem_Cen_iff, card_centralizer_g₁, cen_orbits_heptads, "
                    "cen_orbits_duads, cen_moves_duad"),

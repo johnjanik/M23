@@ -63,6 +63,7 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Proposition 4.5, linear algebra: quadratic refinements of a symplectic form over 𝔽₂ with a Lagrangian W; those vanishing on W form one coset of W and are even; the other cosets are half even, half odd, and correspond to the nonzero linear forms on W | `Theta.Refines.shift_vanishes_iff`, `signSum_shift`, `sum_coset_eq_zero`, `ker_domRestrict₂`, `surjective_domRestrict₂` | `M23/Theta.lean` |
 | Proposition 4.5 for M23 tuples; for the Nielsen class, 136 even and 120 odd refinements | `exists_theta`, `theta_vanishing`, `theta_parity`, `theta_coset`, `theta_linear_forms`, `theta_count_Ni` | `M23/ResultA.lean` |
 | Remark 4.6 and Result B, dimensions: for every triple of Ni(2A, 23A, 23B), dim H¹par(P0) = 8 and W is a Lagrangian of dimension 4 | `finrank_H1par_Ni`, `finrank_WG_Ni`, `orthogonal_WG_Ni`, `resultB_dimensions` | `M23/ResultA.lean` |
+| Result B, explicit bases: for the triple (g1, g2, g3) of Huang et al., eight listed cocycles whose classes are a basis of H¹par(P0); the first four have their primitives in the Golay code and their classes are a basis of W | `basisH1par`, `basisH1par_apply`, `basisWG`, `basisWG_coe`, `WG_eq_span` | `M23/Bases.lean` |
 | Corollary 4.4, first part: for any group, representation and tuple with product one, the lifts of the tuple to V ⋊ Γ with product one and entries conjugate to (gᵢ, 0) are the parabolic cocycles, and their classes under conjugation by V are in bijection with H¹par(V) | `Parabolic.Semi`, `mem_Zpar_iff_lift`, `lift_conj_iff`, `liftEquiv` | `M23/Lifts.lean` |
 | Corollary 4.4, second part, over 𝔽₂: if the tuple generates Γ, V is irreducible and H¹(Γ, V) = 0, a lift generates V ⋊ Γ exactly when its class is not zero | `Parabolic.closure_lift_eq_top`, `closure_lift_ne_top`, `generates_iff_ne_zero` | `M23/Lifts.lean` |
 | H¹(H, C₀) = 0 for a transitive group H preserving a perfect code C = C^⊥ ⊕ ⟨𝟙⟩, when the point stabilizer has no quotient of order 2 (Shapiro's lemma and coset leaders) | `PermModule.crossed_eq_coboundary`, `PerfectCode.mem_of_forall_sub_mem`, `PerfectCode.h1Vanishes` | `M23/PermModule.lean`, `M23/PerfectCode.lean` |
@@ -210,6 +211,7 @@ cd lean && python3 gen/emit.py
 | `M23/FourTransitive.lean` | M23 is 4-transitive; the table entries of the first six levels of the chain. |
 | `M23/Classes23.lean` | The two classes of elements of order 23 and the parity criterion. |
 | `M23/AutSteiner.lean` | The automorphism group of the Steiner system is M23. |
+| `M23/Bases.lean` | Explicit bases of H¹par(P0) and of W for the triple of Huang et al. |
 | `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use the compiled census. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |

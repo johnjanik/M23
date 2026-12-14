@@ -35,6 +35,7 @@ import M23.Even
 import M23.FourTransitive
 import M23.Classes23
 import M23.AutSteiner
+import M23.Bases
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -685,6 +686,30 @@ import M23.AutSteiner
 /-- info: 'Mathieu.eq_one_of_pres' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.eq_one_of_pres
+
+/-- info: 'Mathieu.cls_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.cls_linearIndependent
+
+/-- info: 'Mathieu.basisH1par' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.basisH1par
+
+/-- info: 'Mathieu.basisH1par_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.basisH1par_apply
+
+/-- info: 'Mathieu.basisWG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.basisWG
+
+/-- info: 'Mathieu.basisWG_coe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.basisWG_coe
+
+/-- info: 'Mathieu.WG_eq_span' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.WG_eq_span
 
 /-! ### Theorems that use the compiled census -/
 
