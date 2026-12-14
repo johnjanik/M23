@@ -95,6 +95,12 @@ def emit_nielsen():
     out.append("end M23.Data")
     open(os.path.join(OUT, "Nielsen.lean"), "w").write("\n".join(out) + "\n")
 
+    out = [HEADER, "import M23.Kit.Code", "", "namespace M23.Data", "open M23.Kit", ""]
+    out.append("/-- For `k = 1, …, 22`: the permutation fixing `0` that conjugates `g₂` to `g₂ ^ k`. -/")
+    out.append(f"def muL : List Pair :=\n  {pairs(ni.MU)}\n")
+    out.append("end M23.Data")
+    open(os.path.join(OUT, "Normalizer.lean"), "w").write("\n".join(out) + "\n")
+
     def node(t, depth):
         if t is None:
             return ".leaf"

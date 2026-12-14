@@ -144,6 +144,18 @@ HJ = [(j, h) for j, h in HJ if h is not None]
 assert len(HJ) == 1 and HJ[0][0] == 1
 H_HJ = HJ[0][1]
 
+# the normalizer of <g2> in S23: mu_k fixes 0 and conjugates g2 to g2^k (k = 1, ..., 22).
+# Each mu_k lies in M23 or carries g1 outside M23.
+MU = [canon(G2, power(G2, k)) for k in range(1, N)]
+for mu in MU:
+    assert sorted(mu) == list(range(N))
+    assert in_m23(mu) or not in_m23(conj(mu, G1))
+assert sum(in_m23(mu) for mu in MU) == 11
+
+# no power of g2 other than the identity commutes with g1
+for k in range(1, N):
+    assert mul(power(G2, k), G1) != mul(G1, power(G2, k))
+
 DLOG2 = dlog(G2)
 DLOG3INV = dlog(G3INV)
 

@@ -76,6 +76,12 @@ svg.graph text{font-family:var(--sans)}
 svg.graph .nid,svg.graph .pid{font-family:var(--mono)}
 .tag{font:500 9.5px var(--sans);letter-spacing:.09em;text-transform:uppercase;fill:var(--tln)}
 .ntx{font:400 12px var(--sans);fill:var(--fg)}
+.mk{font:600 12.5px var(--sans);fill:var(--k-ln)}
+.mk.part{fill:var(--n-ln)}
+.lean{margin-top:6px;font-size:.84rem;color:var(--muted)}
+.lean code{overflow-wrap:anywhere}
+.st{font-weight:600;color:var(--k-ln);margin-right:4px;white-space:nowrap}
+.st.part{color:var(--n-ln)}
 .t-X .ntx{fill:var(--muted)}
 .node.res rect{fill:var(--surface);stroke:var(--accent);stroke-width:2}
 .otx{font:600 12.5px var(--sans);fill:var(--fg)}
@@ -120,12 +126,13 @@ code{font:400 .88em var(--mono)}
 <div class="wrap">
 
 <header class="prose">
-  <p class="eyebrow">Lean 4 · plan only, no code yet</p>
+  <p class="eyebrow">Lean 4 · phase 1 of 4 complete: the achiral paper</p>
   <h1>M23 formalization blueprint</h1>
   <p class="lead">Every definition and theorem needed to formalize the achiral fixed point paper and Results A to F of the Golay manuscript, with the path from the two published generators of M23 to each statement. An arrow from X to Y means that X is used in the proof of Y.</p>
   <div class="stats">
     <div><b>@@NODES@@</b><span>definitions and theorems</span></div>
     <div><b>@@FORMAL@@</b><span>to be machine-checked</span></div>
+    <div><b>@@DONE@@</b><span>proved in Lean, plus @@PART@@ in part</span></div>
     <div><b>1</b><span>named classical hypothesis</span></div>
     <div><b>@@OUTSIDE@@</b><span>left outside, with reasons</span></div>
   </div>
@@ -164,19 +171,21 @@ code{font:400 .88em var(--mono)}
 </section>
 
 <section class="prose">
-  <h2>Three decisions before any code</h2>
+  <h2>Decisions taken</h2>
   <ol class="dec">
-    <li><b>Compiled checks.</b> Seven boxes (M8, D1, F1, F2, F3, S6, B4) run over all 10 200 960 elements of M23 or a comparable search, which the kernel cannot do. I recommend allowing compiled evaluation for exactly these seven, named in the README, and keeping every other box kernel-checked. Then <code>#print axioms</code> on the achiral theorems and on Theorem A shows only Lean's three standard axioms. The alternative is to drop Result F and prove D1 through class representatives, which costs more work.</li>
-    <li><b>Geometry.</b> Mathlib has no Riemann existence theorem, no Hurwitz spaces, no Jacobians and no etale cohomology. I recommend stating the achiral theorems about the Hurwitz algebra with J42 as an explicit hypothesis, and leaving A4, B5 to B7, D6, E6 and S10 as cited mathematics. The formal content is then the finite group theory and the linear algebra, which is where the papers' own computations live.</li>
-    <li><b>Toolchain.</b> This cloud environment cannot download Lean or Mathlib's prebuilt library today. Once the plan is approved I will ask you to allow those hosts. Without them Mathlib has to be compiled from source, which takes hours in every new session.</li>
+    <li><b>Compiled checks.</b> Compiled evaluation is allowed for exactly seven boxes (M8, D1, F1, F2, F3, S6, B4), which run over all 10 200 960 elements of M23 or a comparable search. Every other box is checked by the kernel. Phase 1 needed none: the achiral theorems depend only on Lean's three standard axioms, and the build verifies this in <code>M23/Audit.lean</code>.</li>
+    <li><b>Geometry.</b> Mathlib has no Riemann existence theorem, no Hurwitz spaces, no Jacobians and no etale cohomology. The achiral theorems about the Hurwitz algebra take J42 as an explicit hypothesis, the structure <code>Nielsen.HurwitzData</code>; A4, B5 to B7, D6, E6 and S10 stay cited mathematics.</li>
+    <li><b>Toolchain.</b> Lean 4.36.0 with Mathlib v4.36.0. After the compiled Mathlib is downloaded, the project builds in about one minute.</li>
   </ol>
 </section>
 
 <section class="prose">
-  <h2>Found while planning</h2>
+  <h2>Found along the way</h2>
   <ul class="plain">
-    <li><b>Proposition 4.1 of the achiral paper is automatic.</b> For three branch points, Q1 applied twice is conjugation by g3, so the pure braid group always acts trivially on classes of triples (box N3). The parenthesis in the proof that calls this a special feature of the passport should be revised. The proposition and every theorem stand.</li>
-    <li><b>Three ATLAS citations can go.</b> The papers quote Out(M23) = 1, the maximal subgroups of M23 and the maximal subgroups of A8. The formal proofs replace each by a direct finite check (boxes M5, N5, B4).</li>
+    <li><b>Proposition 4.1 of the achiral paper holds for every group.</b> For three branch points, Q1 applied twice is conjugation by g1 g2, so the pure braid group always acts trivially on classes of triples (box N3, now proved). The parenthesis in the proof that calls this a special feature of the passport should be revised. The proposition and every theorem stand.</li>
+    <li><b>Lemma 7.1 is proved without the ATLAS.</b> The paper quotes Out(M23) = 1. The Lean proof uses Sylow's theorem for the prime 23 and a kernel check of 22 permutations (box M5).</li>
+    <li><b>Section 7.3 of the achiral paper.</b> The cycles printed by Huang et al. satisfy g1 g2 g3 = 1 when read directly in the right-action convention of the paper. The sentence saying that they follow a left-action convention and are inverted should be checked.</li>
+    <li><b>Two more ATLAS citations can go.</b> The maximal subgroups of M23 are replaced by explicit words (box N5, proved); the maximal subgroups of A8 by a direct finite check (box B4, to do).</li>
     <li><b>Lemma 2.1 of the Golay manuscript uses Witt's uniqueness theorem as stated.</b> Every application only needs the version for systems isomorphic to the M23 one (box S1), which does not.</li>
   </ul>
 </section>

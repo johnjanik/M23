@@ -111,11 +111,12 @@ node("M7", "P", 1, "Order 23: classes 23A and 23B",
 node("M5", "P", 1, "Aut(S) = M23 = N(M23) in S23",
      "The automorphism group of the Steiner system S is M23, and M23 is its own "
      "normalizer in S23 (Lemma 7.1 of J).",
-     "Bound the stabilizer chain of Aut(S) by 23.22.21.20.16.3 using S; the last "
-     "step is a kernel-checked propagation certificate showing that an "
-     "automorphism fixing six chosen points is the identity. The normalizer "
-     "permutes the involutions of M23, hence the heptads (M6). The paper quotes "
-     "Out(M23) = 1 from the ATLAS; the formal proof does not need it.",
+     "Normalizer (done): Sylow's theorem for the prime 23 reduces to the 22 "
+     "permutations that fix a point and normalize <g2>; the kernel checks that "
+     "each lies in M23 or moves g1 outside. The paper quotes Out(M23) = 1 from "
+     "the ATLAS; the formal proof does not need it. Aut(S) (to do): bound the "
+     "stabilizer chain of Aut(S) by 23.22.21.20.16.3 using S, with a "
+     "kernel-checked propagation certificate for the last step.",
      "J Lemma 7.1; GM 2.1", ["M3", "M4", "M6"])
 node("M8", "N", 3, "Census of all elements by cycle type",
      "The number of elements of M23 of each of the twelve cycle types (GM Table "
@@ -193,7 +194,7 @@ node("N2", "P", 1, "Braid moves Q1 and Q2",
      "x2^-1, x2) preserve product one and generation, commute with conjugation "
      "and permute the class vector.", "Direct computation.", "J 4", ["N1"])
 node("N3", "P", 1, "Three points: pure braids act trivially",
-     "For triples, Q1^2 is conjugation by x3 and Q2^2 is conjugation by x1^-1, "
+     "For triples, Q1^2 is conjugation by x1 x2 and Q2^2 is conjugation by x2 x3, "
      "and Q1 Q2 is the rotation (x1, x2, x3) -> (x3, x1, x2). So when the three "
      "classes are distinct, every braid orbit on the union over the six orderings "
      "meets each ordering exactly once.",
@@ -209,17 +210,21 @@ node("N5", "K", 1, "|Ni(2A, 23A, 23B)| = 7",
      "Exactly 161 = 7.23 elements a of 2A have (a g2)^-1 in 23B; they form 7 "
      "orbits under <g2>; each pair (a, g2) generates M23. Hence the Nielsen class "
      "has 7 elements, with the representatives of J Table 1.",
-     "Scan of the 3795 involutions with the parity test of M7; generation by "
-     "explicit words (the paper uses the list of maximal subgroups instead).",
-     "J 2, 7; GM 3", ["N1", "M6", "M7"])
+     "Scan of the 3795 conjugates of g1 (K3). Conjugacy of a g2 to g3^-1 is one "
+     "membership test, because the permutation conjugating one 23-cycle to "
+     "another and fixing a point is unique. Generation by explicit words (the "
+     "paper uses the list of maximal subgroups instead).",
+     "J 2, 7; GM 3", ["N1", "M3", "K3"])
 
 # ---------------------------------------------------------------- achiral
 node("J31", "P", 1, "Parity: odd degree gives a real embedding",
-     "For a finite etale Q-algebra L, complex conjugation is an involution of "
-     "Hom(L, C) with fixed set Hom(L, R). The number of real embeddings is "
-     "congruent to dim L modulo 2; if dim L is odd there is a real embedding.",
-     "Mathlib: real and complex embeddings of number fields; fixed points of an "
-     "involution modulo 2.", "J Prop 3.1, Cor 3.2 (Thm 1.1)")
+     "For a Q-algebra L with finitely many complex points, complex conjugation is "
+     "an involution of Hom(L, C) with fixed set Hom(L, R). The number of real "
+     "points is congruent to the number of complex points modulo 2; if the latter "
+     "is odd there is a real point.",
+     "Mathlib: fixed points of an involution modulo 2. For an etale algebra the "
+     "number of complex points is the degree; J42 supplies the count directly.",
+     "J Prop 3.1, Cor 3.2 (Thm 1.1)")
 node("J41", "P", 1, "Prop 4.1: 42 classes, 7 orbits of 6",
      "Over the six orderings of (2A, 23A, 23B) there are 42 classes of triples, "
      "in 7 braid orbits of size 6, each with one class of every ordering.",
@@ -239,8 +244,8 @@ node("J42", "H", 1, "Hurwitz algebra L with Hom(L, C) = Ni",
      "23A, 23B) under which complex conjugation acts by c.",
      "Not formalized: the Riemann existence theorem, the fundamental group of "
      "the punctured sphere, Hurwitz spaces (Fried and Voelklein) and J Lemma "
-     "4.2. Stated in Lean as a structure; theorems that use it take it as an "
-     "argument.", "J 2, Lemma 4.2")
+     "4.2. Stated in Lean as the structure Nielsen.HurwitzData; theorems that use "
+     "it take it as an argument.", "J 2, Lemma 4.2")
 node("J12", "P", 1, "Thm 1.1, 1.2: three real embeddings",
      "For every L as in J42: L has at least one real embedding by parity alone, "
      "and exactly three.", "J31 and J44.", "J Thm 1.1, 1.2",
@@ -438,7 +443,33 @@ node("F3", "N", 3, "Result F: 57 class vectors",
      "Compiled enumeration. The comparison with the character table stays "
      "outside.", "GM 7.1; README F", ["N4", "M8"])
 
+# Progress: id -> (state, Lean names).  "done": the statement is proved as written;
+# "part": the listed part is proved, the rest is still to do.
+STATUS = {
+    "K1": ("done", "M23.Kit.code, code_injective, code_mul"),
+    "K2": ("done", "M23.Kit.chain_spec"),
+    "K3": ("part", "M23.Kit.conj_mem_tree (a closed list contains the class)"),
+    "M1": ("done", "Mathieu.M23, generators_as_printed"),
+    "M2": ("part", "Mathieu.g₁_mul_g₂_mul_g₃ (product one)"),
+    "M3": ("part", "Mathieu.card_M23, mem_M23_iff (the order)"),
+    "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
+    "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
+    "N1": ("done", "Nielsen.Ni, NiIn"),
+    "N2": ("done", "Nielsen.Triple.braid, Q₁_mem_Ni, Q₂_mem_Ni"),
+    "N3": ("done", "Nielsen.Triple.Q₁_Q₁, Q₂_Q₂, Nielsen.ncard_braidOrbit, braidOrbit_inter_all"),
+    "N4": ("done", "Nielsen.Triple.Q₁_Q₂_mirror, Nielsen.braidOrbit_mirror, Mathieu.kappa_T"),
+    "N5": ("done", "Mathieu.ncard_NiIn, NiIn_eq"),
+    "J31": ("done", "Nielsen.realPtEquiv, card_realPt_modEq, nonempty_realPt_of_odd"),
+    "J41": ("done", "Mathieu.proposition_4_1"),
+    "J44": ("done", "Mathieu.theorem_4_4"),
+    "J51": ("done", "Mathieu.proposition_5_1, theorem_1_3"),
+    "J12": ("done", "Mathieu.theorem_1_1, theorem_1_2"),
+}
+MARK = {"done": "✓", "part": "◐"}
+WORD = {"done": "proved", "part": "in part"}
+
 BY_ID = {n["id"]: n for n in N}
+assert all(i in BY_ID for i in STATUS)
 for n in N:
     for u in n["uses"]:
         assert u in BY_ID, (n["id"], u)
@@ -739,10 +770,14 @@ def svg_panel(pid, main, caption):
         lines = wrap(n["title"], 27)
         out.append('<a href="#r-%s"><g class="node t-%s" transform="translate(%.1f,%.1f)">'
                    '<rect width="%d" height="%d" rx="7"/>'
-                   '<text class="nid" x="12" y="20">%s</text>'
+                   '<text class="nid" x="12" y="20">%s</text>%s'
                    '<text class="tag" x="%d" y="20" text-anchor="end">%s</text>'
                    % (i, n["tier"], x[i] - NODE_W / 2, y[i] - NODE_H / 2, NODE_W,
-                      NODE_H, i, NODE_W - 12, TIERS[n["tier"]][0]))
+                      NODE_H, i,
+                      ('<text class="mk %s" x="%.0f" y="20"><title>%s in Lean</title>%s</text>'
+                       % (STATUS[i][0], 18 + 7.8 * len(i), WORD[STATUS[i][0]],
+                          MARK[STATUS[i][0]])) if i in STATUS else "",
+                      NODE_W - 12, TIERS[n["tier"]][0]))
         for k, ln in enumerate(lines):
             out.append('<text class="ntx" x="12" y="%d">%s</text>' % (38 + 15 * k, esc(ln)))
         out.append('</g></a>')
@@ -827,8 +862,10 @@ def mermaid_panel(main):
         out.append('  %s(["%s"]):::t%s' % (i, i, BY_ID[i]["tier"]))
     for i in ids:
         n = BY_ID[i]
-        out.append('  %s["<b>%s</b> · %s<br/>%s"]:::t%s'
-                   % (i, i, TIERS[n["tier"]][0], n["title"].replace('"', "'"), n["tier"]))
+        mark = (" " + MARK[STATUS[i][0]]) if i in STATUS else ""
+        out.append('  %s["<b>%s</b>%s · %s<br/>%s"]:::t%s'
+                   % (i, i, mark, TIERS[n["tier"]][0], n["title"].replace('"', "'"),
+                      n["tier"]))
     for i in ids:
         for u in BY_ID[i]["uses"]:
             dashed = BY_ID[u]["tier"] in "HX" or BY_ID[i]["tier"] == "X"
@@ -841,6 +878,11 @@ def mermaid_panel(main):
             "  classDef tX fill:#eef0f2,stroke:#8b98a5,color:#4a5763,stroke-dasharray:5 4",
             "```"]
     return "\n".join(out)
+
+
+def progress():
+    return (sum(1 for v in STATUS.values() if v[0] == "done"),
+            sum(1 for v in STATUS.values() if v[0] == "part"))
 
 
 def counts():
@@ -858,8 +900,10 @@ def write_markdown():
          "Every definition and theorem planned for the formalization of J. A. Janik, "
          "*Real structure and the Galois fixed point in the Nielsen class (2,23A,23B) of "
          "M23* (J, in `refs/`) and of Results A to F of `paper/golay_m23.tex` (GM). An "
-         "arrow from X to Y means that X is used in the proof of Y. No Lean code exists "
-         "yet.", "", "## How each node is established", "",
+         "arrow from X to Y means that X is used in the proof of Y.", "",
+         "Progress: %d nodes are proved in Lean (✓), %d in part (◐); see the column "
+         "*Lean* in the register and `lean/README.md`." % progress(),
+         "", "## How each node is established", "",
          "| label | nodes | meaning |", "|---|---|---|"]
     for t, (name, desc) in TIERS.items():
         o.append("| %s | %d | %s |" % (name, c[t], desc))
@@ -879,11 +923,14 @@ def write_markdown():
         if not rows:
             continue
         o += ["### %s (`%s`)" % (name, ns), "",
-              "| id | how | statement | proof | source | uses |", "|---|---|---|---|---|---|"]
+              "| id | how | statement | proof | source | uses | Lean |",
+              "|---|---|---|---|---|---|---|"]
         for n in rows:
-            o.append("| %s | %s | **%s.** %s | %s | %s | %s |"
+            st = STATUS.get(n["id"])
+            o.append("| %s | %s | **%s.** %s | %s | %s | %s | %s |"
                      % (n["id"], TIERS[n["tier"]][0], n["title"], n["stmt"], n["how"],
-                        n["src"], ", ".join(n["uses"])))
+                        n["src"], ", ".join(n["uses"]),
+                        ("%s %s: `%s`" % (MARK[st[0]], WORD[st[0]], st[1])) if st else ""))
         o.append("")
     (HERE / "BLUEPRINT.md").write_text("\n".join(o))
 
@@ -909,9 +956,13 @@ def write_html(path):
         rows = [n for n in N if module_of(n["id"]) == key]
         body = "".join(
             '<tr id="r-%s"><td class="id">%s<span class="chip t-%s">%s</span></td>'
-            '<td><b>%s.</b> %s</td><td>%s</td><td class="src">%s</td><td class="src">%s</td></tr>'
+            '<td><b>%s.</b> %s%s</td><td>%s</td><td class="src">%s</td><td class="src">%s</td></tr>'
             % (n["id"], n["id"], n["tier"], TIERS[n["tier"]][0], esc(n["title"]),
-               esc(n["stmt"]), esc(n["how"]), esc(n["src"]),
+               esc(n["stmt"]),
+               ('<div class="lean"><span class="st %s">%s %s</span> <code>%s</code></div>'
+                % (STATUS[n["id"]][0], MARK[STATUS[n["id"]][0]], WORD[STATUS[n["id"]][0]],
+                   esc(STATUS[n["id"]][1]))) if n["id"] in STATUS else "",
+               esc(n["how"]), esc(n["src"]),
                " ".join('<a href="#r-%s">%s</a>' % (u, u) for u in n["uses"]))
             for n in rows)
         reg.append('<h3>%s <code>%s</code></h3><div class="scroll"><table class="reg">'
@@ -923,7 +974,9 @@ def write_html(path):
             .replace("@@PHASES@@", phases).replace("@@REGISTER@@", "\n".join(reg))
             .replace("@@NODES@@", str(len(N)))
             .replace("@@FORMAL@@", str(len(N) - c["H"] - c["X"]))
-            .replace("@@OUTSIDE@@", str(c["X"])))
+            .replace("@@OUTSIDE@@", str(c["X"]))
+            .replace("@@DONE@@", str(progress()[0]))
+            .replace("@@PART@@", str(progress()[1])))
     Path(path).write_text(page)
 
 
