@@ -19,6 +19,8 @@ import M23.ResultB
 import M23.Conjugation
 import M23.Steiner
 import M23.RealRoots
+import M23.Ovals
+import M23.ConjCohomology
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -427,3 +429,95 @@ import M23.RealRoots
 /-- info: 'Mathieu.card_real_roots' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.card_real_roots
+
+/-! ### Result E (iii): the oval graph -/
+
+/-- info: 'Mathieu.card_connectedComponent_induce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_connectedComponent_induce
+
+/-- info: 'Mathieu.oval_infinity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.oval_infinity
+
+/-- info: 'Mathieu.card_ovals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_ovals
+
+/-- info: 'Mathieu.card_ovals'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_ovals'
+
+/-! ### Complex conjugation on parabolic cohomology -/
+
+/-- info: 'Parabolic.conjT_dif' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjT_dif
+
+/-- info: 'Parabolic.conjT_cob' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjT_cob
+
+/-- info: 'Parabolic.rel_conjT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.rel_conjT
+
+/-- info: 'Parabolic.conjH_conjH' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjH_conjH
+
+/-- info: 'Parabolic.conjH_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjH_map
+
+/-- info: 'Parabolic.conjH_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.conjH_mem_range
+
+/-- info: 'Parabolic.linearIndependent_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.linearIndependent_mk
+
+/-- info: 'Parabolic.finrank_ker_range' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.finrank_ker_range
+
+/-- info: 'Parabolic.finrank_fixed_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Parabolic.finrank_fixed_restrict
+
+/-- info: 'Mathieu.isReal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isReal
+
+/-- info: 'Mathieu.conjP_conjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conjP_conjP
+
+/-- info: 'Mathieu.conjP_mem_WG' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conjP_mem_WG
+
+/-- info: 'Mathieu.finrank_fixed_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_of_cert
+
+/-- info: 'Mathieu.finrank_fixed_W_of_cert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_W_of_cert
+
+/-- info: 'Mathieu.finrank_fixed_conjP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_conjP
+
+/-- info: 'Mathieu.finrank_fixed_conjQ' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_fixed_conjQ
+
+/-- info: 'Mathieu.conjQ_transvection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.conjQ_transvection
+
+/-- info: 'Mathieu.finrank_range_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_range_conj

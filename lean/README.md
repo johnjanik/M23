@@ -13,8 +13,11 @@ dependencies between them, is in `blueprint/BLUEPRINT.md`.
 
 The achiral paper [J] is formalized. Of [GM], the statement of Result A about monodromy
 tuples, Proposition 4.5, Corollary 4.4 on lifts to 2¹¹:M23, the dimensions and the fifteen
-lifts of Result B, the Steiner system, and parts (i) and (ii) of Result E (real roots
-form a heptad; the real structure c₀) are formalized (second table below); the remaining parts of Results B to F are in progress.
+lifts of Result B, the Steiner system, and the monodromy side of Result E and of
+Theorem 7.2 (real roots form a heptad; the real structure c₀; the oval graph with 2, 1, 1
+components; conjugation on H¹par(P0) and on the Golay Lagrangian, with the transvection of
+Result B (ii)) are formalized (second table below); the remaining parts of Results B to F
+are in progress.
 
 | Statement of [J] | Lean | File |
 |---|---|---|
@@ -62,6 +65,10 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Section 2.2: every involution of M23 is conjugate to g₁ (Sylow's theorem and a subgroup of order 128); the class 2A has 3795 elements and the centralizer of g₁ has order 2688 | `involution_conj`, `involution_mem_C2A`, `ncard_C2A`, `card_centralizer_G₁`, `exists_conj_mem_of_card`, `card_Syl` | `M23/Sylow.lean` |
 | Proposition 7.1 (Result E (i)): an element of M23 of order at most 2 is the identity or fixes a heptad; if the complex roots of f ∈ ℚ[x] are labelled by the 23 points so that the Galois group acts through M23, then all roots are real or the real roots form a heptad; f has 23 or 7 real roots | `involution_fix`, `real_roots_heptad`, `card_real_roots` | `M23/RealRoots.lean` |
 | Section 7.2 (Result E (ii)): for each of the three real classes, a unique c₀ in Sym(23) with c₀ g₁ c₀⁻¹ = g₁⁻¹ and c₀ g₂ c₀⁻¹ = g₃⁻¹; it lies in M23, is an involution commuting with g₁, fixes 7 points, 3 of them in Fix(g₁) | `c₀`, `real_structure`, `c₀_unique`, `c₀_sq`, `c₀_comm`, `card_fix_c₀`, `card_fix_c₀_g₁` | `M23/Conjugation.lean` |
+| Theorem 7.2 (ii) (Result E (iii)): the graph on Fix(c₀) and Fix(c₀ g₁), glued at ∞ and at 0 by the rules of the paper, has 2 connected components for row 1 (the class of the triple of Huang et al.) and 1 for each of the rows 0 and 4; the same holds for both orientation conventions at ∞ | `ovalGraph`, `oval_infinity`, `card_ovals`, `card_ovals'`, `card_connectedComponent_induce` | `M23/Ovals.lean` |
+| Section 7.2: for a triple with a real structure x, the operator Φ(a₀, a₁, a₂) = (-g₀x⁻¹a₀, -g₁x⁻¹a₂, -g₂x⁻¹a₁) preserves parabolic cocycles and coboundaries, is natural in the module, and is an involution of H¹par when x² = 1 (any group, any representation) | `Parabolic.IsReal`, `conjT_dif`, `conjT_cob`, `rel_conjT`, `conjH`, `conjH_conjH`, `conjH_map`, `conjH_mem_range` | `M23/RealStructure.lean` |
+| Theorem 7.2 (iii): on H¹par(P0), conjugation is an involution preserving W_G; its fixed space has dimension 5, 4, 4 for the rows 1, 0, 4, and on W_G dimension 3, 2, 2 | `conjP`, `conjQ`, `conjP_conjP`, `conjP_mem_WG`, `finrank_fixed_conjP`, `finrank_fixed_conjQ`, `finrank_range_conj` | `M23/ConjCohomology.lean` |
+| Result B (ii): for row 1, conjugation acts on W_G as a transvection (Φ - 1 has rank one and square zero) | `conjQ_transvection` | `M23/ConjCohomology.lean` |
 
 Result A is formalized as a statement about the monodromy tuple: H¹par(P0) is the parabolic
 cohomology of the tuple with coefficients in the even-weight vectors of 𝔽₂²³, with its cup
@@ -72,7 +79,11 @@ depends on them. In the same way Proposition 4.5 is formalized for the quadratic
 of the cup product; that these are the forms q_ϑ of the theta characteristics of the curve
 is a theorem of Mumford and is not formalized. Corollary 4.4 is formalized as a statement
 about tuples of the group 2¹¹:M23; that such tuples are covers of the line, unramified over
-the Galois closure, is the Riemann existence theorem and is not formalized.
+the Galois closure, is the Riemann existence theorem and is not formalized. Theorem 7.2 is
+formalized in the same way: the graph and the operator Φ are defined from the triple and
+c₀, and their invariants are computed; that the components of the graph are the ovals of
+X(ℝ), and that Φ is complex conjugation on Jac(X)[2], is the theory of real covers and is
+not formalized.
 
 ## What is assumed
 
@@ -104,7 +115,8 @@ Everything else in the table is unconditional.
 
 The Python scripts in `gen/` only search for certificates (a stabilizer chain, conjugating
 elements, words, the list of conjugates of g1, combinations of code words, factorizations
-into elements of odd order). Lean checks every certificate, so a bug in
+into elements of odd order, paths in the oval graph, cocycles and dual linear forms). Lean
+checks every certificate, so a bug in
 the scripts can make the build fail but cannot make a false statement pass.
 
 ## Build
@@ -157,6 +169,9 @@ cd lean && python3 gen/emit.py
 | `M23/Steiner.lean` | The Steiner system S(4,7,23) from the Golay code. |
 | `M23/Sylow.lean` | One class of involutions: a Sylow 2-subgroup, the class 2A, the centralizer of g₁. |
 | `M23/RealRoots.lean` | Result E (i): involutions fix a heptad; real roots of a polynomial with group in M23. |
+| `M23/Ovals.lean` | The oval graph of the three real classes and its number of components. |
+| `M23/RealStructure.lean` | Conjugation on the parabolic cohomology of a triple with a real structure. |
+| `M23/ConjCohomology.lean` | Conjugation on H¹par(P0) and on W_G for the three real rows: fixed spaces, the transvection. |
 | `M23/Audit.lean` | Axiom audit. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |
@@ -200,6 +215,19 @@ symmetric nondegenerate form and an invariant subspace equal to its orthogonal
 (`M23/Lagrangian.lean`), then for any perfect code (`M23/PerfectCode.lean`), and only then
 applied to M23. The dimensions 8 and 4 are obtained from the cycle numbers 15, 1, 1 of a
 triple of the Nielsen class, with no matrix computation.
+
+## How conjugation on cohomology is handled
+
+For a real row the operator Φ is defined on tuples and descends to H¹par(P0). The dimension
+of its fixed space is read from a certificate with two lists. The first gives cocycles z
+with Φz - z a coboundary, so their classes are fixed; the second gives cocycles y for which
+the classes Φy - y are independent. Independence is certified by linear forms on tuples
+that vanish on coboundaries and are dual to the classes, so no basis of the cohomology and
+no cup product is needed. Since the two lists have 5 + 3 = 8 (or 4 + 4) entries and
+dim ker + dim range = 8, both dimensions follow. The same is done inside W_G, with
+primitives in the Golay code and 3 + 1 = 4 (or 2 + 2) entries. The kernel checks the
+certificates on bit masks; vectors of odd weight are moved to P0 by the equivariant
+projection v ↦ v + (𝟙 · v)𝟙.
 
 ## How the lifts to 2¹¹:M23 are handled
 

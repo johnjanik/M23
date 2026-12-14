@@ -133,6 +133,16 @@ def emit_sylow():
     sylow.emit(OUT, HEADER)
 
 
+def emit_ovals():
+    import ovals
+    ovals.emit(OUT, HEADER)
+
+
+def emit_conj():
+    import conj
+    conj.emit(OUT, HEADER)
+
+
 def emit_steiner():
     import steiner
     steiner.emit(OUT, HEADER)
@@ -147,3 +157,5 @@ if __name__ == "__main__":
     emit_lifts()
     emit_steiner()
     emit_sylow()
+    emit_ovals()
+    emit_conj()

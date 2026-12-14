@@ -440,12 +440,16 @@ node("E3", "K", 2, "c0 for the three real classes",
 node("E4", "K", 3, "Oval graph: 2, 1, 1 components",
      "The graph on Fix(c0) and Fix(c0 g1) with the gluing rules of GM Thm 7.2 "
      "has 2 connected components for the rational class and 1 for each of the "
-     "other two real classes.", "Kernel evaluation.", "GM Thm E (iii), Thm 7.2",
-     ["E3"])
+     "other two real classes, for both orientation conventions at infinity.",
+     "A list of paths covering the vertices, and a check that no edge joins two "
+     "of them.", "GM Thm E (iii), Thm 7.2", ["E3"])
 node("E5", "K", 2, "Conjugation on H1par and on W",
      "The operator induced by c0 has a fixed space of dimension 5, 4, 4 on "
      "H1par(P0) and 3, 2, 2 on W. For the rational class it is a transvection "
-     "of W.", "Explicit matrices in the bases of B1.",
+     "of W: the operator minus 1 has rank one and square zero.",
+     "The operator on tuples, for any triple with a real structure; then "
+     "certificates: fixed cocycles, cocycles with independent images, and dual "
+     "linear forms that vanish on coboundaries.",
      "GM Thm B (ii), Thm 7.2 (iii)", ["E3", "B1"])
 node("E6", "X", 0, "X(R) and Jac(X)(R)[2]",
      "The graph of E4 computes the components of X(R); the operator of E5 is "
@@ -508,6 +512,10 @@ STATUS = {
     "E1": ("done", "Mathieu.involution_fix, involution_fix_card"),
     "E2": ("done", "Mathieu.real_roots_heptad, card_real_roots, conjRoots"),
     "E3": ("done", "Mathieu.c₀, real_structure, c₀_unique, c₀_sq, c₀_comm, card_fix_c₀_g₁"),
+    "E4": ("done", "Mathieu.ovalGraph, oval_infinity, card_ovals, card_ovals', "
+                   "card_connectedComponent_induce"),
+    "E5": ("done", "Parabolic.IsReal, conjH, conjH_conjH, conjH_map; Mathieu.conjP, conjQ, "
+                   "finrank_fixed_conjP, finrank_fixed_conjQ, conjQ_transvection"),
     "N1": ("done", "Nielsen.Ni, NiIn"),
     "N2": ("done", "Nielsen.Triple.braid, Q₁_mem_Ni, Q₂_mem_Ni"),
     "N3": ("done", "Nielsen.Triple.Q₁_Q₁, Q₂_Q₂, Nielsen.ncard_braidOrbit, braidOrbit_inter_all"),
