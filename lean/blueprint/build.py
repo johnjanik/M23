@@ -117,17 +117,22 @@ node("M7", "P", 1, "Order 23: classes 23A and 23B",
      "C(g2) = <g2>. Every element of order 23 is conjugate in M23 to g2 or to g3, "
      "not to both, and 23B = 23A^-1. An element x of order 23 lies in 23A exactly "
      "when the permutations of S23 conjugating g2 to x are even.",
-     "Sylow (Mathlib), the centralizer of a 23-cycle (Mathlib), an explicit "
-     "element of order 11 normalizing <g2>, and M2.", "GM 2.1; J 2", ["M2", "M3"])
+     "Sylow (Mathlib) moves an element of order 23 to a power of g2; the kernel "
+     "checks, for each of the 22 nontrivial powers, a listed element of M23 that "
+     "conjugates it to g2 or to g3. The conjugators of g2 to a given x form a "
+     "coset of C(g2) = <g2>, so they share a sign; M23 is even (M2) and the "
+     "permutation fixing 0 that inverts g2 is a product of 11 transpositions.", "GM 2.1; J 2", ["M2", "M3"])
 node("M5", "P", 1, "Aut(S) = M23 = N(M23) in S23",
      "The automorphism group of the Steiner system S is M23, and M23 is its own "
      "normalizer in S23 (Lemma 7.1 of J).",
      "Normalizer (done): Sylow's theorem for the prime 23 reduces to the 22 "
      "permutations that fix a point and normalize <g2>; the kernel checks that "
      "each lies in M23 or moves g1 outside. The paper quotes Out(M23) = 1 from "
-     "the ATLAS; the formal proof does not need it. Aut(S) (to do): bound the "
-     "stabilizer chain of Aut(S) by 23.22.21.20.16.3 using S, with a "
-     "kernel-checked propagation certificate for the last step.",
+     "the ATLAS; the formal proof does not need it. Aut(S): a permutation that "
+     "maps heptads to heptads is brought by 4-transitivity (M3) and by entries of "
+     "the levels 4 and 5 of the chain to one that fixes 0, ..., 5; a heptad with "
+     "four fixed points is mapped to itself (M4), and the kernel checks a list "
+     "of 17 steps showing that the remaining points are fixed.",
      "J Lemma 7.1; GM 2.1", ["M3", "M4", "M6"])
 node("M8", "N", 3, "Census of all elements by cycle type",
      "The number of elements of M23 of each of the twelve cycle types (GM Table "
@@ -323,7 +328,10 @@ node("A4", "X", 0, "Theorem A on Jac(X)[2]",
 node("B1", "K", 2, "W is Lagrangian for the HJLPPZ triple",
      "For (g1, g2, g3): H1par(P0) has dimension 8, the cup product on it is "
      "nondegenerate and alternating, and W has dimension 4 and equals its own "
-     "orthogonal. Explicit bases.", "A1 and explicit matrices over F2.",
+     "orthogonal. Explicit bases.",
+     "A1 for the dimensions and the Lagrangian property. Bases: eight listed "
+     "cocycles with dual linear forms that vanish on coboundaries (kernel check); "
+     "the first four have primitives in the Golay code, so they lie in W.",
      "GM Thm 4.8, Rem 4.6", ["A1", "M2"])
 node("B3", "K", 2, "Fifteen lifts, all generating",
      "The triple has exactly 16 classes of lifts to 2^11:M23 with entries "
@@ -332,11 +340,15 @@ node("B3", "K", 2, "Fifteen lifts, all generating",
      "does not. The same holds for all seven classes of the Nielsen class.",
      "A3 with dim W = 4 from B1.", "GM Thm B (iv)",
      ["A3", "B1"])
-node("B4", "N", 3, "Orders 15 and 7 generate GL4(F2)",
+node("B4", "K", 3, "Orders 15 and 7 generate GL4(F2)",
      "A subgroup of GL4(F2) containing an element of order 15 and an element of "
      "order 7 is the whole group.",
-     "Exhaustive check over the elements of order 7 against one Singer cycle. "
-     "The paper uses the ATLAS list of maximal subgroups of A8.",
+     "GL4(F2) acts on the 16 vectors; its image in Sym(23) has order 20160 by a "
+     "stabilizer chain. By Sylow for 5 the element of order 15 is conjugate "
+     "to a generator of a fixed Singer group; by Sylow for 7 it is enough to treat "
+     "the 384 elements y of order 7 fixing a vector, and for each a listed word in "
+     "the Singer cycle and y is a transvection. Kernel only. The paper uses the "
+     "ATLAS list of maximal subgroups of A8.",
      "GM Thm 4.8 (ii)")
 node("B5", "X", 0, "Point counts on F(T, V) = 0",
      "The numbers of points of X over the fields with p^k elements, k at most 4, "
@@ -480,8 +492,11 @@ node("E6", "X", 0, "X(R) and Jac(X)(R)[2]",
 node("F1", "N", 3, "Class vectors (C, 23A, 23B)",
      "For C = 3A, 4A, 5A, 6A, 8A the Nielsen classes have 134, 660, 1422, 1632, "
      "2272 elements, of which 16, 42, 32, 72, 0 are fixed by c.",
-     "Compiled enumeration with the class tests of M7 and M8; a pair generates "
-     "M23 exactly when its group is transitive (M9).",
+     "Every class has a representative ((g2 c)^-1, g2, c) with c = h g3 h^-1, and "
+     "h is determined up to 23 x 23 choices. One compiled pass counts the h by the "
+     "cycle type of g2 h g3 h^-1 and tests 23 candidates for a real structure. "
+     "Such a triple generates M23 by M9. The five classes are determined by the "
+     "cycle type: compiled centralizer orders against the census M8.",
      "GM Thm E (iv), Prop 7.4", ["N4", "M8", "M9"])
 node("F2", "K", 3, "8A: no real structure",
      "No element t of M23 with t^2 = 1 inverts an element of order 8.",
@@ -506,8 +521,8 @@ STATUS = {
                    "of points)"),
     "K4": ("done", "M23.Kit.vec, permRep_vec, hammingNorm_vec, dot_vec, exists_comb"),
     "M1": ("done", "Mathieu.M23, generators_as_printed"),
-    "M2": ("part", "Mathieu.g₁_mul_g₂_mul_g₃ (product one)"),
-    "M3": ("part", "Mathieu.card_M23, mem_M23_iff (the order)"),
+    "M2": ("done", "Mathieu.g₁_mul_g₂_mul_g₃, cycleType_g₁, cycleType_g₂, cycleType_g₃, M23_le_alternatingGroup"),
+    "M3": ("done", "Mathieu.card_M23, mem_M23_iff, fourTransitive, exists_mem_apply"),
     "M4": ("done", "Mathieu.IsHeptad, isHeptad_iff, heptad_inter, steiner, ncard_heptads, "
                    "weight7_orbit"),
     "M8": ("done", "Mathieu.card_cycleType, cycleType_mem_table1, table1, census_eq "
@@ -517,10 +532,12 @@ STATUS = {
                    "syl8_check"),
     "M6": ("done", "Mathieu.involution_conj, involution_mem_C2A, ncard_C2A, "
                    "card_centralizer_G₁, mem_classTree_iff, exists_conj_mem_of_card"),
-    "M5": ("part", "Mathieu.normalizer_M23, centralizer_M23 (normalizer and centralizer)"),
+    "M5": ("done", "Mathieu.AutS_eq, mem_M23_of_pres, normalizer_M23, centralizer_M23"),
     "M9": ("done", "Mathieu.eq_M23_of_transitive, eq_M23_of_conj_not_mem, "
                    "closure_eq_M23_of_pow_23, Nrm, card_Nrm"),
-    "M7": ("part", "M23.Kit.commute_full_cycle, Mathieu.C23A_ne_C23B, exists_conj_pow_g₂"),
+    "M7": ("done", "Mathieu.centralizer_g₂, conj_of_order_23, mk_eq_C23A_or_C23B, C23B_eq_mk_inv, conj_g₂_iff_even, C23A_ne_C23B"),
+    "F1": ("done", "Mathieu.ncard_classVectors, ncard_real_classVectors, ncard_classVector, ncard_real_classVector, mk_eq_Cl_iff, tri_fiber, kappa_tri_iff; ncensus_eq, cen_eq (compiled)"),
+    "B4": ("done", "Mathieu.GL4.eq_top_of_orders, eq_L_of_orders, toPerm, range_toPerm, card_L (kernel only)"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
     "C2": ("done", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_eq_sup, "
                    "golay_stable, golay_lagrangian, PerfectCode.dot0_self"),
@@ -541,8 +558,7 @@ STATUS = {
     "B3": ("done", "Mathieu.resultB_lifts, card_lifts_Ni, lifts_generate_Ni, card_twoM23"),
     "A5": ("done", "Theta.Refines.shift_vanishes_iff, signSum_shift, sum_coset_eq_zero, "
                    "ker_domRestrict₂; Mathieu.exists_theta, theta_count_Ni"),
-    "B1": ("part", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, "
-                   "orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self (not yet: bases)"),
+    "B1": ("done", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self, basisH1par, basisWG, WG_eq_span"),
     "D2": ("done", "Mathieu.heptad_stabilizer_moves_duad, stabilizers_not_conj"),
     "D5": ("done", "Mathieu.Cen_eq, mem_Cen_iff, card_centralizer_g₁, cen_orbits_heptads, "
                    "cen_orbits_duads, cen_moves_duad"),

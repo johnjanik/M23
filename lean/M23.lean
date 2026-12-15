@@ -29,4 +29,14 @@ import M23.Census
 import M23.OrderEight
 import M23.TransitiveCheck
 import M23.Transitive
+import M23.Even
+import M23.FourTransitive
+import M23.Classes23
+import M23.AutSteiner
+import M23.Bases
+import M23.Kit.Count
+import M23.ClassCount
+import M23.ClassReps
+import M23.ClassVectors
+import M23.GL4
 import M23.Audit

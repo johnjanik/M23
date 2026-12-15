@@ -144,9 +144,9 @@ def word_program(gens, x):
     return prog
 
 
-def build():
-    P, trans, sgens = schreier_sims([G1, G2])
-    ngen = 3
+def build(gens=(G1, G2)):
+    P, trans, sgens = schreier_sims(list(gens))
+    ngen = 1 + len(gens)
 
     # strong generators, each with the first base point it moves
     strong = []
@@ -195,7 +195,7 @@ def gens_from(levels, i):
     return [g for lv in levels[i:] for g in lv["own"]]
 
 
-def check(levels):
+def check(levels, generators=(G1, G2)):
     """The tests that the Lean kernel repeats."""
     def sift(x, start):
         for lv in levels[start:]:
@@ -218,7 +218,7 @@ def check(levels):
                 if u is not None:
                     count += 1
                     assert sift(mul(s, u), i)
-    assert sift(G1, 0) and sift(G2, 0)
+    assert all(sift(g, 0) for g in generators)
     order = 1
     for lv in levels:
         order *= sum(u is not None for u in lv["tab"])

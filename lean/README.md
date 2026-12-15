@@ -20,16 +20,20 @@ dividing 253 is M23 (the paper quotes the list of maximal subgroups for it), and
 monodromy side of Result E and of
 Theorem 7.2 (real roots form a heptad; the real structure c₀; the oval graph with 2, 1, 1
 components; conjugation on H¹par(P0) and on the Golay Lagrangian, with the transvection of
-Result B (ii)) are formalized (second table below); the remaining parts of Results B to F
-are in progress. Two rows of the second table, marked "compiled", rest on one evaluation
-by compiled code; every other row is checked by the kernel alone.
+Result B (ii)), the class vectors (C, 23A, 23B) of Theorem E (iv) with their real classes,
+and the group lemma of Theorem 4.8 (ii) for GL₄(𝔽₂) are formalized (second table below); the
+remaining parts of Results B to F are in progress. The rows of the second table marked "compiled" rest on evaluations by compiled code
+(three in the whole project); every other row is checked by the kernel alone.
 
 | Statement of [J] | Lean | File |
 |---|---|---|
 | M23 = ⟨g1, g2⟩ with the printed generators, g1 g2 g3 = 1 | `Mathieu.M23`, `generators_as_printed`, `g₁_mul_g₂_mul_g₃` | `M23/Group.lean` |
 | \|M23\| = 10 200 960, with a decision procedure for membership | `card_M23`, `mem_M23_iff` | `M23/Group.lean` |
+| g1 is a product of eight transpositions and fixes seven points; g2 and g3 are 23-cycles; M23 lies in the alternating group | `cycleType_g₁`, `cycleType_g₂`, `cycleType_g₃`, `card_fixedPoints_g₁`, `M23_le_alternatingGroup` | `M23/Even.lean` |
+| M23 is 4-transitive on the 23 points | `fourTransitive`, `exists_mem_apply` | `M23/FourTransitive.lean` |
 | \|Ni^in(2A, 23A, 23B)\| = 7, represented by Table 1 (Section 2, Section 7) | `ncard_NiIn`, `NiIn_eq`, `table_as_printed` | `M23/Passport.lean` |
 | The classes 2A, 23A, 23B are distinct | `C2A_ne_C23A`, `C2A_ne_C23B`, `C23A_ne_C23B` | `M23/Passport.lean` |
+| Section 2: the centralizer of g2 in S23 is ⟨g2⟩; every element of order 23 of M23 is conjugate in M23 to g2 or to g3; 23B = 23A⁻¹; an element x of order 23 lies in the class of g2 exactly when the permutations of S23 that conjugate g2 to x are even | `centralizer_g₂`, `conj_of_order_23`, `mk_eq_C23A_or_C23B`, `C23B_eq_mk_inv`, `conj_g₂_iff_even`, `conj_g₃_iff_odd` | `M23/Classes23.lean` |
 | Proposition 3.1: real points are the fixed points of conjugation | `Nielsen.realPtEquiv` | `M23/RealPoints.lean` |
 | Corollary 3.2: parity | `Nielsen.card_realPt_modEq`, `Nielsen.nonempty_realPt_of_odd` | `M23/RealPoints.lean` |
 | Proposition 4.1: 42 classes, 7 braid orbits of 6, one class of each ordering per orbit | `proposition_4_1` | `M23/Achiral.lean` |
@@ -39,6 +43,7 @@ by compiled code; every other row is checked by the kernel alone.
 | Theorem 1.1: a real point, by parity | `theorem_1_1` (conditional, see below) | `M23/Achiral.lean` |
 | Theorem 1.2: degree 7, exactly three real embeddings | `card_complexPt`, `theorem_1_2` (conditional) | `M23/Achiral.lean` |
 | Lemma 7.1: N(M23) = M23 in S23; the centralizer is trivial | `normalizer_M23`, `centralizer_M23` | `M23/Normalizer.lean` |
+| Lemma 7.1: the automorphism group of the Steiner system S(4, 7, 23) is M23; a permutation of the 23 points that maps heptads to heptads lies in M23 | `AutS`, `AutS_eq`, `mem_M23_of_pres` | `M23/AutSteiner.lean` |
 
 All names are in the namespace `Mathieu` unless another namespace is written.
 
@@ -59,6 +64,7 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Proposition 4.5, linear algebra: quadratic refinements of a symplectic form over 𝔽₂ with a Lagrangian W; those vanishing on W form one coset of W and are even; the other cosets are half even, half odd, and correspond to the nonzero linear forms on W | `Theta.Refines.shift_vanishes_iff`, `signSum_shift`, `sum_coset_eq_zero`, `ker_domRestrict₂`, `surjective_domRestrict₂` | `M23/Theta.lean` |
 | Proposition 4.5 for M23 tuples; for the Nielsen class, 136 even and 120 odd refinements | `exists_theta`, `theta_vanishing`, `theta_parity`, `theta_coset`, `theta_linear_forms`, `theta_count_Ni` | `M23/ResultA.lean` |
 | Remark 4.6 and Result B, dimensions: for every triple of Ni(2A, 23A, 23B), dim H¹par(P0) = 8 and W is a Lagrangian of dimension 4 | `finrank_H1par_Ni`, `finrank_WG_Ni`, `orthogonal_WG_Ni`, `resultB_dimensions` | `M23/ResultA.lean` |
+| Result B, explicit bases: for the triple (g1, g2, g3) of Huang et al., eight listed cocycles whose classes are a basis of H¹par(P0); the first four have their primitives in the Golay code and their classes are a basis of W | `basisH1par`, `basisH1par_apply`, `basisWG`, `basisWG_coe`, `WG_eq_span` | `M23/Bases.lean` |
 | Corollary 4.4, first part: for any group, representation and tuple with product one, the lifts of the tuple to V ⋊ Γ with product one and entries conjugate to (gᵢ, 0) are the parabolic cocycles, and their classes under conjugation by V are in bijection with H¹par(V) | `Parabolic.Semi`, `mem_Zpar_iff_lift`, `lift_conj_iff`, `liftEquiv` | `M23/Lifts.lean` |
 | Corollary 4.4, second part, over 𝔽₂: if the tuple generates Γ, V is irreducible and H¹(Γ, V) = 0, a lift generates V ⋊ Γ exactly when its class is not zero | `Parabolic.closure_lift_eq_top`, `closure_lift_ne_top`, `generates_iff_ne_zero` | `M23/Lifts.lean` |
 | H¹(H, C₀) = 0 for a transitive group H preserving a perfect code C = C^⊥ ⊕ ⟨𝟙⟩, when the point stabilizer has no quotient of order 2 (Shapiro's lemma and coset leaders) | `PermModule.crossed_eq_coboundary`, `PerfectCode.mem_of_forall_sub_mem`, `PerfectCode.h1Vanishes` | `M23/PermModule.lean`, `M23/PerfectCode.lean` |
@@ -74,12 +80,16 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Table 1 (compiled): the number of elements of M23 of each of the twelve cycle types, 1, 3795, 56672, 318780, 680064, 850080, 1457280, 1275120, 1854720, 1457280, 1360128, 887040; no other cycle type occurs | `table1`, `card_cycleType`, `cycleType_mem_table1`, `census_eq` | `M23/Census.lean`, `M23/CensusCount.lean` |
 | Proposition 6.1 (compiled): every element of M23 maps as many duads to themselves as heptads, so the permutation characters on the 253 duads and on the 253 heptads are equal | `card_fixed_duads_eq_card_fixed_heptads` | `M23/Census.lean` |
 | Proposition 7.4, class 8A: if x ∈ M23 has order 8 and τ ∈ M23 satisfies τ² = 1, then τ x τ⁻¹ ≠ x⁻¹; so the class vector (8A, 23A, 23B) has no real structure | `not_inverted_of_orderOf_eq_eight`, `not_inverted_of_pow_eight` | `M23/OrderEight.lean` |
+| Centralizers (compiled): nine listed elements of M23 with the cycle types of 3A, 4A, 5A, 6A, 8A, 7A, 11A, 14A, 15A have centralizers of orders 180, 32, 15, 12, 8, 14, 11, 14, 15 in M23; for the first five, every element of M23 of that cycle type is conjugate to the listed one, so these five classes are determined by the cycle type | `rep`, `cycleType_rep`, `card_centralizer_rep`, `conj_rep_of_cycleType`, `mk_eq_Cl_iff`, `cen_eq` | `M23/ClassReps.lean`, `M23/ClassCount.lean`, `M23/ClassVectors.lean` |
+| Theorem E (iv) (compiled): for C = 3A, 4A, 5A, 6A, 8A the inner Nielsen class Ni^in(C, 23A, 23B) has 134, 660, 1422, 1632, 2272 elements | `Cl`, `ncard_classVector`, `ncard_classVectors`, `tri_fiber`, `ncensus_eq` | `M23/ClassVectors.lean`, `M23/ClassCount.lean` |
+| Proposition 7.4 (compiled): of these classes of triples, 16, 42, 32, 72, 0 are fixed by complex conjugation (real branch points) | `ncard_real_classVector`, `ncard_real_classVectors`, `kappa_tri_iff` | `M23/ClassVectors.lean` |
 | Section 3 ("the only maximal subgroups of order divisible by 23 are the groups 23:11"), without the list of maximal subgroups: the normalizer of ⟨g₂⟩ in M23 has order 253; g₂ and an element of order 23 outside ⟨g₂⟩ generate M23; a subgroup of M23 that is transitive on the 23 points and has an element whose order does not divide 253 is M23 | `Nrm`, `card_Nrm`, `closure_eq_M23_of_pow_23`, `eq_M23_of_conj_not_mem`, `eq_M23_of_transitive` | `M23/Transitive.lean` |
 | Section 7.2 (Result E (ii)): for each of the three real classes, a unique c₀ in Sym(23) with c₀ g₁ c₀⁻¹ = g₁⁻¹ and c₀ g₂ c₀⁻¹ = g₃⁻¹; it lies in M23, is an involution commuting with g₁, fixes 7 points, 3 of them in Fix(g₁) | `c₀`, `real_structure`, `c₀_unique`, `c₀_sq`, `c₀_comm`, `card_fix_c₀`, `card_fix_c₀_g₁` | `M23/Conjugation.lean` |
 | Theorem 7.2 (ii) (Result E (iii)): the graph on Fix(c₀) and Fix(c₀ g₁), glued at ∞ and at 0 by the rules of the paper, has 2 connected components for row 1 (the class of the triple of Huang et al.) and 1 for each of the rows 0 and 4; the same holds for both orientation conventions at ∞ | `ovalGraph`, `oval_infinity`, `card_ovals`, `card_ovals'`, `card_connectedComponent_induce` | `M23/Ovals.lean` |
 | Section 7.2: for a triple with a real structure x, the operator Φ(a₀, a₁, a₂) = (-g₀x⁻¹a₀, -g₁x⁻¹a₂, -g₂x⁻¹a₁) preserves parabolic cocycles and coboundaries, is natural in the module, and is an involution of H¹par when x² = 1 (any group, any representation) | `Parabolic.IsReal`, `conjT_dif`, `conjT_cob`, `rel_conjT`, `conjH`, `conjH_conjH`, `conjH_map`, `conjH_mem_range` | `M23/RealStructure.lean` |
 | Theorem 7.2 (iii): on H¹par(P0), conjugation is an involution preserving W_G; its fixed space has dimension 5, 4, 4 for the rows 1, 0, 4, and on W_G dimension 3, 2, 2 | `conjP`, `conjQ`, `conjP_conjP`, `conjP_mem_WG`, `finrank_fixed_conjP`, `finrank_fixed_conjQ`, `finrank_range_conj` | `M23/ConjCohomology.lean` |
 | Result B (ii): for row 1, conjugation acts on W_G as a transvection (Φ - 1 has rank one and square zero) | `conjQ_transvection` | `M23/ConjCohomology.lean` |
+| Theorem 4.8 (ii), group lemma: a subgroup of GL₄(𝔽₂) that contains an element of order 15 and an element of order 7 is the whole group | `GL4.eq_top_of_orders`, `GL4.eq_L_of_orders`, `GL4.toPerm`, `GL4.range_toPerm`, `GL4.card_L` | `M23/GL4.lean` |
 
 Result A is formalized as a statement about the monodromy tuple: H¹par(P0) is the parabolic
 cohomology of the tuple with coefficients in the even-weight vectors of 𝔽₂²³, with its cup
@@ -115,17 +125,20 @@ Everything else in the table is unconditional.
 
 ## What a reader has to trust
 
-* The Lean kernel and Mathlib. Every theorem in the tables, except the two rows marked
+* The Lean kernel and Mathlib. Every theorem in the tables, except the rows marked
   "compiled", depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`;
   `M23/Audit.lean` checks this during the build and fails if it changes. The finite checks
   behind these theorems are evaluated by the kernel itself (`decide +kernel`).
-* For the two rows marked "compiled" (Table 1 and Proposition 6.1), in addition, the Lean
-  compiler. They depend on one evaluation by compiled code, the theorem `census_eq` in
-  `M23/CensusCount.lean` (`native_decide`), which visits all 10 200 960 elements of M23.
-  The functions that are run are the sixty lines of `M23Native/Census.lean`; that they
-  compute the census is proved in `M23/Kit/Enum.lean` and `M23/Census.lean` and checked by
-  the kernel. The audit lists these theorems separately and checks that they depend on
-  this one evaluation and on nothing else.
+* For the rows marked "compiled" (Table 1, Proposition 6.1, the centralizers, Theorem E
+  (iv) and Proposition 7.4 for the five class vectors), in addition, the Lean compiler.
+  They depend on three evaluations by compiled code (`native_decide`), each of which
+  visits all 10 200 960 elements of M23: `census_eq` in `M23/CensusCount.lean`, and
+  `cen_eq`, `ncensus_eq` in `M23/ClassCount.lean`. The functions that are run are the
+  150 lines of `M23Native/Census.lean` and `M23Native/Classes.lean`; what they compute is
+  proved in `M23/Kit/Enum.lean`, `M23/Kit/Count.lean`, `M23/Census.lean` and
+  `M23/ClassVectors.lean` and checked by the kernel. The audit lists these theorems
+  separately and checks, for each, that it depends on the evaluations named there and on
+  nothing else.
 * No `sorry` and no added axiom anywhere.
 * The statements. The definitions a reader should compare with the paper are short:
   `Nielsen.Ni`, `Nielsen.NiIn`, `Nielsen.Triple.Q₁`, `Q₂`, `mirror`, `kappa`, `braidOrbit`
@@ -134,7 +147,9 @@ Everything else in the table is unconditional.
 The Python scripts in `gen/` only search for certificates (a stabilizer chain, conjugating
 elements, words, the list of conjugates of g1, combinations of code words, factorizations
 into elements of odd order, paths in the oval graph, cocycles and dual linear forms, orbit
-trees, one subgroup of order 23 from each orbit of the normalizer of ⟨g₂⟩). Lean
+trees, one subgroup of order 23 from each orbit of the normalizer of ⟨g₂⟩,
+representatives of conjugacy classes, words in a Singer cycle and an element of order 7
+that give a transvection). Lean
 checks every certificate, so a bug in
 the scripts can make the build fail but cannot make a false statement pass.
 
@@ -147,8 +162,9 @@ cd lean && lake exe cache get && lake build
 ```
 
 `lake exe cache get` downloads the compiled Mathlib (about 7 GB unpacked); `lake build`
-then checks this project in about three and a half minutes on four cores. The two longest
-steps run on one core each: the compiled census, and the kernel computation of
+then checks this project in about four minutes on four cores. The three longest
+steps run on one core each: the compiled census (about a minute), the two compiled counts
+of `M23/ClassCount.lean` (about 40 seconds), and the kernel computation of
 `M23/TransitiveCheck.lean` (about a minute and a half, with 5 GB of memory). The library `M23Native` is compiled to native
 code with the C compiler that ships with Lean, so no other tool is needed.
 
@@ -197,12 +213,23 @@ cd lean && python3 gen/emit.py
 | `M23/Centralizer.lean` | The centralizer of g₁: generators, orbits on heptads and duads; stabilizers of a heptad and of a duad. |
 | `M23Native/Census.lean` | The functions run as compiled code: sums over the products of the tables of a chain, cycle profiles, sets mapped to themselves. No imports; its library is compiled to native code. |
 | `M23/Kit/Enum.lean` | What the compiled sum computes (`sumProds_chain`): the sum of a weight over the elements of the group of a chain, each once; reading the counters of a census. |
-| `M23/CensusCount.lean` | Table 1 as data and the compiled count `census_eq`, the only `native_decide` of the project. |
+| `M23/CensusCount.lean` | Table 1 as data and the compiled count `census_eq`, one of the three `native_decide` of the project (the other two are in `M23/ClassCount.lean`). |
 | `M23/Census.lean` | The census: cycle types (Table 1) and Proposition 6.1. |
 | `M23/OrderEight.lean` | Proposition 7.4 for the class 8A: no involution inverts an element of order 8. |
 | `M23/TransitiveCheck.lean` | Labels of the subgroups of order 23 and the kernel computation of the 163 orbits of the normalizer of ⟨g₂⟩ on them. |
 | `M23/Transitive.lean` | The normalizer of ⟨g₂⟩ has order 253; transitive subgroups of M23. |
-| `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use the compiled census. |
+| `M23/Even.lean` | Cycle types of the generators; M23 lies in the alternating group. |
+| `M23/FourTransitive.lean` | M23 is 4-transitive; the table entries of the first six levels of the chain. |
+| `M23/Classes23.lean` | The two classes of elements of order 23 and the parity criterion. |
+| `M23/AutSteiner.lean` | The automorphism group of the Steiner system is M23. |
+| `M23/Bases.lean` | Explicit bases of H¹par(P0) and of W for the triple of Huang et al. |
+| `M23Native/Classes.lean` | The functions run as compiled code for Nielsen classes and centralizers: inverse of a permutation, the count by the cycle type of x h y h⁻¹ with a test for real structures, the count of commuting elements. |
+| `M23/Kit/Count.lean` | What these compiled functions compute; a set mapped to a set with fibers of equal size; reading a sum of flags. |
+| `M23/ClassCount.lean` | The two compiled counts `ncensus_eq` (elements h by the cycle type of g₂ h g₃ h⁻¹) and `cen_eq` (centralizer orders of eleven elements). |
+| `M23/ClassReps.lean` | Representatives of nine classes, their centralizer orders, and conjugacy by cycle type for 3A, 4A, 5A, 6A, 8A. |
+| `M23/ClassVectors.lean` | Theorem E (iv) and Proposition 7.4: sizes and real classes of Ni^in(C, 23A, 23B) for C = 3A, 4A, 5A, 6A, 8A. |
+| `M23/GL4.lean` | GL₄(𝔽₂) as a group of permutations of the 16 vectors, of order 20160, and the lemma of Theorem 4.8 (ii): orders 15 and 7 generate it. |
+| `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use a compiled evaluation. |
 | `gen/` | Certificate search (Python 3, no dependencies). |
 | `blueprint/` | The plan: `BLUEPRINT.md` and the script that generates it. |
 
@@ -283,6 +310,26 @@ The statement on elements of order 8 needs no compiled code: by Sylow's theorem 
 element is conjugate to one of 16 elements of the subgroup of order 128 of `M23/Sylow.lean`,
 and the kernel checks these against the 3795 involutions.
 
+## How the class vectors (C, 23A, 23B) are counted
+
+Every class of triples in Ni^in(C, 23A, 23B) has a representative ((g₂ c)⁻¹, g₂, c) with
+c = h g₃ h⁻¹, h ∈ M23. Two elements h, h' give the same class exactly when h' = z h w with
+z ∈ ⟨g₂⟩ and w ∈ ⟨g₃⟩ (these are the centralizers), and the 529 products are distinct
+(`tri_fiber`). A triple of this shape generates M23 as soon as g₂ c has the cycle type of
+C: the group is transitive and contains an element whose order does not divide 253
+(`eq_M23_of_transitive`). Therefore 529 · |Ni^in(C, 23A, 23B)| is the number of h ∈ M23
+for which g₂ h g₃ h⁻¹ has the cycle type of C, and the compiled count `ncensus_eq`
+delivers this number for the five classes in one pass.
+
+That the cycle type determines the class is proved by counting: the compiled count
+`cen_eq` gives the order of the centralizer of a representative, so its class has
+|M23| / |C(x)| elements, which is the number of elements of that cycle type in Table 1.
+
+The class of the triple of h is fixed by complex conjugation exactly when some τ ∈ M23
+satisfies τ p τ⁻¹ = p⁻¹ and τ g₂⁻¹ τ⁻¹ = c, where p = g₂ c. The second condition leaves 23
+candidates τ = h u g₂ⁱ, where u is a fixed element with u g₂⁻¹ u⁻¹ = g₃
+(`kappa_tri_iff`); the compiled count tests them for every h.
+
 ## How the lifts to 2¹¹:M23 are handled
 
 The group 2¹¹:M23 is the semidirect product of G₀ and M23, built directly as pairs
@@ -316,6 +363,14 @@ coboundary. No character table and no cohomology of M22 from the literature is u
   them generating 2¹¹:M23, holds for every triple of Ni(2A, 23A, 23B), not only for the
   triple of Huang et al. (`card_lifts_Ni`, `lifts_generate_Ni`). The irreducibility of G₀
   that it uses holds already for the cyclic group generated by a 23-cycle.
+* **Theorem 4.8 (ii) without the ATLAS.** The paper quotes the maximal subgroups of A₈ for
+  the fact that elements of orders 15 and 7 generate GL₄(𝔽₂). The formal proof
+  (`GL4.eq_top_of_orders`) conjugates the element of order 15 to a generator of a fixed
+  Singer group (Sylow's theorem for the prime 5, and a check that the centralizer of an
+  element of order 5 of the Singer group is the Singer group). By Sylow's theorem for the
+  prime 7 it is then enough to treat the 384 elements y of order 7 that fix the first
+  basis vector, and for each of them a listed word in the Singer cycle and y is a
+  transvection. The kernel checks all of it; no compiled code is used.
 * **Result A needs transitivity only.** The formal statement asks that the tuple generate
   a transitive subgroup of M23, which is the connectedness of the cover; no element of
   order 23 is used, in contrast with the proof of Theorem 4.1 (b) in the paper.

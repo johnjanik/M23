@@ -158,6 +158,63 @@ def emit_transitive():
     transitive.emit(OUT, HEADER)
 
 
+def emit_classes23():
+    import classes23
+    classes23.emit(OUT, HEADER)
+
+
+def emit_autsteiner():
+    import autsteiner
+    autsteiner.emit(OUT, HEADER)
+
+
+def emit_bases():
+    import bases
+    bases.emit(OUT, HEADER)
+
+
+def emit_classreps():
+    import classreps
+    classreps.emit(OUT, HEADER)
+
+
+
+def emit_gl4():
+    import gl4
+    gprog, levels = gl4.build_chain()
+    s3, dl, cert = gl4.build()
+    out = [HEADER, "import M23.Kit.Code", "", "namespace M23.Data", "open M23.Kit", ""]
+    out.append("/-- The code of the Singer cycle `S` of `GL₄(𝔽₂)` on the 16 vectors. -/")
+    out.append(f"def cS : Nat := {code(gl4.S)}\n")
+    out.append("/-- The code of its inverse. -/")
+    out.append(f"def cSinv : Nat := {code(inv(gl4.S))}\n")
+    out.append("/-- The code of the transvection `T` (an involution). -/")
+    out.append(f"def cT : Nat := {code(gl4.T)}\n")
+    out.append("/-- The code of `S ^ 3`. -/")
+    out.append(f"def cS3 : Nat := {code(s3)}\n")
+    out.append("/-- The program that writes each strong generator as a product of `S`, `T`\n"
+               "and their inverses.  Entry 0 is the identity, entry 1 is `S`, entry 2 is `T`. -/")
+    out.append(f"def chainLProgram : List Instr :=\n  {instrs(gprog)}\n")
+    out.append("/-- A stabilizer chain for `⟨S, T⟩` with base `1, 2, 4, 8`. -/")
+    out.append("def chainL : List Level := [")
+    rows = []
+    for lv in levels:
+        own = "[" + ", ".join(pair(g) for g in lv["own"]) + "]"
+        tab = "[" + ",\n      ".join("none" if u is None else "some " + pair(u) for u in lv["tab"]) + "]"
+        rows.append(f"  {{ b := {lv['b']}\n    own := {own}\n    prog := {instrs(lv['prog'])}\n    tab :=\n     {tab} }}")
+    out.append(",\n".join(rows) + "]\n")
+    out.append("/-- For a nonzero vector `v`, an exponent `i` with `S ^ i v = e₀`. -/")
+    out.append(f"def dlS : List Nat := {dl}\n")
+    out.append("/-- The elements of order 7 that fix `e₀`, each with exponents `e₀, e₁, …` such that\n"
+               "`S ^ e₀ * r ^ e₁ * S ^ e₂ * ⋯ = T`. -/")
+    out.append("def cert7 : List (Nat × List Nat) :=\n  ["
+               + ",\n   ".join(f"({code(r)}, {w})" for r, w in cert) + "]\n")
+    out.append("/-- One of these elements of order 7, with its inverse. -/")
+    out.append(f"def r7 : Pair := {pair(cert[0][0])}\n")
+    out.append("end M23.Data")
+    open(os.path.join(OUT, "GL4.lean"), "w").write("\n".join(out) + "\n")
+    print("gl4: order 7 elements", len(cert))
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     emit_gens()
@@ -171,3 +228,8 @@ if __name__ == "__main__":
     emit_conj()
     emit_centralizer()
     emit_transitive()
+    emit_classes23()
+    emit_autsteiner()
+    emit_bases()
+    emit_classreps()
+    emit_gl4()
