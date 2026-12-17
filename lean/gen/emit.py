@@ -178,6 +178,11 @@ def emit_classreps():
     classreps.emit(OUT, HEADER)
 
 
+def emit_classvec():
+    import classvec
+    classvec.emit(OUT)
+
+
 
 def emit_gl4():
     import gl4
@@ -232,6 +237,7 @@ if __name__ == "__main__":
     emit_autsteiner()
     emit_bases()
     emit_classreps()
+    emit_classvec()
     emit_gl4()
     import cyclic
     cyclic.emit()

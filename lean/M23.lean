@@ -49,4 +49,9 @@ import M23.Molien
 import M23.Tschirnhaus
 import M23.DuadHeptadFields
 import M23.Labelling
+import M23.ClassVecTheory
+import M23.ClassVecSearch
+import M23.ClassVecCount
+import M23.ClassVecCountR
+import M23.ClassVectorsAll
 import M23.Audit

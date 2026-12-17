@@ -537,6 +537,10 @@ STATUS = {
                    "closure_eq_M23_of_pow_23, Nrm, card_Nrm"),
     "M7": ("done", "Mathieu.centralizer_g₂, conj_of_order_23, mk_eq_C23A_or_C23B, C23B_eq_mk_inv, conj_g₂_iff_even, C23A_ne_C23B"),
     "F1": ("done", "Mathieu.ncard_classVectors, ncard_real_classVectors, ncard_classVector, ncard_real_classVector, mk_eq_Cl_iff, tri_fiber, kappa_tri_iff; ncensus_eq, cen_eq (compiled)"),
+    "F3": ("done", "Mathieu.rationalPassports_spec, pairPassports_spec, passports_census, "
+                   "Nielsen.rhoCls_cls_iff, Mathieu.ncard_search, triV_mem_Ni_iff, kappa_triV_iff, "
+                   "rho_triV_iff, mk_eq_C2A_iff; vcensus_eq, vcensus_eq_r, cen_eq, census_eq "
+                   "(compiled)"),
     "B4": ("done", "Mathieu.GL4.eq_top_of_orders, eq_L_of_orders, toPerm, range_toPerm, card_L (kernel only)"),
     "C1": ("done", "PermModule.P0, Mathieu.golay, golay₀"),
     "C2": ("done", "Mathieu.finrank_golay, finrank_golay₀, golay_orth, golay_eq_sup, "

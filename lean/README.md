@@ -21,9 +21,10 @@ monodromy side of Result E and of
 Theorem 7.2 (real roots form a heptad; the real structure c₀; the oval graph with 2, 1, 1
 components; conjugation on H¹par(P0) and on the Golay Lagrangian, with the transvection of
 Result B (ii)), the class vectors (C, 23A, 23B) of Theorem E (iv) with their real classes,
+the sizes and real classes of all 57 rational three-point class vectors of Section 7 (Result F),
 and the group lemma of Theorem 4.8 (ii) for GL₄(𝔽₂) are formalized (second table below); the
 remaining parts of Results B to F are in progress. The rows of the second table marked "compiled" rest on evaluations by compiled code
-(three in the whole project); every other row is checked by the kernel alone.
+(five in the whole project); every other row is checked by the kernel alone.
 
 | Statement of [J] | Lean | File |
 |---|---|---|
@@ -93,6 +94,7 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Centralizers (compiled): nine listed elements of M23 with the cycle types of 3A, 4A, 5A, 6A, 8A, 7A, 11A, 14A, 15A have centralizers of orders 180, 32, 15, 12, 8, 14, 11, 14, 15 in M23; for the first five, every element of M23 of that cycle type is conjugate to the listed one, so these five classes are determined by the cycle type | `rep`, `cycleType_rep`, `card_centralizer_rep`, `conj_rep_of_cycleType`, `mk_eq_Cl_iff`, `cen_eq` | `M23/ClassReps.lean`, `M23/ClassCount.lean`, `M23/ClassVectors.lean` |
 | Theorem E (iv) (compiled): for C = 3A, 4A, 5A, 6A, 8A the inner Nielsen class Ni^in(C, 23A, 23B) has 134, 660, 1422, 1632, 2272 elements | `Cl`, `ncard_classVector`, `ncard_classVectors`, `tri_fiber`, `ncensus_eq` | `M23/ClassVectors.lean`, `M23/ClassCount.lean` |
 | Proposition 7.4 (compiled): of these classes of triples, 16, 42, 32, 72, 0 are fixed by complex conjugation (real branch points) | `ncard_real_classVector`, `ncard_real_classVectors`, `kappa_tri_iff` | `M23/ClassVectors.lean` |
+| Section 7, Result F (compiled): for each of the 57 rational three-point class vectors of `data/m23_three_point_nielsen.json`, the 27 of three rational classes at real branch points and the 30 of the form (C, X, X⁻¹) with X, X⁻¹ at complex conjugate points, the number of inner classes of generating triples with product one and the number fixed by complex conjugation; (2A, 7A, 7B) has no generating triple, (2A, 14A, 14B) has 17 classes, 3 of them real; 22 class vectors have covers but no real one and 34 have real covers. For three real branch points conjugation acts by (a, b, c) ↦ (a⁻¹, b⁻¹, b c⁻¹ b⁻¹), and a class is fixed exactly when some element inverts a and b; the class 2A is determined by its cycle type | `rationalPassports`, `pairPassports`, `rationalPassports_spec`, `pairPassports_spec`, `passports_census`, `ncard_2A_7A_7B`, `ncard_2A_14A_14B`, `Nielsen.rhoCls`, `Nielsen.rhoCls_cls_iff`, `ncard_search`, `triV_mem_Ni_iff`, `mk_eq_C2A_iff`, `vcensus_eq`, `vcensus_eq_r` | `M23/ClassVectorsAll.lean`, `M23/ClassVecSearch.lean`, `M23/ClassVecTheory.lean`, `M23/ClassVecCount.lean`, `M23/ClassVecCountR.lean` |
 | Section 3 ("the only maximal subgroups of order divisible by 23 are the groups 23:11"), without the list of maximal subgroups: the normalizer of ⟨g₂⟩ in M23 has order 253; g₂ and an element of order 23 outside ⟨g₂⟩ generate M23; a subgroup of M23 that is transitive on the 23 points and has an element whose order does not divide 253 is M23 | `Nrm`, `card_Nrm`, `closure_eq_M23_of_pow_23`, `eq_M23_of_conj_not_mem`, `eq_M23_of_transitive` | `M23/Transitive.lean` |
 | Section 7.2 (Result E (ii)): for each of the three real classes, a unique c₀ in Sym(23) with c₀ g₁ c₀⁻¹ = g₁⁻¹ and c₀ g₂ c₀⁻¹ = g₃⁻¹; it lies in M23, is an involution commuting with g₁, fixes 7 points, 3 of them in Fix(g₁) | `c₀`, `real_structure`, `c₀_unique`, `c₀_sq`, `c₀_comm`, `card_fix_c₀`, `card_fix_c₀_g₁` | `M23/Conjugation.lean` |
 | Theorem 7.2 (ii) (Result E (iii)): the graph on Fix(c₀) and Fix(c₀ g₁), glued at ∞ and at 0 by the rules of the paper, has 2 connected components for row 1 (the class of the triple of Huang et al.) and 1 for each of the rows 0 and 4; the same holds for both orientation conventions at ∞ | `ovalGraph`, `oval_infinity`, `card_ovals`, `card_ovals'`, `card_connectedComponent_induce` | `M23/Ovals.lean` |
@@ -142,19 +144,24 @@ Everything else in the table is unconditional.
   `M23/Audit.lean` checks this during the build and fails if it changes. The finite checks
   behind these theorems are evaluated by the kernel itself (`decide +kernel`).
 * For the rows marked "compiled" (Table 1, Proposition 6.1, the centralizers, Theorem E
-  (iv) and Proposition 7.4 for the five class vectors), in addition, the Lean compiler.
-  They depend on three evaluations by compiled code (`native_decide`), each of which
-  visits all 10 200 960 elements of M23: `census_eq` in `M23/CensusCount.lean`, and
-  `cen_eq`, `ncensus_eq` in `M23/ClassCount.lean`. The functions that are run are the
-  150 lines of `M23Native/Census.lean` and `M23Native/Classes.lean`; what they compute is
-  proved in `M23/Kit/Enum.lean`, `M23/Kit/Count.lean`, `M23/Census.lean` and
-  `M23/ClassVectors.lean` and checked by the kernel. The audit lists these theorems
+  (iv) and Proposition 7.4 for the five class vectors, Table 7, Corollary 6.2 in part, the
+  57 class vectors of Result F), in addition, the Lean compiler.
+  They depend on five evaluations by compiled code (`native_decide`), each of which
+  visits all 10 200 960 elements of M23: `census_eq` in `M23/CensusCount.lean`,
+  `cen_eq`, `ncensus_eq` in `M23/ClassCount.lean`, and `vcensus_eq`, `vcensus_eq_r` in
+  `M23/ClassVecCount.lean` and `M23/ClassVecCountR.lean` (these two visit M23 once for
+  each of fourteen pairs of entries). The functions that are run are the 220 lines of
+  `M23Native/Census.lean`, `M23Native/Classes.lean` and `M23Native/ClassVec.lean`; what
+  they compute is proved in `M23/Kit/Enum.lean`, `M23/Kit/Count.lean`,
+  `M23/Kit/Orbit.lean`, `M23/Census.lean`, `M23/ClassVectors.lean` and
+  `M23/ClassVecSearch.lean` and checked by the kernel. The audit lists these theorems
   separately and checks, for each, that it depends on the evaluations named there and on
   nothing else.
 * No `sorry` and no added axiom anywhere.
 * The statements. The definitions a reader should compare with the paper are short:
   `Nielsen.Ni`, `Nielsen.NiIn`, `Nielsen.Triple.Q₁`, `Q₂`, `mirror`, `kappa`, `braidOrbit`
-  in `M23/Nielsen.lean`, and `Mathieu.M23`, `T`, `C2A`, `C23A`, `C23B`.
+  in `M23/Nielsen.lean`, `Nielsen.Triple.rho` (complex conjugation for three real branch
+  points) in `M23/ClassVecSearch.lean`, and `Mathieu.M23`, `T`, `C2A`, `C23A`, `C23B`.
 
 The Python scripts in `gen/` only search for certificates (a stabilizer chain, conjugating
 elements, words, the list of conjugates of g1, combinations of code words, factorizations
@@ -174,10 +181,12 @@ cd lean && lake exe cache get && lake build
 ```
 
 `lake exe cache get` downloads the compiled Mathlib (about 7 GB unpacked); `lake build`
-then checks this project in about four minutes on four cores. The three longest
-steps run on one core each: the compiled census (about a minute), the two compiled counts
-of `M23/ClassCount.lean` (about 40 seconds), and the kernel computation of
-`M23/TransitiveCheck.lean` (about a minute and a half, with 5 GB of memory). The library `M23Native` is compiled to native
+then checks this project in about eight minutes on four cores. The longest steps run on
+one core each: the two compiled counts of Result F in `M23/ClassVecCount.lean` and
+`M23/ClassVecCountR.lean` (about five minutes each; they run in parallel), the compiled
+census (about a minute), the two compiled counts of `M23/ClassCount.lean` (about 40
+seconds), and the kernel computation of `M23/TransitiveCheck.lean` (about a minute and a
+half, with 5 GB of memory). The library `M23Native` is compiled to native
 code with the C compiler that ships with Lean, so no other tool is needed.
 
 To regenerate the data files in `M23/Data/` (they are committed, so this is optional):
@@ -234,7 +243,7 @@ cd lean && python3 gen/emit.py
 | `M23/Centralizer.lean` | The centralizer of g₁: generators, orbits on heptads and duads; stabilizers of a heptad and of a duad. |
 | `M23Native/Census.lean` | The functions run as compiled code: sums over the products of the tables of a chain, cycle profiles, sets mapped to themselves. No imports; its library is compiled to native code. |
 | `M23/Kit/Enum.lean` | What the compiled sum computes (`sumProds_chain`): the sum of a weight over the elements of the group of a chain, each once; reading the counters of a census. |
-| `M23/CensusCount.lean` | Table 1 as data and the compiled count `census_eq`, one of the three `native_decide` of the project (the other two are in `M23/ClassCount.lean`). |
+| `M23/CensusCount.lean` | Table 1 as data and the compiled count `census_eq`, one of the five `native_decide` of the project (the others are in `M23/ClassCount.lean`, `M23/ClassVecCount.lean` and `M23/ClassVecCountR.lean`). |
 | `M23/Census.lean` | The census: cycle types (Table 1) and Proposition 6.1. |
 | `M23/OrderEight.lean` | Proposition 7.4 for the class 8A: no involution inverts an element of order 8. |
 | `M23/TransitiveCheck.lean` | Labels of the subgroups of order 23 and the kernel computation of the 163 orbits of the normalizer of ⟨g₂⟩ on them. |
@@ -249,6 +258,12 @@ cd lean && python3 gen/emit.py
 | `M23/ClassCount.lean` | The two compiled counts `ncensus_eq` (elements h by the cycle type of g₂ h g₃ h⁻¹) and `cen_eq` (centralizer orders of eleven elements). |
 | `M23/ClassReps.lean` | Representatives of nine classes, their centralizer orders, and conjugacy by cycle type for 3A, 4A, 5A, 6A, 8A. |
 | `M23/ClassVectors.lean` | Theorem E (iv) and Proposition 7.4: sizes and real classes of Ni^in(C, 23A, 23B) for C = 3A, 4A, 5A, 6A, 8A. |
+| `M23Native/ClassVec.lean` | The functions run as compiled code for Result F: the orbit closure that tests transitivity, and the count by cycle type, transitivity and real structure, with a count of fixed points first. |
+| `M23/Kit/Orbit.lean` | What the compiled orbit closure computes: `trans2` holds exactly when two permutations generate a transitive group. |
+| `M23/ClassVecTheory.lean` | For any two entries y, z: every class of Ni(C₁, [y], [z]) is the class of ((y c)⁻¹, y, c), c = h z h⁻¹, for exactly \|C(y)\| \|C(z)\| elements h; membership by cycle type and transitivity. |
+| `M23/ClassVecSearch.lean` | The fourteen searches of Result F: entries, centralizers, the class 2A by cycle type, complex conjugation for three real branch points, the real tests, the buckets of the compiled count. |
+| `M23/ClassVecCount.lean`, `M23/ClassVecCountR.lean` | The compiled counts `vcensus_eq` (the five conjugate-pair searches) and `vcensus_eq_r` (the nine rational searches); the two files build in parallel. |
+| `M23/ClassVectorsAll.lean` | Result F: sizes and real classes of the 57 rational three-point class vectors. |
 | `M23/GL4.lean` | GL₄(𝔽₂) as a group of permutations of the 16 vectors, of order 20160, and the lemma of Theorem 4.8 (ii): orders 15 and 7 generate it. |
 | `M23/Symplectic.lean` | The stabilizer P of a Lagrangian in Sp₈(𝔽₂), its order, and the group step of Theorem 2 of the four-qubit note. |
 | `M23/Audit.lean` | Axiom audit, in two parts: kernel-checked theorems, and theorems that use a compiled evaluation. |
@@ -351,6 +366,34 @@ The class of the triple of h is fixed by complex conjugation exactly when some �
 satisfies τ p τ⁻¹ = p⁻¹ and τ g₂⁻¹ τ⁻¹ = c, where p = g₂ c. The second condition leaves 23
 candidates τ = h u g₂ⁱ, where u is a fixed element with u g₂⁻¹ u⁻¹ = g₃
 (`kappa_tri_iff`); the compiled count tests them for every h.
+
+## How the 57 class vectors are counted
+
+The method of the previous section works for any two entries. For each of fourteen pairs
+(y, z), with y a representative of X and z = y⁻¹ for the five pairs of irrational classes,
+and y, z representatives of C₂, C₃ for nine pairs of rational classes, every class of
+Ni^in(C₁, [y], [z]) is the class of ((y c)⁻¹, y, c) with c = h z h⁻¹ for exactly
+|C(y)| |C(z)| elements h (`ncard_search`; the products a h w with a ∈ C(y), w ∈ C(z) are
+distinct because the centralizer of M23 is trivial). The triple of h lies in the Nielsen
+class of C₁ exactly when y c has the cycle type of C₁ and ⟨y, c⟩ is transitive
+(`triV_mem_Ni_iff`); the class 2A is determined by its cycle type because all involutions
+are conjugate. The compiled count tests transitivity by closing the orbit of the point 0
+under y and c, as a 23-bit mask (`trans2_iff`).
+
+Complex conjugation acts by `kappa` for the conjugate pairs and, for three real branch
+points with the base point between the first two, by (a, b, c) ↦ (a⁻¹, b⁻¹, b c⁻¹ b⁻¹); a
+class with product one is fixed by the second exactly when some element inverts a and b
+(`rhoCls_cls_iff`). In both cases the conjugating elements lie in a coset of C(y): h w for
+the conjugate pairs, u w with u y u⁻¹ = y⁻¹ for the rational vectors, w ∈ C(y)
+(`kappa_triV_iff`, `rho_triV_iff`). The search script lists C(y); the kernel checks that the
+listed elements lie in M23 and commute with y, and `cen_eq` gives their number, so the list
+is complete (`mem_cen_iff`). The compiled counts sort the elements h by the class of y c,
+by transitivity and by the real test; they first count the fixed points of y c (the points
+h j with y (h (z j)) = h j, without inverting h) and skip h when no class C₁ has that many.
+
+The names 7A and 7B (and 11A, …, 15B) are fixed by representatives: 7A is the class of the
+listed element `rep 5` of order 7, 7B the class of its inverse. The sizes and real counts
+do not depend on this choice.
 
 ## How the lifts to 2¹¹:M23 are handled
 
