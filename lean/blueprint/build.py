@@ -562,6 +562,9 @@ STATUS = {
     "S6": ("done", "Mathieu.finrank_invariants, card_orbits_mul, fixCnt_blockRep, natCard_orbits, "
                    "finrank_invariants_table (with census_eq)"),
     "S8": ("done", "Mathieu.ActsThroughM23, IsCovariant, natDegree_minpoly, exists_unique_tschirnhaus"),
+    "S9": ("part", "for any automorphism acting by an element of order 23: Mathieu.labelling_criterion, "
+                   "labelling_criterion_int, labelling_of_order_23; Frobenius elements (Dedekind) "
+                   "not formalized"),
     "D4": ("part", "degree 253, not isomorphic, equal permutation characters: Mathieu.finrank_duadField, "
                    "finrank_heptadField, duadField_not_equiv_heptadField, "
                    "ncard_fixed_conj_duad_eq_heptad; equal zeta functions need D3"),

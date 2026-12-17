@@ -45,6 +45,7 @@ import M23.HeptadSums
 import M23.Molien
 import M23.Tschirnhaus
 import M23.DuadHeptadFields
+import M23.Labelling
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
@@ -1025,6 +1026,22 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.duadField_not_equiv_heptadField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.duadField_not_equiv_heptadField
+
+/-- info: 'Mathieu.exists_shift_labelling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_shift_labelling
+
+/-- info: 'Mathieu.labelling_criterion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.labelling_criterion
+
+/-- info: 'Mathieu.labelling_criterion_int' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.labelling_criterion_int
+
+/-- info: 'Mathieu.labelling_of_order_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.labelling_of_order_23
 
 /-! ### Theorems that use compiled evaluations -/
 
