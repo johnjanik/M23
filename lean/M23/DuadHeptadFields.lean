@@ -16,7 +16,8 @@ roots of an `M₂₃`-polynomial in its splitting field.  For a duad `d` and a h
   equal, which is Gassmann equivalence (Proposition 6.1, which uses the compiled census).
 
 The other part of Corollary 6.2, that the two fields have the same Dedekind zeta function,
-follows from these by Gassmann's criterion (Perlis's theorem), which is not formalized.
+follows from these by Gassmann's criterion (Perlis's theorem): it is
+`dedekindZeta_duadField_eq_heptadField` in `M23.DuadHeptadZeta`.
 -/
 import M23.Tschirnhaus
 import M23.Census

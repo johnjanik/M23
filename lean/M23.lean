@@ -54,4 +54,9 @@ import M23.ClassVecSearch
 import M23.ClassVecCount
 import M23.ClassVecCountR
 import M23.ClassVectorsAll
+import M23.PerlisGroup
+import M23.PerlisPrimes
+import M23.PerlisZeta
+import M23.DuadHeptadZeta
+import M23.Frobenius
 import M23.Audit
