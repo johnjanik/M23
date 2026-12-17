@@ -44,4 +44,5 @@ import M23.ClassReps
 import M23.ClassVectors
 import M23.GL4
 import M23.Symplectic
+import M23.HeptadSums
 import M23.Audit

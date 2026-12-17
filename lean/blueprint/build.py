@@ -397,8 +397,8 @@ node("S6", "N", 4, "Molien table",
 node("S7", "P", 4, "Heptad sums are distinct",
      "If the Galois group of f acts on the roots through M23, in characteristic "
      "0, the 253 heptad sums are pairwise distinct, and so are the 253 duad "
-     "sums.", "Irreducibility of the augmentation module of a 2-transitive group "
-     "(to be proved; not in Mathlib).", "GM Lemma 5.4", ["M3"])
+     "sums.", "Irreducibility of the augmentation module of a 2-transitive group, "
+     "proved by averaging over M23.", "GM Lemma 5.4", ["M3"])
 node("S8", "P", 4, "Covariants are Tschirnhaus maps",
      "For an M23-covariant D and an M23-polynomial f there is a unique P of "
      "degree at most 22 with D_i(roots) = P(root_i) for all i.",
@@ -557,6 +557,8 @@ STATUS = {
                    "rename_J7_iff"),
     "S2": ("done", "Mathieu.IsPlus, IsMinus, isPlus_or_isMinus, not_isPlus_and_isMinus, "
                    "map_labelling_eq, sign_pow, isPlus_pow_iff, isMinus_g₂, isPlus_g₃"),
+    "S7": ("done", "Mathieu.RealizesM23, sum_smul_eq, relation_eq_zero, heptad_sums_ne, "
+                   "duad_sums_ne, heptad_sums_ne_of_gal, duad_sums_ne_of_gal"),
     "C8": ("done", "Mathieu.repG_h1, stabilizer_odd; PerfectCode.h1Vanishes, "
                    "PermModule.crossed_eq_coboundary; M23.Kit.chain_stab"),
     "PC1": ("done", "Parabolic.Zpar, Bpar, H1par"),

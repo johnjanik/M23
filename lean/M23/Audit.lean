@@ -41,6 +41,7 @@ import M23.Bases
 import M23.ClassVectors
 import M23.GL4
 import M23.Symplectic
+import M23.HeptadSums
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
@@ -953,6 +954,30 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.Sp.closure_g_h' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.Sp.closure_g_h
+
+/-- info: 'Mathieu.sum_smul_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.sum_smul_eq
+
+/-- info: 'Mathieu.relation_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.relation_eq_zero
+
+/-- info: 'Mathieu.heptad_sums_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_sums_ne
+
+/-- info: 'Mathieu.duad_sums_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.duad_sums_ne
+
+/-- info: 'Mathieu.heptad_sums_ne_of_gal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_sums_ne_of_gal
+
+/-- info: 'Mathieu.duad_sums_ne_of_gal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.duad_sums_ne_of_gal
 
 /-! ### Theorems that use compiled evaluations -/
 
