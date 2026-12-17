@@ -95,6 +95,9 @@ All names are in the namespace `Mathieu` unless another namespace is written.
 | Theorem 7.2 (iii): on H¹par(P0), conjugation is an involution preserving W_G; its fixed space has dimension 5, 4, 4 for the rows 1, 0, 4, and on W_G dimension 3, 2, 2 | `conjP`, `conjQ`, `conjP_conjP`, `conjP_mem_WG`, `finrank_fixed_conjP`, `finrank_fixed_conjQ`, `finrank_range_conj` | `M23/ConjCohomology.lean` |
 | Result B (ii): for row 1, conjugation acts on W_G as a transvection (Φ - 1 has rank one and square zero) | `conjQ_transvection` | `M23/ConjCohomology.lean` |
 | Theorem 4.8 (ii), group lemma: a subgroup of GL₄(𝔽₂) that contains an element of order 15 and an element of order 7 is the whole group | `GL4.eq_top_of_orders`, `GL4.eq_L_of_orders`, `GL4.toPerm`, `GL4.range_toPerm`, `GL4.card_L` | `M23/GL4.lean` |
+| `M23/Symplectic.lean` | The stabilizer P of a Lagrangian in Sp₈(𝔽₂), its order, and the group step of Theorem 2 of the four-qubit note. |
+
+Beyond [GM], `M23/Symplectic.lean` proves the group step of Theorem 2 of the four-qubit Clifford note (*Two Frobenius Generators for the Mod-2 Galois Image of the Mathieu M23 Cover*). On 𝔽₂⁸ = 𝔽₂⁴ ⊕ 𝔽₂⁴ with the form ω((x, z), (x', z')) = x · z' + z · x', the stabilizer P of the Lagrangian W = 𝔽₂⁴ ⊕ 0 in Sp₈(𝔽₂) consists of the matrices D(A) R(S) with A ∈ GL₄(𝔽₂) and S symmetric, and has 20 643 840 elements (`eq_D_mul_R`, `card_P`). Two elements of P that act on W with orders 15 and 7, the second with seventh power R(w wᵀ) for some w ≠ 0, generate P (`closure_eq_P`, from `GL4.eq_top_of_orders`); in particular g = D(A) and h = D(B) R(E₁₁) of the note generate P (`closure_g_h`). The arithmetic inputs that give these hypotheses (point counts, good reduction, the Jordan block at 17) are not formalized.
 
 Result A is formalized as a statement about the monodromy tuple: H¹par(P0) is the parabolic
 cohomology of the tuple with coefficients in the even-weight vectors of 𝔽₂²³, with its cup

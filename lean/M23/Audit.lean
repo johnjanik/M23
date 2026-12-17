@@ -40,6 +40,7 @@ import M23.AutSteiner
 import M23.Bases
 import M23.ClassVectors
 import M23.GL4
+import M23.Symplectic
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
@@ -930,6 +931,28 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.card_not_fiveSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.card_not_fiveSet
+
+/-! ### The stabilizer of W in Sp8(F2) and two Frobenius generators (four-qubit note, Theorem 2) -/
+
+/-- info: 'Mathieu.Sp.eq_D_mul_R' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.eq_D_mul_R
+
+/-- info: 'Mathieu.Sp.D_R_D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.D_R_D
+
+/-- info: 'Mathieu.Sp.card_P' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.card_P
+
+/-- info: 'Mathieu.Sp.closure_eq_P' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.closure_eq_P
+
+/-- info: 'Mathieu.Sp.closure_g_h' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.closure_g_h
 
 /-! ### Theorems that use compiled evaluations -/
 
