@@ -47,4 +47,5 @@ import M23.Symplectic
 import M23.HeptadSums
 import M23.Molien
 import M23.Tschirnhaus
+import M23.DuadHeptadFields
 import M23.Audit

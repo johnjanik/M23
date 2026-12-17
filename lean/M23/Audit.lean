@@ -44,6 +44,7 @@ import M23.Symplectic
 import M23.HeptadSums
 import M23.Molien
 import M23.Tschirnhaus
+import M23.DuadHeptadFields
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
@@ -1013,6 +1014,18 @@ import M23.InvariantsLow
 #guard_msgs in
 #print axioms Mathieu.exists_unique_tschirnhaus
 
+/-- info: 'Mathieu.finrank_duadField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_duadField
+
+/-- info: 'Mathieu.finrank_heptadField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_heptadField
+
+/-- info: 'Mathieu.duadField_not_equiv_heptadField' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.duadField_not_equiv_heptadField
+
 /-! ### Theorems that use compiled evaluations -/
 
 /--
@@ -1169,3 +1182,12 @@ info: 'Mathieu.finrank_invariants_table' depends on axioms: [propext,
 -/
 #guard_msgs in
 #print axioms Mathieu.finrank_invariants_table
+
+/--
+info: 'Mathieu.ncard_fixed_conj_duad_eq_heptad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.ncard_fixed_conj_duad_eq_heptad
