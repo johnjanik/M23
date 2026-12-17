@@ -233,3 +233,5 @@ if __name__ == "__main__":
     emit_bases()
     emit_classreps()
     emit_gl4()
+    import cyclic
+    cyclic.emit()

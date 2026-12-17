@@ -544,7 +544,15 @@ STATUS = {
     "C3": ("done", "Mathieu.golay_perfect, min_weight"),
     "C4": ("done", "PerfectCode.exists_fixed_lift, leader_fixed"),
     "C5": ("done", "PerfectCode.finrank_fixed_even, finrank_fixed_quot"),
+    "C6": ("done", "Mathieu.X_pow_23_sub_one, cyclicCode, Gplus, Gminus, Gplus_perfect, "
+                   "Gminus_perfect, weights_Gplus, weights_Gminus, steiner_Gplus, steiner_Gminus, "
+                   "ncard_blocks_Gplus, isBlock_shift_Gplus, isBlock_mul_Gplus, isBlock_neg_iff, "
+                   "map_neg_Gplus, Gplus_ne_Gminus"),
     "C7": ("done", "Mathieu.golay_irreducible, repG_irreducible"),
+    "S1": ("done", "Mathieu.map_golay_of_shift, steiner_of_shift, steiner_of_shift_mem, "
+                   "map_alphaP, map_alphaM"),
+    "S2": ("done", "Mathieu.IsPlus, IsMinus, isPlus_or_isMinus, not_isPlus_and_isMinus, "
+                   "map_labelling_eq, sign_pow, isPlus_pow_iff, isMinus_g₂, isPlus_g₃"),
     "C8": ("done", "Mathieu.repG_h1, stabilizer_odd; PerfectCode.h1Vanishes, "
                    "PermModule.crossed_eq_coboundary; M23.Kit.chain_stab"),
     "PC1": ("done", "Parabolic.Zpar, Bpar, H1par"),
