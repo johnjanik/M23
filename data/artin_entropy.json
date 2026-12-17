@@ -1,0 +1,1621 @@
+{
+ "description": "Decomposition and inertia groups of f1, f2 at 2, 3, 7, 23 as subgroups of M23, the primes [e, f] of the stem field and of the duad and heptad fields, and the entropy of the chain points -> inertia orbits (time 1) -> decomposition orbits (time f log p); Chebotarev averages of the Frobenius cycle entropy.",
+ "fields": {
+  "f1": {
+   "2": {
+    "stem_ef": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "v_p_disc_stem": 36,
+    "ramified": true,
+    "tom_class": 91,
+    "D_order": 48,
+    "I_order": 12,
+    "D": "A4 : C4",
+    "I": "A4",
+    "ef_points": [
+     [
+      1,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      4
+     ]
+    ],
+    "ef_duads": [
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    "ef_heptads": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      12,
+      1
+     ],
+     [
+      12,
+      2
+     ],
+     [
+      12,
+      4
+     ],
+     [
+      12,
+      4
+     ]
+    ],
+    "entropy": {
+     "points": {
+      "H_points": 3.1354942159291497,
+      "H_inertia_orbits": 1.884521019845371,
+      "H_decomposition_orbits": 0.9201423338489254,
+      "lost_at_inertia": 1.2509731960837787,
+      "lost_at_decomposition": 0.9643786859964456,
+      "norm2": 8.664391536011252,
+      "number_of_primes": 4,
+      "number_of_inertia_orbits": 7
+     },
+     "duads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 3.4029974850410247,
+      "H_decomposition_orbits": 2.2030035518977202,
+      "lost_at_inertia": 2.1303920036864956,
+      "lost_at_decomposition": 1.1999939331433045,
+      "norm2": 10.754809078119166,
+      "number_of_primes": 14,
+      "number_of_inertia_orbits": 35
+     },
+     "heptads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 3.381697763930106,
+      "H_decomposition_orbits": 2.35156598570663,
+      "lost_at_inertia": 2.1516917247974146,
+      "lost_at_decomposition": 1.0301317782234758,
+      "norm2": 9.312379894045542,
+      "number_of_primes": 14,
+      "number_of_inertia_orbits": 35
+     }
+    },
+    "duads_heptads_same_ef": false,
+    "duads_heptads_same_norm2": false
+   },
+   "3": {
+    "stem_ef": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "v_p_disc_stem": 18,
+    "ramified": true,
+    "tom_class": 44,
+    "D_order": 16,
+    "I_order": 8,
+    "D": "QD16",
+    "I": "C8",
+    "ef_points": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ]
+    ],
+    "ef_duads": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ]
+    ],
+    "ef_heptads": [
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      2
+     ]
+    ],
+    "entropy": {
+     "points": {
+      "H_points": 3.1354942159291497,
+      "H_inertia_orbits": 1.3875578475605919,
+      "H_decomposition_orbits": 1.3875578475605919,
+      "lost_at_inertia": 1.7479363683685578,
+      "lost_at_decomposition": 0.0,
+      "norm2": 1.7479363683685576,
+      "number_of_primes": 5,
+      "number_of_inertia_orbits": 5
+     },
+     "duads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 3.549837873212103,
+      "H_decomposition_orbits": 3.133401622440911,
+      "lost_at_inertia": 1.9835516155154171,
+      "lost_at_decomposition": 0.4164362507711923,
+      "norm2": 3.994020815967331,
+      "number_of_primes": 27,
+      "number_of_inertia_orbits": 37
+     },
+     "heptads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 3.549837873212103,
+      "H_decomposition_orbits": 3.133401622440911,
+      "lost_at_inertia": 1.9835516155154171,
+      "lost_at_decomposition": 0.4164362507711923,
+      "norm2": 3.994020815967331,
+      "number_of_primes": 27,
+      "number_of_inertia_orbits": 37
+     }
+    },
+    "duads_heptads_same_ef": true,
+    "duads_heptads_same_norm2": true
+   },
+   "7": {
+    "stem_ef": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      8
+     ],
+     [
+      1,
+      8
+     ]
+    ],
+    "v_p_disc_stem": 0,
+    "ramified": false
+   },
+   "23": {
+    "stem_ef": [
+     [
+      23,
+      1
+     ]
+    ],
+    "v_p_disc_stem": 30,
+    "break_23": 4,
+    "ramified": true,
+    "tom_class": 156,
+    "D_order": 253,
+    "I_order": 253,
+    "D": "C23 : C11",
+    "I": "C23 : C11",
+    "ef_points": [
+     [
+      23,
+      1
+     ]
+    ],
+    "ef_duads": [
+     [
+      253,
+      1
+     ]
+    ],
+    "ef_heptads": [
+     [
+      253,
+      1
+     ]
+    ],
+    "entropy": {
+     "points": {
+      "H_points": 3.1354942159291497,
+      "H_inertia_orbits": -0.0,
+      "H_decomposition_orbits": -0.0,
+      "lost_at_inertia": 3.1354942159291497,
+      "lost_at_decomposition": 0.0,
+      "norm2": 3.1354942159291492,
+      "number_of_primes": 1,
+      "number_of_inertia_orbits": 1
+     },
+     "duads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": -0.0,
+      "H_decomposition_orbits": -0.0,
+      "lost_at_inertia": 5.53338948872752,
+      "lost_at_decomposition": 0.0,
+      "norm2": 5.53338948872752,
+      "number_of_primes": 1,
+      "number_of_inertia_orbits": 1
+     },
+     "heptads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": -0.0,
+      "H_decomposition_orbits": -0.0,
+      "lost_at_inertia": 5.53338948872752,
+      "lost_at_decomposition": 0.0,
+      "norm2": 5.53338948872752,
+      "number_of_primes": 1,
+      "number_of_inertia_orbits": 1
+     }
+    },
+    "duads_heptads_same_ef": true,
+    "duads_heptads_same_norm2": true
+   }
+  },
+  "f2": {
+   "2": {
+    "stem_ef": [
+     [
+      3,
+      1
+     ],
+     [
+      20,
+      1
+     ]
+    ],
+    "v_p_disc_stem": 44,
+    "ramified": true,
+    "tom_class": 185,
+    "D_order": 960,
+    "I_order": 240,
+    "D": "((C2 x C2 x C2 x C2) : C15) : C4",
+    "I": "(C2 x C2 x C2 x C2) : C15",
+    "ef_points": [
+     [
+      3,
+      1
+     ],
+     [
+      20,
+      1
+     ]
+    ],
+    "ef_duads": [
+     [
+      3,
+      1
+     ],
+     [
+      30,
+      1
+     ],
+     [
+      60,
+      1
+     ],
+     [
+      80,
+      2
+     ]
+    ],
+    "ef_heptads": [
+     [
+      5,
+      1
+     ],
+     [
+      48,
+      1
+     ],
+     [
+      60,
+      2
+     ],
+     [
+      80,
+      1
+     ]
+    ],
+    "entropy": {
+     "points": {
+      "H_points": 3.1354942159291497,
+      "H_inertia_orbits": 0.38721237518636065,
+      "H_decomposition_orbits": 0.38721237518636065,
+      "lost_at_inertia": 2.748281840742789,
+      "lost_at_decomposition": 0.0,
+      "norm2": 2.7482818407427887,
+      "number_of_primes": 2,
+      "number_of_inertia_orbits": 2
+     },
+     "duads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 1.3748254824152037,
+      "H_decomposition_orbits": 0.9364715342350011,
+      "lost_at_inertia": 4.158564006312316,
+      "lost_at_decomposition": 0.4383539481802027,
+      "norm2": 5.000997908576801,
+      "number_of_primes": 4,
+      "number_of_inertia_orbits": 5
+     },
+     "heptads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 1.439522625777671,
+      "H_decomposition_orbits": 1.1107571646425192,
+      "lost_at_inertia": 4.09386686294985,
+      "lost_at_decomposition": 0.3287654611351518,
+      "norm2": 4.725692289648213,
+      "number_of_primes": 4,
+      "number_of_inertia_orbits": 5
+     }
+    },
+    "duads_heptads_same_ef": false,
+    "duads_heptads_same_norm2": false
+   },
+   "3": {
+    "stem_ef": [
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      14
+     ]
+    ],
+    "v_p_disc_stem": 0,
+    "ramified": false
+   },
+   "7": {
+    "stem_ef": [
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "v_p_disc_stem": 8,
+    "ramified": true,
+    "tom_class": 31,
+    "D_order": 14,
+    "I_order": 2,
+    "D": "C14",
+    "I": "C2",
+    "ef_points": [
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "ef_duads": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "ef_heptads": [
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      1,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ],
+     [
+      2,
+      7
+     ]
+    ],
+    "entropy": {
+     "points": {
+      "H_points": 3.1354942159291497,
+      "H_inertia_orbits": 2.6533048729309265,
+      "H_decomposition_orbits": 0.8766043020543364,
+      "lost_at_inertia": 0.48218934299822314,
+      "lost_at_decomposition": 1.7767005708765902,
+      "norm2": 330.1343208933002,
+      "number_of_primes": 3,
+      "number_of_inertia_orbits": 15
+     },
+     "duads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 4.919693961275236,
+      "H_decomposition_orbits": 2.9814751566825923,
+      "lost_at_inertia": 0.6136955274522844,
+      "lost_at_decomposition": 1.9382188045926436,
+      "norm2": 360.2342026732362,
+      "number_of_primes": 21,
+      "number_of_inertia_orbits": 141
+     },
+     "heptads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": 4.919693961275236,
+      "H_decomposition_orbits": 2.9814751566825923,
+      "lost_at_inertia": 0.6136955274522844,
+      "lost_at_decomposition": 1.9382188045926436,
+      "norm2": 360.2342026732362,
+      "number_of_primes": 21,
+      "number_of_inertia_orbits": 141
+     }
+    },
+    "duads_heptads_same_ef": true,
+    "duads_heptads_same_norm2": true
+   },
+   "23": {
+    "stem_ef": [
+     [
+      23,
+      1
+     ]
+    ],
+    "v_p_disc_stem": 24,
+    "break_23": 1,
+    "ramified": true,
+    "tom_class": 156,
+    "D_order": 253,
+    "I_order": 253,
+    "D": "C23 : C11",
+    "I": "C23 : C11",
+    "ef_points": [
+     [
+      23,
+      1
+     ]
+    ],
+    "ef_duads": [
+     [
+      253,
+      1
+     ]
+    ],
+    "ef_heptads": [
+     [
+      253,
+      1
+     ]
+    ],
+    "entropy": {
+     "points": {
+      "H_points": 3.1354942159291497,
+      "H_inertia_orbits": -0.0,
+      "H_decomposition_orbits": -0.0,
+      "lost_at_inertia": 3.1354942159291497,
+      "lost_at_decomposition": 0.0,
+      "norm2": 3.1354942159291492,
+      "number_of_primes": 1,
+      "number_of_inertia_orbits": 1
+     },
+     "duads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": -0.0,
+      "H_decomposition_orbits": -0.0,
+      "lost_at_inertia": 5.53338948872752,
+      "lost_at_decomposition": 0.0,
+      "norm2": 5.53338948872752,
+      "number_of_primes": 1,
+      "number_of_inertia_orbits": 1
+     },
+     "heptads": {
+      "H_points": 5.53338948872752,
+      "H_inertia_orbits": -0.0,
+      "H_decomposition_orbits": -0.0,
+      "lost_at_inertia": 5.53338948872752,
+      "lost_at_decomposition": 0.0,
+      "norm2": 5.53338948872752,
+      "number_of_primes": 1,
+      "number_of_inertia_orbits": 1
+     }
+    },
+    "duads_heptads_same_ef": true,
+    "duads_heptads_same_norm2": true
+   }
+  }
+ },
+ "chebotarev_average_frobenius_entropy": {
+  "points": 1.105581285993852,
+  "duads": 3.2910278072718553,
+  "heptads": 3.2910278072718553
+ },
+ "classes": [
+  {
+   "order": 1,
+   "centralizer": 10200960,
+   "points": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "duads": [
+    [
+     1,
+     253
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     253
+    ]
+   ]
+  },
+  {
+   "order": 5,
+   "centralizer": 15,
+   "points": [
+    5,
+    5,
+    5,
+    1,
+    5,
+    1,
+    1
+   ],
+   "duads": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     50
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     3
+    ],
+    [
+     5,
+     50
+    ]
+   ]
+  },
+  {
+   "order": 3,
+   "centralizer": 180,
+   "points": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "duads": [
+    [
+     1,
+     10
+    ],
+    [
+     3,
+     81
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     10
+    ],
+    [
+     3,
+     81
+    ]
+   ]
+  },
+  {
+   "order": 15,
+   "centralizer": 15,
+   "points": [
+    15,
+    3,
+    5
+   ],
+   "duads": [
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   "heptads": [
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     15,
+     16
+    ]
+   ]
+  },
+  {
+   "order": 15,
+   "centralizer": 15,
+   "points": [
+    15,
+    3,
+    5
+   ],
+   "duads": [
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     15,
+     16
+    ]
+   ],
+   "heptads": [
+    [
+     3,
+     1
+    ],
+    [
+     5,
+     2
+    ],
+    [
+     15,
+     16
+    ]
+   ]
+  },
+  {
+   "order": 2,
+   "centralizer": 2688,
+   "points": [
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "duads": [
+    [
+     1,
+     29
+    ],
+    [
+     2,
+     112
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     29
+    ],
+    [
+     2,
+     112
+    ]
+   ]
+  },
+  {
+   "order": 4,
+   "centralizer": 32,
+   "points": [
+    4,
+    4,
+    1,
+    4,
+    1,
+    2,
+    2,
+    1,
+    4
+   ],
+   "duads": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     4,
+     56
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     12
+    ],
+    [
+     4,
+     56
+    ]
+   ]
+  },
+  {
+   "order": 8,
+   "centralizer": 8,
+   "points": [
+    8,
+    2,
+    8,
+    1,
+    4
+   ],
+   "duads": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     8,
+     28
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     8,
+     28
+    ]
+   ]
+  },
+  {
+   "order": 7,
+   "centralizer": 14,
+   "points": [
+    7,
+    7,
+    7,
+    1,
+    1
+   ],
+   "duads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     36
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     36
+    ]
+   ]
+  },
+  {
+   "order": 7,
+   "centralizer": 14,
+   "points": [
+    7,
+    7,
+    7,
+    1,
+    1
+   ],
+   "duads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     36
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     36
+    ]
+   ]
+  },
+  {
+   "order": 14,
+   "centralizer": 14,
+   "points": [
+    14,
+    7,
+    2
+   ],
+   "duads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
+  {
+   "order": 14,
+   "centralizer": 14,
+   "points": [
+    14,
+    7,
+    2
+   ],
+   "duads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     14,
+     16
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     1
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     14,
+     16
+    ]
+   ]
+  },
+  {
+   "order": 6,
+   "centralizer": 12,
+   "points": [
+    6,
+    6,
+    1,
+    3,
+    2,
+    2,
+    3
+   ],
+   "duads": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     36
+    ]
+   ],
+   "heptads": [
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     6,
+     36
+    ]
+   ]
+  },
+  {
+   "order": 11,
+   "centralizer": 11,
+   "points": [
+    11,
+    11,
+    1
+   ],
+   "duads": [
+    [
+     11,
+     23
+    ]
+   ],
+   "heptads": [
+    [
+     11,
+     23
+    ]
+   ]
+  },
+  {
+   "order": 11,
+   "centralizer": 11,
+   "points": [
+    11,
+    11,
+    1
+   ],
+   "duads": [
+    [
+     11,
+     23
+    ]
+   ],
+   "heptads": [
+    [
+     11,
+     23
+    ]
+   ]
+  },
+  {
+   "order": 23,
+   "centralizer": 23,
+   "points": [
+    23
+   ],
+   "duads": [
+    [
+     23,
+     11
+    ]
+   ],
+   "heptads": [
+    [
+     23,
+     11
+    ]
+   ]
+  },
+  {
+   "order": 23,
+   "centralizer": 23,
+   "points": [
+    23
+   ],
+   "duads": [
+    [
+     23,
+     11
+    ]
+   ],
+   "heptads": [
+    [
+     23,
+     11
+    ]
+   ]
+  }
+ ]
+}

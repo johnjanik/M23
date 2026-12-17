@@ -51,6 +51,7 @@ import M23.Labelling
 import M23.ClassVectorsAll
 import M23.PerlisZeta
 import M23.DuadHeptadZeta
+import M23.DuadHeptadF2
 import M23.Frobenius
 import M23.CyclicCodes
 import M23.CyclicSteiner
@@ -1316,6 +1317,18 @@ info: 'Mathieu.dedekindZeta_duadField_eq_heptadField' depends on axioms: [propex
 -/
 #guard_msgs in
 #print axioms Mathieu.dedekindZeta_duadField_eq_heptadField
+
+/-- info: 'Mathieu.no_equivariant_equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.no_equivariant_equiv
+
+/-- info: 'Mathieu.duad_image_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.duad_image_le
+
+/-- info: 'Mathieu.fixed_golay' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.fixed_golay
 
 /-- info: 'Mathieu.vcensus_eq' depends on axioms: [propext, Mathieu.vcensus_eq._native.native_decide.ax_1_1] -/
 #guard_msgs in

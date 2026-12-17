@@ -1,0 +1,334 @@
+{
+ "description": "Z_l-isomorphism of the permutation lattices of M23 on the 253 duads and the 253 heptads (rows of A_k indexed by duads, columns by heptads).",
+ "orbits_on_duads_x_heptads": [
+  {
+   "intersection": 2,
+   "size": 5313
+  },
+  {
+   "intersection": 1,
+   "size": 28336
+  },
+  {
+   "intersection": 0,
+   "size": 30360
+  }
+ ],
+ "johnson_identities": {
+  "A2 A2^T = 21 I + 5 R1 + R2": true,
+  "A1 A2^T = 16 R1 + 8 R2": true,
+  "A0 A2^T = 12 R2": true
+ },
+ "determinant": "|det(a A0 + b A1 + c A2)| = 2^263 3^126 |120a+112b+21c| |-5a+3b+2c|^22 |a-2b+c|^230",
+ "determinant_checks": [
+  {
+   "abc": [
+    0,
+    0,
+    1
+   ],
+   "agrees": true,
+   "log2_abs_det": 489
+  },
+  {
+   "abc": [
+    0,
+    1,
+    1
+   ],
+   "agrees": true,
+   "log2_abs_det": 520
+  },
+  {
+   "abc": [
+    1,
+    0,
+    0
+   ],
+   "agrees": true,
+   "log2_abs_det": 520
+  },
+  {
+   "abc": [
+    0,
+    1,
+    0
+   ],
+   "agrees": true,
+   "log2_abs_det": 734
+  },
+  {
+   "abc": [
+    1,
+    1,
+    1
+   ],
+   "agrees": true,
+   "log2_abs_det": null
+  },
+  {
+   "abc": [
+    2,
+    -1,
+    3
+   ],
+   "agrees": true,
+   "log2_abs_det": 1177
+  },
+  {
+   "abc": [
+    3,
+    3,
+    1
+   ],
+   "agrees": true,
+   "log2_abs_det": 746
+  },
+  {
+   "abc": [
+    1,
+    -3,
+    5
+   ],
+   "agrees": true,
+   "log2_abs_det": 1338
+  },
+  {
+   "abc": [
+    5,
+    -2,
+    -4
+   ],
+   "agrees": true,
+   "log2_abs_det": 1121
+  },
+  {
+   "abc": [
+    2,
+    -4,
+    -3
+   ],
+   "agrees": true,
+   "log2_abs_det": 1222
+  }
+ ],
+ "ranks_mod_l": {
+  "2": {
+   "combinations": 7,
+   "max_rank": 67,
+   "example_of_max": [
+    0,
+    1,
+    1
+   ],
+   "full_rank_combinations": 0,
+   "rank_counts": {
+    "1": 1,
+    "11": 1,
+    "12": 1,
+    "66": 2,
+    "67": 2
+   }
+  },
+  "3": {
+   "combinations": 13,
+   "max_rank": 127,
+   "example_of_max": [
+    1,
+    1,
+    0
+   ],
+   "full_rank_combinations": 0,
+   "rank_counts": {
+    "1": 1,
+    "22": 1,
+    "23": 2,
+    "126": 3,
+    "127": 6
+   }
+  },
+  "5": {
+   "combinations": 31,
+   "max_rank": 253,
+   "example_of_max": [
+    1,
+    0,
+    1
+   ],
+   "full_rank_combinations": 16,
+   "rank_counts": {
+    "1": 1,
+    "22": 1,
+    "23": 4,
+    "230": 1,
+    "231": 4,
+    "252": 4,
+    "253": 16
+   }
+  },
+  "7": {
+   "combinations": 57,
+   "max_rank": 253,
+   "example_of_max": [
+    1,
+    0,
+    0
+   ],
+   "full_rank_combinations": 42,
+   "rank_counts": {
+    "1": 1,
+    "22": 1,
+    "23": 6,
+    "252": 7,
+    "253": 42
+   }
+  },
+  "11": {
+   "combinations": 133,
+   "max_rank": 253,
+   "example_of_max": [
+    1,
+    0,
+    0
+   ],
+   "full_rank_combinations": 110,
+   "rank_counts": {
+    "1": 1,
+    "22": 1,
+    "23": 10,
+    "231": 11,
+    "253": 110
+   }
+  },
+  "23": {
+   "combinations": 553,
+   "max_rank": 253,
+   "example_of_max": [
+    1,
+    0,
+    0
+   ],
+   "full_rank_combinations": 506,
+   "rank_counts": {
+    "1": 1,
+    "23": 23,
+    "230": 1,
+    "231": 22,
+    "253": 506
+   }
+  }
+ },
+ "isomorphic_over_Z_l": {
+  "2": false,
+  "3": false,
+  "5": true,
+  "7": true,
+  "11": true,
+  "23": true
+ },
+ "isomorphic_over_Z_l_for_l_not_dividing_order": true,
+ "least_valuation_of_det": {
+  "2": 263,
+  "3": 126
+ },
+ "golay_witness_at_2": {
+  "duads_to_golay": {
+   "stabilizer_orbit_sizes_on_points": [
+    2,
+    21
+   ],
+   "fixed_vectors_in_target": 2,
+   "max_rank": 1,
+   "target_dim": 12,
+   "maps": [
+    {
+     "weight": 0,
+     "rank": 0
+    },
+    {
+     "weight": 23,
+     "rank": 1
+    }
+   ]
+  },
+  "heptads_to_golay": {
+   "stabilizer_orbit_sizes_on_points": [
+    7,
+    16
+   ],
+   "fixed_vectors_in_target": 4,
+   "max_rank": 12,
+   "target_dim": 12,
+   "maps": [
+    {
+     "weight": 0,
+     "rank": 0
+    },
+    {
+     "weight": 7,
+     "rank": 12
+    },
+    {
+     "weight": 16,
+     "rank": 11
+    },
+    {
+     "weight": 23,
+     "rank": 1
+    }
+   ]
+  },
+  "duads_to_even_weight": {
+   "stabilizer_orbit_sizes_on_points": [
+    2,
+    21
+   ],
+   "fixed_vectors_in_target": 2,
+   "max_rank": 22,
+   "target_dim": 22,
+   "maps": [
+    {
+     "weight": 0,
+     "rank": 0
+    },
+    {
+     "weight": 2,
+     "rank": 22
+    }
+   ]
+  },
+  "heptads_to_even_weight": {
+   "stabilizer_orbit_sizes_on_points": [
+    7,
+    16
+   ],
+   "fixed_vectors_in_target": 2,
+   "max_rank": 11,
+   "target_dim": 22,
+   "maps": [
+    {
+     "weight": 0,
+     "rank": 0
+    },
+    {
+     "weight": 16,
+     "rank": 11
+    }
+   ]
+  }
+ },
+ "isomorphism_over_Z_1_6": {
+  "abc": [
+   1,
+   1,
+   -11
+  ],
+  "forms": [
+   1,
+   -24,
+   -12
+  ],
+  "abs_det": "2^789 3^378",
+  "isomorphism_over": "Z[1/6]"
+ }
+}
