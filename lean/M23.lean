@@ -20,6 +20,7 @@ import M23.Conjugation
 import M23.Steiner
 import M23.CyclicCodes
 import M23.CyclicSteiner
+import M23.Invariants
 import M23.Sylow
 import M23.RealRoots
 import M23.Ovals

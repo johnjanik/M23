@@ -42,6 +42,7 @@ import M23.ClassVectors
 import M23.GL4
 import M23.CyclicCodes
 import M23.CyclicSteiner
+import M23.Invariants
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -888,6 +889,24 @@ import M23.CyclicSteiner
 /-- info: 'Mathieu.isPlus_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.isPlus_pow_iff
+
+/-! ### The invariants J5 and J7 (GM Proposition 8.1 (i)) -/
+
+/-- info: 'Mathieu.isHeptad_of_fives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isHeptad_of_fives
+
+/-- info: 'Mathieu.mem_M23_of_fives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mem_M23_of_fives
+
+/-- info: 'Mathieu.rename_J5_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.rename_J5_iff
+
+/-- info: 'Mathieu.rename_J7_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.rename_J7_iff
 
 /-! ### Theorems that use compiled evaluations -/
 
