@@ -43,6 +43,7 @@ import M23.GL4
 import M23.Symplectic
 import M23.HeptadSums
 import M23.Molien
+import M23.Tschirnhaus
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
@@ -1003,6 +1004,14 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.finrank_invariants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.finrank_invariants
+
+/-- info: 'Mathieu.natDegree_minpoly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.natDegree_minpoly
+
+/-- info: 'Mathieu.exists_unique_tschirnhaus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_unique_tschirnhaus
 
 /-! ### Theorems that use compiled evaluations -/
 
