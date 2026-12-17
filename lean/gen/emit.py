@@ -235,3 +235,5 @@ if __name__ == "__main__":
     emit_gl4()
     import cyclic
     cyclic.emit()
+    import invariants
+    invariants.emit()

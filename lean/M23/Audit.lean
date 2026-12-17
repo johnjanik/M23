@@ -43,6 +43,7 @@ import M23.GL4
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
+import M23.InvariantsLow
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -907,6 +908,28 @@ import M23.Invariants
 /-- info: 'Mathieu.rename_J7_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.rename_J7_iff
+
+/-! ### Invariants of degree at most five (GM Proposition 8.1 (ii)) -/
+
+/-- info: 'Mathieu.isSymmetric_of_totalDegree_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isSymmetric_of_totalDegree_le_four
+
+/-- info: 'Mathieu.exists_isSymmetric_sub_J5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_isSymmetric_sub_J5
+
+/-- info: 'Mathieu.orbit_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.orbit_five_iff
+
+/-- info: 'Mathieu.card_fiveSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fiveSet
+
+/-- info: 'Mathieu.card_not_fiveSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_not_fiveSet
 
 /-! ### Theorems that use compiled evaluations -/
 

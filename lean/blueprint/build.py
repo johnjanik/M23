@@ -551,6 +551,8 @@ STATUS = {
     "C7": ("done", "Mathieu.golay_irreducible, repG_irreducible"),
     "S1": ("done", "Mathieu.map_golay_of_shift, steiner_of_shift, steiner_of_shift_mem, "
                    "map_alphaP, map_alphaM"),
+    "S5": ("done", "Mathieu.isSymmetric_of_totalDegree_le_four, orbit_five_iff, card_fiveSet, "
+                   "card_not_fiveSet, exists_isSymmetric_sub_J5"),
     "S4": ("done", "Mathieu.J5, J7, isHeptad_of_fives, mem_M23_of_fives, rename_J5_iff, "
                    "rename_J7_iff"),
     "S2": ("done", "Mathieu.IsPlus, IsMinus, isPlus_or_isMinus, not_isPlus_and_isMinus, "
