@@ -1,0 +1,779 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\GQ}{G_{\Q}}
+\newcommand{\Mtt}{M_{23}}
+\newcommand{\Ni}{\operatorname{Ni}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hsp}{\mathcal{H}}
+\newcommand{\cc}{\mathsf{c}}
+\DeclareMathOperator{\Spec}{Spec}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\begin{document}
+
+\title[Real structure in the Nielsen class $(2,23\mathrm{A},23\mathrm{B})$ of $M_{23}$]{Real structure and the Galois fixed point\\ in the Nielsen class $(2,23\mathrm{A},23\mathrm{B})$ of $M_{23}$}
+
+\author{John A. Janik}
+\email{john.janik@gmail.com}
+
+\subjclass[2020]{Primary 12F12; Secondary 11R32, 14H30, 14H57, 20B25}
+\keywords{Inverse Galois problem, Mathieu group, Nielsen class, braid orbit, field of moduli, real point, Hurwitz space}
+
+\date{December 17, 2026}
+
+\begin{abstract}
+Huang, Jackson, Lee, Poonen, Pries, and Zhang recently realized the Mathieu
+group $\Mtt$ as a Galois group over $\Q$, completing the inverse Galois
+problem for the sporadic finite simple groups. Their construction rests on
+the seven $\Mtt$-covers of $\PP^1$ with local monodromy
+$(2,23\mathrm{A},23\mathrm{B})$ over $\{0,\pm\sqrt{-23}\}$; they describe the
+existence of a $\GQ$-fixed point among the seven as miraculous and lacking a
+conceptual explanation. We supply the conceptual half of one. First, a parity
+observation: the Hurwitz scheme $\Hsp$ is a finite \'etale $\Q$-scheme with an
+odd number of geometric points, so complex conjugation, an involution on
+$\Hsp(\C)$, was forced to have a fixed point, and $\Hsp(\R)\neq\emptyset$
+holds a priori. Second, this involution is computable by finite group theory:
+it is the map induced on braid orbits by
+$(g_1,g_2,g_3)\mapsto(g_3^{-1},g_2^{-1},g_1^{-1})$, and it fixes exactly three
+of the seven covers. The \'etale algebra of $\Hsp$ therefore has exactly three
+real embeddings, and the rational cover of Huang et al.\ had to be one of
+three explicitly listable candidates; we certify that their published triple
+indeed lies in a fixed orbit, and we list the other two. The residual
+content of the ``miracle'' is precisely the step from a real point of $\Hsp$
+to a rational one, which no purely group-theoretic argument decides. The
+computations predate the appearance of the realization: they were first run
+on 8 July 2026 and are recertified here by an independent implementation free
+of computer-algebra dependencies. The finite group theory behind these
+statements (the seven covers, their braid orbits, the three fixed covers, the
+location of the published triple, and the self-normalization of $\Mtt$ in
+$S_{23}$, now without appeal to the ATLAS) is verified formally in Lean~4 with Mathlib; the
+identification of $\Hsp(\C)$ with the Nielsen class enters the formal
+statements as an explicit hypothesis. The Galois orbits determined since by
+Huang et al., a rational point and one orbit of six over a sextic field of
+signature $(2,2)$, fit this real structure: the two real places of the sextic
+field are the other two fixed covers.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+The inverse Galois problem for the sporadic finite simple groups was
+completed by Huang, Jackson, Lee, Poonen, Pries, and Zhang \cite{HJLPPZ26},
+who proved that the Mathieu group $\Mtt$, the last outstanding case, occurs
+as a Galois group over $\Q$. Their construction proceeds through the Nielsen
+class of triples $(g_1,g_2,g_3)$ in $\Mtt$ with
+$g_1g_2g_3=1$, $g_1$ of class $2$, $g_2$ of class $23\mathrm{A}$, $g_3$ of
+class $23\mathrm{B}$, generating $\Mtt$, taken up to simultaneous
+conjugation. This Nielsen class has seven elements, corresponding to seven
+$\Mtt$-covers of $\PP^1_\C$ branched over $\{0,\sqrt{-23},-\sqrt{-23}\}$;
+the covers are parameterized by a zero-dimensional Hurwitz scheme $\Hsp$,
+finite and \'etale over $\Q$. The realization of $\Mtt$ over $\Q$ follows
+from the existence of a $\GQ$-fixed point in $\Hsp(\overline\Q)$: a cover
+with field of moduli $\Q$, which descends because $\Mtt$ has trivial center
+\cite{CH85,DD97}. Of this fixed point the authors write that one might have
+expected $\GQ$ to act transitively on the seven covers, call its failure to
+do so miraculous, and state that they have no conceptual explanation
+\cite[\S 1.4]{HJLPPZ26}.
+
+This note explains what was forced, measures what was not, and locates the
+fixed point of \cite{HJLPPZ26} inside the forced structure. The results
+split into three statements of strictly increasing arithmetic content.
+
+\begin{theorem}[Parity; Corollary~\ref{cor:parity}]\label{thm:A}
+$\Hsp(\R)\neq\emptyset$. More generally, for any Galois-stable three-point
+passport whose Nielsen class has odd cardinality, some cover has field of
+moduli with a real place. No computation is involved: complex conjugation is
+an involution on an odd set.
+\end{theorem}
+
+\begin{theorem}[Measurement; Theorem~\ref{thm:three}]\label{thm:B}
+The action of complex conjugation on the seven covers is computable by
+finite group theory: it is induced on braid orbits by
+$(g_1,g_2,g_3)\mapsto(g_3^{-1},g_2^{-1},g_1^{-1})$. It fixes exactly three
+covers and interchanges the other four in two pairs. Equivalently,
+$\#\Hsp(\R)=3$: the degree-$7$ \'etale $\Q$-algebra
+$L=\Gamma(\Hsp,\mathcal{O}_\Hsp)$ has exactly three real embeddings.
+\end{theorem}
+
+\begin{theorem}[Identification; Proposition~\ref{prop:ident}]\label{thm:C}
+The explicit triple published in \cite[\S 3]{HJLPPZ26} lies in one of the
+three fixed braid orbits. Thus the rational cover of \cite{HJLPPZ26} is one
+of the three real covers of Theorem~\ref{thm:B}, which were listable in
+advance; representatives of the other two appear in
+Table~\ref{tab:orbits}.
+\end{theorem}
+
+Theorem~\ref{thm:B} was first computed on 8 July 2026, one month before the
+appearance of \cite{HJLPPZ26} on 9 August 2026, in the course of a broader
+measurement program on $\Mtt$ passports; Section~\ref{sec:comp} documents
+the provenance, the independent recertification, and a formal verification
+in Lean~4 (Section~\ref{sec:lean}). The formal proof covers the finite group
+theory of Sections~\ref{sec:real} and~\ref{sec:ident} and
+Lemma~\ref{lem:selfnorm}, and it derives Theorems~\ref{thm:A}
+and~\ref{thm:B} from one explicit hypothesis, which records the Riemann
+existence correspondence and the topological content of
+Lemma~\ref{lem:cc}.
+
+We emphasize what these statements do \emph{not} prove. Three real
+embeddings on a degree-$7$ algebra do not force a rational point: a septic
+field of signature $(3,2)$ was abstractly consistent with
+Theorem~\ref{thm:B}, as were partitions such as a rational point together
+with two cubic fields of signature $(1,1)$. The genuinely arithmetic content
+of the observation in \cite{HJLPPZ26} is the implication
+$\Hsp(\R)\neq\emptyset \Rightarrow \Hsp(\Q)\neq\emptyset$ in this instance,
+and we argue in Section~\ref{sec:discussion} that no purely group-theoretic
+method could decide such a statement. The miracle does not vanish; it
+shrinks to exactly that gap, which is where the arithmetic lives. The second
+version of \cite{HJLPPZ26} has since determined the actual partition: the six
+covers other than the rational one form a single $\GQ$-orbit, over a sextic
+field of signature $(2,2)$ whose two real places are the other two real covers
+(Section~\ref{sec:discussion}).
+
+\section{Setup}\label{sec:setup}
+
+Let $G$ be a finite group with trivial center. We follow the conventions of
+\cite[\S 2]{HJLPPZ26} and \cite{FV91,MM18}. Fix a finite \'etale subscheme
+$S\subset\PP^1_\Q$ and a $\GQ$-equivariant map $c$ from $S(\overline\Q)$ to
+the set of conjugacy classes of $G$, where $\GQ$ acts on classes through the
+cyclotomic character as in the branch cycle argument of Fried
+\cite{Fri77}. Let $\Hsp$ denote the Hurwitz scheme parameterizing
+$G$-covers of $\PP^1$ unramified outside $S$ with local monodromy $c$; since
+$G$ has trivial center, $\Hsp$ is a fine moduli space, finite and \'etale
+over $\Q$, and $\Hsp(\C)$ is in bijection with the inner Nielsen class
+$\Ni^{\mathrm{in}}(c)$ \cite{FV91}. The residue fields of the closed points
+of $\Hsp$ are the fields of moduli of the corresponding covers, and by
+\cite[Prop.~2.8(c)]{CH85} or \cite[Prop.~3.1(b)]{DD97} they are also fields
+of definition. We write $L=\Gamma(\Hsp,\mathcal{O}_\Hsp)$ for the \'etale
+$\Q$-algebra of $\Hsp$, a product of the fields of moduli.
+
+Specialize to $G=\Mtt$ in its natural degree-$23$ action, $S$ the \'etale
+scheme with geometric points $0,\pm\sqrt{-23}$, and $c$ sending these to the
+classes $2$, $23\mathrm{A}$, $23\mathrm{B}$ respectively. The map $c$ is
+$\GQ$-equivariant for the following reason, which we record because it
+organizes everything that follows: the Galois action on
+$\{\pm\sqrt{-23}\}$ and the cyclotomic action on
+$\{23\mathrm{A},23\mathrm{B}\}$ are governed by the \emph{same} quadratic
+character, namely the one cutting out $K:=\Q(\sqrt{-23})$, which is both the
+field generated by the branch points and the quadratic subfield of
+$\Q(\zeta_{23})$ (as $-23\equiv 1 \bmod 4$ and $23\mathrm{A}$, $23\mathrm{B}$
+are interchanged exactly by powering by quadratic nonresidues modulo $23$).
+In particular an element of $\GQ$ fixes the branch-point labelling if and
+only if it fixes the class labelling.
+
+By \cite[\S 3]{HJLPPZ26}, and independently by the computations and the
+formal proof of Section~\ref{sec:comp}, $|\Ni^{\mathrm{in}}(c)|=7$, so
+$\deg L = 7$.
+
+\section{Parity}\label{sec:parity}
+
+The first statement requires nothing beyond the definitions.
+
+\begin{proposition}\label{prop:cc-inv}
+Complex conjugation $\cc\in\GQ$ acts on $\Hsp(\C)=\Hsp(\overline\Q)$ as an
+involution, and its fixed points are exactly $\Hsp(\R)$. The number of fixed
+points equals the number of real embeddings of $L$.
+\end{proposition}
+
+\begin{proof}
+$\Hsp$ is a $\Q$-scheme, so $\GQ$ acts on $\Hsp(\overline\Q)$; the element
+$\cc$ has order $2$. A point fixed by $\cc$ is a $\overline\Q$-point fixed
+by $\Gal(\C/\R)$, i.e.\ an $\R$-point. Writing $L=\prod_i L_i$ with $L_i$
+the residue fields, $\Hsp(\R)=\coprod_i \operatorname{Hom}_\Q(L_i,\R)$.
+\end{proof}
+
+\begin{corollary}[parity]\label{cor:parity}
+If $|\Ni^{\mathrm{in}}(c)|$ is odd, then $\Hsp(\R)\neq\emptyset$: some cover
+in the class has field of moduli with a real place. In particular, for the
+passport $(2,23\mathrm{A},23\mathrm{B})$ of $\Mtt$, with
+$|\Ni^{\mathrm{in}}|=7$, at least one of the seven covers has real field of
+moduli: complex conjugation has a fixed point among the seven. This holds
+before any computation.
+\end{corollary}
+
+\begin{proof}
+An involution on a finite set of odd cardinality has a fixed point, indeed
+an odd number of them.
+\end{proof}
+
+\begin{remark}
+Corollary~\ref{cor:parity} already bears on the expectation voiced in
+\cite[\S 1.4]{HJLPPZ26}: whatever $\GQ$ does to the seven covers, a
+``generic'' orbit structure in which complex conjugation moves every cover
+was never available. Transitivity remained
+possible, but only through a septic field of moduli with an odd number of
+real places. Which possibility holds is the subject of
+Sections~\ref{sec:real} to~\ref{sec:discussion}.
+\end{remark}
+
+\section{The computable part of the action}\label{sec:real}
+
+Complex conjugation is distinguished among the elements of $\GQ$ in that its
+action on $\Hsp(\C)$ admits a purely combinatorial description. This is
+classical in spirit (it is the archimedean instance of the real-residue
+formalism of D\`ebes and Fried \cite{DF90}), but we give a complete
+statement and proof in the form in which we computed it, because the precise
+bookkeeping (a conjugate \emph{pair} of branch points together with a real
+one, rather than all branch points real) is the case at hand, and because
+the braid-orbit formulation makes the statement independent of all choices.
+
+Order the branch points $(s_1,s_2,s_3)=(0,\sqrt{-23},-\sqrt{-23})$, where
+$\sqrt{-23}$ denotes the root with positive imaginary part. Choose a real
+basepoint $s_0\in\PP^1(\R)\smallsetminus\{0,\infty\}$. A \emph{geometric
+basis} of $\pi_1:=\pi_1(\PP^1(\C)\smallsetminus S(\C),s_0)$ is a triple
+$(\gamma_1,\gamma_2,\gamma_3)$ of loops based at $s_0$, each running along a
+path to a small circle traversed once counterclockwise around one $s_i$,
+pairwise disjoint away from $s_0$, leaving $s_0$ in the cyclic order of
+their indices, with $\gamma_1\gamma_2\gamma_3=1$. A $G$-cover with branch
+data $(S,c)$ corresponds, after a choice of geometric basis, to the tuple
+$T=(g_1,g_2,g_3):=(\rho(\gamma_1),\rho(\gamma_2),\rho(\gamma_3))$ of its
+monodromy $\rho:\pi_1\twoheadrightarrow G$, taken up to $\Inn(G)$; this is
+the Riemann existence correspondence. The Artin braid moves
+\[
+Q_1(T)=(g_1g_2g_1^{-1},\,g_1,\,g_3),\qquad
+Q_2(T)=(g_1,\,g_2g_3g_2^{-1},\,g_2)
+\]
+act on tuples. The effect of changing the geometric basis is precisely the
+action of the Hurwitz braid group, generated by $Q_1,Q_2$ together with
+simultaneous conjugation \cite[Ch.~III]{MM18}; hence the \emph{braid orbit}
+of $T$ is an invariant of the cover alone.
+
+For the passport at hand the braid-orbit invariant is faithful:
+
+\begin{proposition}\label{prop:orbits}
+For the passport $(2,23\mathrm{A},23\mathrm{B})$ of $\Mtt$, the braid
+closure of the $42$ tuple classes realizing all six orderings of the class
+multiset consists of exactly $7$ orbits of size $6$, each containing exactly
+one tuple class of each ordering. Consequently the assignment
+$\mathrm{cover}\mapsto\mathrm{braid\ orbit}$ is a bijection onto the set of
+orbits, and a cover may be recovered from its orbit as the unique class
+therein with ordering $(2,23\mathrm{A},23\mathrm{B})$.
+\end{proposition}
+
+\begin{proof}
+Computation, by two independent implementations, and a formal proof; see
+Section~\ref{sec:comp}. (That each ordering appears at most once per orbit is a special feature of this passport, not a formality; it is
+equivalent to the pure Hurwitz braid group acting trivially on the orbit.)
+\end{proof}
+
+\begin{lemma}\label{lem:cc}
+Let $Y\to\PP^1_\C$ be a $G$-cover with branch data $(S,c)$ as above, with
+tuple $T=(g_1,g_2,g_3)$ relative to some geometric basis. Then the complex
+conjugate cover $Y^\cc$ has branch data $(S,c)$ as well, and its braid orbit
+is the braid orbit of
+\[
+\cc(T):=(g_3^{-1},\,g_2^{-1},\,g_1^{-1}).
+\]
+In particular, under Proposition~\ref{prop:orbits}, the action of $\cc$ on
+$\Hsp(\C)$ is the involution induced by $\cc(T)$ on the seven orbits.
+\end{lemma}
+
+\begin{proof}
+Complex conjugation $z\mapsto\bar z$ restricts to a homeomorphism $\kappa_0$
+of $\PP^1(\C)\smallsetminus S(\C)$ fixing $s_0$ (it fixes $s_1=0$ and swaps
+$s_2\leftrightarrow s_3$), hence induces an automorphism
+$\kappa:=(\kappa_0)_*$ of $\pi_1$, an involution. If $\rho$ is the monodromy
+of $Y$, then the monodromy of $Y^\cc$ is $\rho\circ\kappa$: a loop $\gamma$
+permutes the fiber of $Y^\cc$ over $s_0$ exactly as $\kappa_0\circ\gamma$
+permutes the fiber of $Y$. Since $\kappa_0$ carries a small counterclockwise
+circle around $s_i$ to a small \emph{clockwise} circle around
+$\kappa_0(s_i)$, the local classes of $Y^\cc$ are the inverses of those of
+$Y$ at the conjugated points; as $2^{-1}=2$ and
+$23\mathrm{A}^{-1}=23\mathrm{B}$ (inversion is powering by $-1$, a quadratic
+nonresidue modulo $23$), the branch data of $Y^\cc$ is again $(S,c)$. This
+re-proves equivariance and shows $\cc$ preserves the seven.
+
+For the tuple: let $B=(\gamma_1,\gamma_2,\gamma_3)$ be the chosen geometric
+basis and consider
+\[
+B^\cc:=\bigl(\kappa(\gamma_3)^{-1},\,\kappa(\gamma_2)^{-1},\,\kappa(\gamma_1)^{-1}\bigr).
+\]
+Each $\kappa(\gamma_i)^{-1}$ is a loop to a small circle traversed
+counterclockwise around $\kappa_0(s_i)$ (the inversion undoes the
+orientation reversal); the supporting arcs, being images of pairwise
+disjoint arcs under the homeomorphism $\kappa_0$, are pairwise disjoint; the
+cyclic order at $s_0$ is reversed by $\kappa_0$ and restored by reversing
+the tuple; and the product telescopes:
+$\kappa(\gamma_3)^{-1}\kappa(\gamma_2)^{-1}\kappa(\gamma_1)^{-1}
+=\kappa\bigl((\gamma_1\gamma_2\gamma_3)^{-1}\bigr)=1$. So $B^\cc$ is a
+geometric basis (for the point ordering
+$(\kappa_0(s_3),\kappa_0(s_2),\kappa_0(s_1))=(s_2,s_3,s_1)$, hence after a
+braid move for the standard one). The tuple of $Y^\cc$ relative to $B^\cc$
+is
+\[
+\bigl((\rho\circ\kappa)(\kappa(\gamma_3)^{-1}),\ldots\bigr)
+=\bigl(\rho(\gamma_3)^{-1},\,\rho(\gamma_2)^{-1},\,\rho(\gamma_1)^{-1}\bigr)
+=\cc(T),
+\]
+using $\kappa^2=1$. Since tuples relative to different geometric bases lie
+in one braid orbit, the braid orbit of $Y^\cc$ is that of $\cc(T)$,
+independently of every choice made.
+\end{proof}
+
+\begin{remark}
+The analytic conjugate $Y^\cc$ of the analytification of an algebraic cover
+$Y/\overline\Q$ is the analytification of the base change of $Y$ by
+$\cc$; thus Lemma~\ref{lem:cc} computes the action on $\Hsp(\C)$ of the
+element $\cc\in\GQ$, which is what Proposition~\ref{prop:cc-inv} acts by.
+\end{remark}
+
+\begin{theorem}\label{thm:three}
+For the passport $(2,23\mathrm{A},23\mathrm{B})$ of $\Mtt$, the involution
+of Lemma~\ref{lem:cc} fixes exactly $3$ of the $7$ covers and interchanges
+the remaining four in two pairs. Hence $\#\Hsp(\R)=3$, and the degree-$7$
+algebra $L$ has exactly three real embeddings; its factor fields have
+signatures summing to $(3,2)$ in the obvious sense.
+\end{theorem}
+
+\begin{proof}
+Computation, performed twice by independent implementations, and a formal
+proof; see Section~\ref{sec:comp}. In the labelling of Table~\ref{tab:orbits}
+the involution is $(2\;6)(3\;5)$ with fixed set $\{0,1,4\}$.
+\end{proof}
+
+\begin{remark}
+The second version of \cite{HJLPPZ26} (7 October 2026) records the same orbit
+sizes $1,1,1,2,2$ for complex conjugation on the Nielsen class
+\cite[\S 3.1]{HJLPPZ26}.
+\end{remark}
+
+\section{Identification of the cover of Huang et al.}\label{sec:ident}
+
+\begin{proposition}\label{prop:ident}
+The triple printed in \cite[\S 3]{HJLPPZ26} lies in a $\cc$-fixed braid
+orbit (orbit $1$ of Table~\ref{tab:orbits}). Thus the cover underlying the
+realization of $\Mtt$ over $\Q$ is one of the three real covers of
+Theorem~\ref{thm:three}.
+\end{proposition}
+
+\begin{proof}
+Computation (Section~\ref{sec:comp}), confirmed by the formal proof of
+Section~\ref{sec:lean}, which reads the triple as printed in the second
+version of \cite{HJLPPZ26} (see Section~\ref{sec:conv}). A conceptual
+cross-check: the fixed
+point of $\GQ$ found in \cite{HJLPPZ26} has field of moduli $\Q\subset\R$,
+so it must be fixed by $\cc$; the value of the direct verification is that
+it certifies the chain of conventions (orientation, composition order,
+labelling of $23\mathrm{A}$ versus $23\mathrm{B}$) end to end, and that it
+\emph{names} the other two candidates.
+\end{proof}
+
+The two remaining real covers are explicit (Table~\ref{tab:orbits},
+orbits $0$ and $4$). The first version of \cite{HJLPPZ26} published only the
+rational cover; the second version determines the other six, whose common
+field of moduli is a sextic field with exactly two real places (see the
+answer to Question~\ref{q:partition}). By Theorem~\ref{thm:three} these two
+real places are orbits $0$ and $4$.
+
+\section{What is explained, what is measured, what remains}
+\label{sec:discussion}
+
+Write the seven covers as $a,b,c$ (fixed by $\cc$) and
+$\{d,\bar d\},\{e,\bar e\}$ (the two $\cc$-pairs). Since $\cc\in\GQ$, every
+$\GQ$-orbit is a union of the five blocks
+$\{a\},\{b\},\{c\},\{d,\bar d\},\{e,\bar e\}$, and the number of $\cc$-fixed
+points in an orbit equals the number of real places of its field of moduli.
+The possible $\GQ$-orbit partitions are therefore exactly the set partitions
+of the five blocks. Three regimes:
+
+\begin{enumerate}
+\item \emph{Forced, with zero computation.} $\Hsp(\R)\neq\emptyset$
+(Corollary~\ref{cor:parity}).
+\item \emph{Measured, by finite group theory.} Exactly three real points
+(Theorem~\ref{thm:three}); the rational cover, if one exists, lies on the
+explicit three-element shortlist $\{a,b,c\}$, listable in advance of any
+arithmetic.
+\item \emph{Arithmetic, not decidable combinatorially.} Whether some real
+point is rational. Transitivity ($L$ a septic field with three real
+places) remained consistent with (1) and (2), as did, for example, the
+partition $\{a\}\cup\{b,d,\bar d\}\cup\{c,e,\bar e\}$: a rational point
+together with two cubic fields of signature $(1,1)$. The latter pattern is
+not hypothetical. In the author's measurement of the $M_{24}$ passport
+$(2\mathrm{A},12\mathrm{B},5\mathrm{A})$, whose Nielsen class has three
+elements with exactly one fixed by $\cc$, the three covers form a single
+$\GQ$-orbit over the cubic field of discriminant $-460$, the $\cc$-fixed
+cover sitting at its unique real embedding: there, the real structure
+delivered a real place and \emph{not} a rational point.
+\end{enumerate}
+
+\begin{remark}[on the impossibility of a fully combinatorial explanation]
+If the $\GQ$-orbit partition of a Nielsen class were a function of the
+group-theoretic data alone, it would be computable, and questions of the
+form ``does some cover in this class have field of moduli $\Q$?'' would be
+decidable by finite group theory. The history of $\Mtt/\Q$, open for four
+decades while the complete combinatorial data of all its Nielsen classes lay
+in plain view, and unresolved by successively finer braid-theoretic
+invariants \cite{Hafner22}, argues that it is not. The archimedean place is
+the exception: by Lemma~\ref{lem:cc}, the real part of the $\GQ$-action
+\emph{is} combinatorial. On this reading, the content of the observation of
+\cite{HJLPPZ26} is located exactly in the gap between
+$\Hsp(\R)\neq\emptyset$ (free), $\#\Hsp(\R)=3$ (measured), and
+$\Hsp(\Q)\neq\emptyset$ (their discovery).
+\end{remark}
+
+\begin{question}\label{q:partition}
+The numerical data of \cite{HJLPPZ26} determines the full $\GQ$-orbit
+partition of the seven covers. Which set partition of the five blocks is it?
+In particular, do the two remaining real covers (orbits $0$ and $4$ of
+Table~\ref{tab:orbits}) also have field of moduli $\Q$ (in which case the
+passport yields further, inequivalent regular $\Mtt$-extensions of
+$\Q(t)$), or a real quadratic field, or cubic fields of signature $(1,1)$
+through orbits of the shape $\{b,d,\bar d\}$?
+\end{question}
+
+\noindent\emph{Answer.} The second version of \cite{HJLPPZ26} determines
+the partition \cite[\S\S 1.4, 3.7]{HJLPPZ26}: the $\GQ$-orbits have sizes $1$
+and $6$, so that $L\cong\Q\times F$ with
+\[
+F=\Q[x]/(x^6-x^5-3x^4-3x^3+x^2+5x+4),
+\]
+a field of discriminant $2^4\cdot 11\cdot 23^4$ and signature $(2,2)$ whose
+Galois closure has group $S_6$. In the notation above the partition is
+$\{a\}\cup\{b,c,d,\bar d,e,\bar e\}$: by Proposition~\ref{prop:ident} and
+Theorem~\ref{thm:three}, $a$ is orbit $1$ of Table~\ref{tab:orbits}, the two
+real places of $F$ are orbits $0$ and $4$, and its two complex places are the
+$\cc$-pairs $\{2,6\}$ and $\{3,5\}$. So the two remaining real covers have
+neither field of moduli $\Q$ nor a real quadratic one, and the passport has
+exactly one rational cover. This partition was allowed by (1) and (2) and
+forced by neither; what the real structure fixed in advance is its total
+signature $(1,0)+(2,2)=(3,2)$.
+
+\section{Computations, certification, and provenance}\label{sec:comp}
+
+All computational claims (Propositions~\ref{prop:orbits}
+and~\ref{prop:ident}, Theorem~\ref{thm:three}, and the count
+$|\Ni^{\mathrm{in}}|=7$) were established by two independent
+implementations (Sections~\ref{sec:first} and~\ref{sec:second}), and they are
+proved formally in Lean~4 (Section~\ref{sec:lean}).
+
+\subsection{First computation (8 July 2026)}\label{sec:first}
+A GAP-via-Sage script (\texttt{braid2.py}) enumerated the Nielsen class by
+fixing a representative $g_1$ of class $2$, scanning $g_3$ over the full
+conjugacy class $23\mathrm{B}$, deduplicating by the centralizer
+$C_{\Mtt}(g_1)$ (order $2688$), and filtering by generation; it then formed
+the braid closure of all orderings and computed the involution of
+Lemma~\ref{lem:cc} on the orbits, obtaining seven generating covers, a braid
+closure of $42=7\times 6$ classes, and exactly three fixed orbits. The
+provenance of this computation is as follows. The script itself was kept in
+an unversioned scratch directory of the project
+(\texttt{M23/route\_b/hurwitz\_scratch/}; file timestamp 8 July 2026, 16:35
+local time) and was not placed under version control at the time. What
+\emph{was} committed on 8 July 2026 is the result: the dated entry of the
+author's project notebook (\texttt{M23/m23\_hidden\_law.tex}, entry
+``Notebook entry (8 July 2026)'', subsection ``Three-branch, re-closed'')
+records, in commit \texttt{e0d601f} of the repository of
+Section~\ref{sec:data} (timestamp 2026-07-08 17:17:11 +04:00), that the
+passport $(23\mathrm{A},23\mathrm{B},2)$ has seven generating covers, braid
+closure $42=7\times 6$, and complex conjugation acting on the seven orbits
+with exactly three fixed, and it names \texttt{route\_b/hurwitz\_scratch} as
+the location of the script. That commit predates the posting of
+\cite{HJLPPZ26} on 9 August 2026 by one month. The notebook entry writes the
+involution as $(5\;1)(4\;3)$ in the orbit numbering produced by
+\texttt{braid2.py}; the numbering of Table~\ref{tab:orbits} is that of the
+second implementation, in which the same involution reads $(2\;6)(3\;5)$.
+The two differ by a relabelling of the orbits, and both have exactly three
+fixed points. We state the limits of this record plainly: the git history
+certifies the \emph{result} and its date; the script's own date rests on a
+file timestamp and on the notebook's reference to it. The script was added
+to the repository unchanged, together with its siblings, in commit
+\texttt{c24e424} of 7 October 2026 (tag \texttt{achiral-archive-v1}), whose
+accompanying file \texttt{PROVENANCE.md} records the SHA-256 digest and
+modification time of every file in the directory.
+
+\subsection{Second computation (5 October 2026)}\label{sec:second}
+An independent pure-Python implementation (\texttt{verify\_achiral.py}),
+free of computer-algebra dependencies, re-derives the full chain in $28$
+seconds: the conjugacy class size $|23\mathrm{B}^{\Mtt}|=443{,}520$ by
+conjugation breadth-first search; the Nielsen enumeration ($45{,}696$
+product-one hits with middle entry a $23$-cycle, of which $18{,}816$ in the
+mixed passport, falling into $7$ inner classes, each a free
+$C_{\Mtt}(g_1)$-orbit of size $2688$, all seven generating); the braid
+closure ($42$ classes, orbit sizes $[6^7]$, one class per ordering per
+orbit, proving Proposition~\ref{prop:orbits}); the involution
+$(2\;6)(3\;5)$ with fixed set $\{0,1,4\}$, proving Theorem~\ref{thm:three};
+and the location of the triple of \cite{HJLPPZ26} in orbit $1$ (proving
+Proposition~\ref{prop:ident}). Group membership uses Schreier--Sims.
+Simultaneous-conjugacy tests between product-one generating triples use
+transitive-pair propagation: a conjugator of one generating pair to another
+is determined by the image of a single point, so at most $23$ candidates
+arise, and validity is checked exactly. Such a conjugator is unique in
+$S_{23}$ (the centralizer of a generating pair is the trivial center), and
+it realizes conjugacy \emph{in} $\Mtt$ by the following standard lemma.
+
+\begin{lemma}\label{lem:selfnorm}
+$C_{S_{23}}(\Mtt)=1$ and $N_{S_{23}}(\Mtt)=\Mtt$.
+\end{lemma}
+
+\begin{proof}
+Let $C=C_{S_{23}}(\Mtt)$. The centralizer of a transitive group is
+semiregular, so $|C|$ divides $23$; if $|C|=23$ then $C$ is generated by a
+$23$-cycle $z$ and $\Mtt\subseteq C_{S_{23}}(z)=\langle z\rangle$, absurd;
+so $C=1$.
+
+Let $n\in S_{23}$ normalize $\Mtt$, and let $z\in\Mtt$ have order $23$. As
+$23$ divides $|\Mtt|=10{,}200{,}960=2^7\cdot 3^2\cdot 5\cdot 7\cdot 11\cdot 23$
+exactly once, $\langle z\rangle$ and $n\langle z\rangle n^{-1}$ are Sylow
+$23$-subgroups of $\Mtt$, so by Sylow's theorem $hn$ normalizes
+$\langle z\rangle$ for some $h\in\Mtt$. The normalizer of $\langle z\rangle$
+in $S_{23}$ has order $23\cdot 22$, and each of its elements is $z^j\mu$, with
+$0\le j<23$ and $\mu$ one of the $22$ permutations that fix a chosen point and
+conjugate $z$ to a power of itself. Hence $hn=z^j\mu$ for such $j$ and $\mu$,
+and $\mu=z^{-j}hn$ normalizes $\Mtt$. For one choice of $z$ and of an
+involution $t\in\Mtt$, a finite check shows that each of the $22$
+permutations $\mu$ either lies in $\Mtt$ or conjugates $t$ to a permutation
+outside $\Mtt$; the second alternative is impossible for an element
+normalizing $\Mtt$. So $\mu\in\Mtt$ and $n=h^{-1}z^j\mu\in\Mtt$.
+\end{proof}
+
+The second statement also follows from the first: $N_{S_{23}}(\Mtt)$ embeds in
+$\operatorname{Aut}(\Mtt)$, which equals $\Inn(\Mtt)\cong\Mtt$ since
+$\Out(\Mtt)=1$ \cite{ATLAS}. The proof above avoids that citation; it is the
+one checked formally in Section~\ref{sec:lean}, with $t=g_1$ and $z=g_2$ as
+printed in the second version of \cite{HJLPPZ26}.
+
+\subsection{Conventions}\label{sec:conv}
+Permutations act on the right. The triple of \cite[\S 3.1]{HJLPPZ26} is
+printed in two conventions. The first version (9 August 2026) lets $S_{23}$
+act on the left; the entrywise inverses of its printed cycles satisfy the
+product-one relation in our convention, and this normalized triple is the one
+located by the computation of Section~\ref{sec:second}. The second version
+(7 October 2026) lets $S_{23}$ act on the right, as here, and prints the two
+$23$-cycles in the opposite order: its printed triple $(a,b,c)$ satisfies the
+product-one relation in our convention as it stands, and the normalized triple
+of the first version is $(a^{-1},c^{-1},b^{-1})$. This is a cyclic rotation
+of $\cc(a,b,c)=(c^{-1},b^{-1},a^{-1})$, and for triples with product one a
+cyclic rotation is a composite of braid moves, since
+$Q_1(Q_2(x,y,z))=(z,x,y)$ when $xyz=1$. So by Lemma~\ref{lem:cc} the two
+readings give braid orbits interchanged by $\cc$; as orbit $1$ is
+$\cc$-fixed, both give orbit $1$, and the formal proof of
+Section~\ref{sec:lean} uses the second. The labels $23\mathrm{A}$,
+$23\mathrm{B}$ are fixed by declaring the class of the third entry of the
+normalized triple to be $23\mathrm{B}$; this is also the class of the third
+entry printed in the second version. The involution $\cc$ swaps the labels,
+so no statement in this paper depends on the choice.
+
+\subsection{Formal verification}\label{sec:lean}
+The statements listed below are proved in the interactive theorem prover
+Lean~4 \cite{dMU21} with its mathematical library Mathlib \cite{Mat20}, in
+the directory \texttt{lean/} of the repository
+\url{https://github.com/johnjanik/M23}. The group $\Mtt$ is defined there as
+the subgroup of $S_{23}$ generated by the permutations $g_1$, $g_2$ printed
+in the second version of \cite[\S 3.1]{HJLPPZ26}, and nothing about it is
+assumed: its order $10{,}200{,}960$ and a test for membership come from a
+stabilizer chain that Lean checks. The classes $2\mathrm{A}$, $23\mathrm{A}$,
+$23\mathrm{B}$ are those of the printed $g_1$, $g_2$, $g_3$; they are
+distinct, and $23\mathrm{B}=23\mathrm{A}^{-1}$. The statements are the
+following.
+\begin{itemize}
+\item $|\Ni^{\mathrm{in}}|=7$, with the seven classes represented by the rows
+of Table~\ref{tab:orbits}, each generating $\Mtt$, and the table as printed
+here (\texttt{ncard\_NiIn}, \texttt{NiIn\_eq}, \texttt{table\_as\_printed}).
+\item Proposition~\ref{prop:cc-inv}, for every commutative $\Q$-algebra
+(\texttt{realPtEquiv}).
+\item Corollary~\ref{cor:parity}, for every commutative $\Q$-algebra with
+finitely many complex points (\texttt{card\_realPt\_modEq},
+\texttt{nonempty\_realPt\_of\_odd}).
+\item Proposition~\ref{prop:orbits} (\texttt{proposition\_4\_1}).
+\item The combinatorial part of Lemma~\ref{lem:cc}: for $T$ with product one,
+the braid orbit of $\cc(T)$ contains $(g_1^{-1},g_3^{-1},g_2^{-1})$
+(\texttt{braidOrbit\_mirror}).
+\item Theorem~\ref{thm:three}, with the involution $(2\;6)(3\;5)$ and the
+fixed set $\{0,1,4\}$ (\texttt{theorem\_4\_4}).
+\item Proposition~\ref{prop:ident} and Theorem~\ref{thm:C}, for the triple as
+printed in the second version of \cite{HJLPPZ26} (\texttt{proposition\_5\_1},
+\texttt{theorem\_1\_3}).
+\item Lemma~\ref{lem:selfnorm}, by the proof given above
+(\texttt{centralizer\_M23}, \texttt{normalizer\_M23}).
+\end{itemize}
+Mathlib has no fundamental groups of punctured spheres, no Riemann existence
+theorem and no Hurwitz spaces. Theorems~\ref{thm:A} and~\ref{thm:B} are
+therefore proved from one explicit hypothesis, the structure
+\texttt{HurwitzData}, which records a bijection between $\Hsp(\C)$ and
+$\Ni^{\mathrm{in}}(c)$ under which complex conjugation acts on classes by
+$(a,b,c)\mapsto(a^{-1},c^{-1},b^{-1})$, that is, by Lemma~\ref{lem:cc}
+followed by a braid move (\texttt{theorem\_1\_1}, \texttt{theorem\_1\_2}).
+The hypothesis is an argument of these two theorems, not an axiom.
+
+Every theorem listed depends only on the three standard axioms of Lean with
+Mathlib (propositional extensionality, choice, and soundness of quotients):
+there is no \texttt{sorry}, no added axiom, and no evaluation by compiled
+code. The finite checks are evaluated by Lean's kernel. Their certificates
+(the stabilizer chain, conjugating elements, the $3795$ conjugates of $g_1$,
+words in the generators) are produced by untrusted scripts and checked by the
+kernel, so an error in a script can make the build fail but cannot make a
+false statement pass; the file \texttt{M23/Audit.lean} prints the axioms of
+each theorem and fails the build if they change. The count
+$|\Ni^{\mathrm{in}}|=7$, for instance, is proved by moving the second entry
+of a triple to a fixed $23$-cycle: the first entry is then one of the $3795$
+conjugates of $g_1$, of which $161$ pass a test for the class of the third
+entry, and these $161$ fall into seven orbits under the powers of the fixed
+$23$-cycle, one for each row of Table~\ref{tab:orbits}. Mathlib composes
+permutations from right to left; passing to inverses identifies the two
+conventions, so every formula of this note reads the same in Lean. With
+Lean~4.36.0 and Mathlib as pinned in the repository, \texttt{lake exe cache
+get} followed by \texttt{lake build M23.Achiral M23.Classes23} builds the
+part of the development used here.
+
+\subsection{Data availability}\label{sec:data}
+The entire project is publicly available at
+\begin{center}
+\url{https://codeberg.org/johnjanik/inverse_galois}
+\end{center}
+The scripts, the certification log, and a machine-readable record of
+Table~\ref{tab:orbits} are in the directory
+\texttt{M23/route\_b/hurwitz\_scratch/} of that repository
+(\texttt{braid2.py}, \texttt{verify\_achiral.py},
+\texttt{verify\_achiral.log}, \texttt{verify\_achiral\_result.json}, together
+with \texttt{PROVENANCE.md}), archived at tag \texttt{achiral-archive-v1}
+(commit \texttt{c24e424}). The July notebook entry cited in
+Section~\ref{sec:comp} is in \texttt{M23/m23\_hidden\_law.tex} and is recorded
+at its own commit \texttt{e0d601f}. The second computation needs only Python~3
+and runs as \texttt{python3 verify\_achiral.py}. The formal proofs of
+Section~\ref{sec:lean} are in the directory \texttt{lean/} of
+\url{https://github.com/johnjanik/M23}, at commit \texttt{b6628d3} or later.
+
+\appendix
+
+\section{The seven covers}\label{app:table}
+
+Table~\ref{tab:orbits} lists one representative triple per braid orbit, in
+the ordering $(2,23\mathrm{A},23\mathrm{B})$, in the right-action convention
+of Section~\ref{sec:comp}; every representative has the same first entry
+\[
+g_1=(1\,11)(2\,23)(3\,8)(4\,16)(5\,21)(7\,20)(15\,19)(18\,22).
+\]
+The involution $\cc$ acts as $(2\;6)(3\;5)$ on the orbit labels.
+
+\begin{table}[h]
+\footnotesize
+\begin{tabular}{@{}clcc@{}}
+\toprule
+orbit & representative $(g_2;\,g_3)$ & $\cc$-fixed & \\
+\midrule
+$0$ &
+\begin{tabular}[t]{@{}l@{}}
+$(1\,13\,19\,12\,4\,18\,10\,23\,16\,2\,15\,3\,20\,21\,7\,5\,14\,6\,11\,9\,22\,8\,17)$;\\
+$(1\,17\,3\,19\,13\,11\,6\,14\,21\,7\,5\,20\,8\,18\,16\,2\,4\,12\,15\,23\,10\,22\,9)$
+\end{tabular} & yes & \\[2pt]
+$1$ &
+\begin{tabular}[t]{@{}l@{}}
+$(1\,8\,17\,10\,19\,14\,21\,11\,5\,6\,4\,13\,20\,22\,2\,18\,3\,15\,12\,23\,9\,16\,7)$;\\
+$(1\,20\,13\,16\,9\,2\,18\,23\,12\,19\,10\,17\,3\,22\,7\,4\,6\,21\,14\,15\,8\,11\,5)$
+\end{tabular} & yes & \cite{HJLPPZ26} \\[2pt]
+$2$ &
+\begin{tabular}[t]{@{}l@{}}
+$(1\,3\,21\,22\,8\,15\,20\,9\,5\,4\,6\,19\,23\,18\,11\,16\,13\,14\,12\,17\,7\,10\,2)$;\\
+$(1\,23\,15\,3\,11\,22\,5\,9\,7\,17\,12\,14\,13\,4\,21\,8\,18\,2\,10\,20\,19\,6\,16)$
+\end{tabular} & no & \\[2pt]
+$3$ &
+\begin{tabular}[t]{@{}l@{}}
+$(1\,12\,15\,21\,2\,10\,8\,18\,9\,4\,14\,17\,19\,7\,13\,5\,20\,16\,11\,22\,6\,23\,3)$;\\
+$(1\,8\,10\,23\,6\,18\,3\,2\,5\,13\,20\,21\,19\,17\,14\,16\,7\,15\,12\,11\,4\,9\,22)$
+\end{tabular} & no & \\[2pt]
+$4$ &
+\begin{tabular}[t]{@{}l@{}}
+$(1\,22\,9\,13\,20\,3\,10\,6\,18\,14\,17\,21\,19\,11\,4\,5\,8\,12\,16\,7\,23\,15\,2)$;\\
+$(1\,23\,20\,13\,9\,18\,6\,10\,8\,21\,17\,14\,22\,11\,15\,2\,19\,5\,16\,12\,3\,7\,4)$
+\end{tabular} & yes & \\[2pt]
+$5$ &
+\begin{tabular}[t]{@{}l@{}}
+$(1\,9\,4\,22\,2\,13\,10\,16\,7\,18\,6\,20\,5\,15\,3\,17\,21\,12\,19\,11\,8\,14\,23)$;\\
+$(1\,2\,18\,20\,6\,22\,16\,10\,13\,23\,14\,3\,19\,12\,5\,7\,4\,9\,11\,15\,21\,17\,8)$
+\end{tabular} & no & \\[2pt]
+$6$ &
+\begin{tabular}[t]{@{}l@{}}
+$(1\,18\,3\,12\,13\,14\,10\,15\,9\,22\,5\,7\,11\,2\,16\,20\,8\,17\,23\,19\,6\,4\,21)$;\\
+$(1\,5\,18\,11\,20\,4\,6\,15\,10\,14\,13\,12\,8\,7\,21\,16\,23\,17\,3\,22\,9\,19\,2)$
+\end{tabular} & no & \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Representatives of the seven braid orbits (covers) of the passport
+$(2,23\mathrm{A},23\mathrm{B})$, with common $g_1$ as displayed above.
+Orbits $0$, $1$, $4$ are fixed by complex conjugation; the cover of
+\cite{HJLPPZ26} is orbit $1$.}
+\label{tab:orbits}
+\end{table}
+
+\section*{Acknowledgments}
+The computations of Section~\ref{sec:comp} were run as part of a broader
+measurement program on Mathieu-group passports.
+
+\section*{Disclosure of AI use}
+The author and Claude, an AI model developed by Anthropic, worked together
+on this project, including the second (certifying) implementation and the
+Lean formalization of Section~\ref{sec:comp}. AI (Claude) was used to write
+this manuscript. All mathematical claims of this note rest on the cited
+scripts and their logged outputs and on the Lean proofs, which Lean's kernel
+checks, and the author takes full responsibility for the content of the
+paper.
+
+\begin{thebibliography}{HJLPPZ26}
+
+\bibitem[ATLAS]{ATLAS} J.~H. Conway, R.~T. Curtis, S.~P. Norton,
+R.~A. Parker, R.~A. Wilson, \emph{Atlas of finite groups}, Oxford Univ.
+Press, Eynsham, 1985.
+
+\bibitem[CH85]{CH85} K.~Coombes, D.~Harbater, \emph{Hurwitz families and
+arithmetic Galois groups}, Duke Math. J. \textbf{52} (1985), no.~4,
+821--839.
+
+\bibitem[DD97]{DD97} P.~D\`ebes, J.-C. Douai, \emph{Algebraic covers: field
+of moduli versus field of definition}, Ann. Sci. \'Ecole Norm. Sup. (4)
+\textbf{30} (1997), no.~3, 303--338.
+
+\bibitem[DF90]{DF90} P.~D\`ebes, M.~Fried, \emph{Rigidity and real residue
+class fields}, Acta Arith. \textbf{56} (1990), no.~4, 291--323.
+
+\bibitem[dMU21]{dMU21} L.~de Moura, S.~Ullrich, \emph{The Lean~4 theorem
+prover and programming language}, in: Automated Deduction -- CADE 28, Lecture
+Notes in Comput. Sci., Springer, Cham, 2021, 625--635.
+
+\bibitem[Fri77]{Fri77} M.~Fried, \emph{Fields of definition of function
+fields and Hurwitz families---groups as Galois groups}, Comm. Algebra
+\textbf{5} (1977), no.~1, 17--82.
+
+\bibitem[FV91]{FV91} M.~D. Fried, H.~V\"olklein, \emph{The inverse Galois
+problem and rational points on moduli spaces}, Math. Ann. \textbf{290}
+(1991), no.~4, 771--800.
+
+\bibitem[H\"af22]{Hafner22} F.~H\"afner, \emph{Braid orbits and the Mathieu
+group $M_{23}$ as Galois group}, arXiv:2202.08222 (2022).
+
+\bibitem[HJLPPZ26]{HJLPPZ26} X.~Huang, B.~Jackson, K.-H. Lee, B.~Poonen,
+R.~Pries, S.~Zhang, \emph{The Mathieu group $M_{23}$ is a Galois group over
+$\Q$}, arXiv:2608.08538 (2026); version~1 of 9 August 2026, version~2 of
+7 October 2026.
+
+\bibitem[Mat20]{Mat20} The mathlib Community, \emph{The Lean mathematical
+library}, in: Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs (CPP 2020), ACM, New York, 2020, 367--381.
+
+\bibitem[MM18]{MM18} G.~Malle, B.~H. Matzat, \emph{Inverse Galois theory},
+2nd ed., Springer Monographs in Mathematics, Springer, Berlin, 2018.
+
+\end{thebibliography}
+
+\end{document}
