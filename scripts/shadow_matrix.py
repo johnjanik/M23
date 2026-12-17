@@ -126,7 +126,7 @@ def main():
             "A": (Y, "Already rationally."),
             "B": (O, "With coefficients in O_E, as over the character field."),
             "C": (Y + " at l = 2, 3 only", "Z_l[duads] and Z_l[heptads] are isomorphic exactly for l not 2, 3; one map A0 + A1 - 11 A2 is an isomorphism over Z[1/6] (data/integral_gassmann.json, Lean: no_equivariant_equiv over F_2)."),
-            "D": (N, "dim H^1(P^1, j_* G_0) = dim H^1(P^1, j_* Q) = 4 and dim H^1(P^1, j_* P_0) = 8 for all seven triples (paper/golay_m23.tex, Section 9)."),
+            "D": ("not separated by the dimensions tested", "dim H^1(P^1, j_* G_0) = dim H^1(P^1, j_* Q) = 4 and dim H^1(P^1, j_* P_0) = 8 for all seven triples (paper/golay_m23.tex, Section 9); equal dimensions do not decide isomorphism."),
         },
         "G-set": {
             "A": (Y, "Different G-sets (23 points against 22 fixed points)."),

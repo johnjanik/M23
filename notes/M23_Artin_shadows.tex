@@ -45,7 +45,7 @@
 
 \begin{document}
 \begin{abstract}
-The three candidate shadows of an arithmetic curve over $\FF_1$ (the prime-orbit geometry of Connes and Consani, the absolute shtuka, and arithmetic Gaussian geometry) are tested on the Artin motives of $\M$ over $\QQ$. The duad and heptad fields of an $\M$-polynomial have the same zeta function, and their motives are isomorphic with rational coefficients. We show that the integral permutation lattices are isomorphic over $\ZZ_\ell$ exactly for $\ell\ne 2,3$, with one explicit map that is an isomorphism over $\ZZ[1/6]$, and we prove in Lean that they are not isomorphic over $\FF_2$. Crystalline Frobenius data are fully faithful on Artin motives, already at a single prime when the Galois group is simple. A test matrix of seven realizations against four distinctions that $\M$ makes over $\QQ$ shows which realizations a definition must keep: Hodge data, cycle types and Euler factors over $\QQ$ see none of the three finer distinctions; the integral lattices at $2$ and $3$, the decomposition groups at $2$, and the $G$-set do. The decomposition and inertia groups of two $\M$-polynomials are found as subgroups of $\M$; the entropies they define separate the two fields at $2$ and nowhere else, although every count that the characters determine agrees.
+The three candidate shadows of an arithmetic curve over $\FF_1$ (the prime-orbit geometry of Connes and Consani, the absolute shtuka, and arithmetic Gaussian geometry) are tested on the Artin motives of $\M$ over $\QQ$. The duad and heptad fields of an $\M$-polynomial have the same zeta function, and their motives are isomorphic with rational coefficients. We show that the integral permutation lattices are isomorphic over $\ZZ_\ell$ exactly for $\ell\ne 2,3$, with one explicit map that is an isomorphism over $\ZZ[1/6]$, and we prove in Lean that they are not isomorphic over $\FF_2$. Crystalline Frobenius data are fully faithful on Artin motives, already at a single prime when the Galois group is simple. A test matrix of seven realizations against four distinctions that $\M$ makes over $\QQ$ shows which realizations a definition must keep: Hodge data, cycle types and Euler factors over $\QQ$ separate neither $23A$ from $23B$ nor the duad field from the heptad field; the integral lattices at $2$ and $3$, the decomposition groups at $2$, and the $G$-set do. The decomposition and inertia groups of two $\M$-polynomials are found as subgroups of $\M$; the entropies they define separate the two fields at $2$ and nowhere else, although every count that the characters determine agrees.
 \end{abstract}
 \maketitle
 
@@ -138,7 +138,7 @@ In \cite[Definition~4.1]{Syn} an absolute shtuka over $R$ is a tuple $(D,\mathrm
 \end{corollary}
 
 \begin{proof}
-A morphism $(f,(g_p))$ has $f$ commuting with all $\varphi_p$, so $f$ is $G$-equivariant by Theorem~\ref{thm:ff}, and $g_p=f\otimes\ZZ_p$ through the comparison isomorphisms. So $f$ is a rational $G$-map that is integral at every $p$, that is, an element of $\Hom_G(\ZZ^{X},\ZZ^{X'})$; conversely such a map defines a morphism, since $M$ and the comparison data are functorial in the étale algebra. Part (b) follows from Theorem~\ref{thm:integral}, and (c) from $\det u=\pm2^{789}3^{378}$.
+A morphism $(f,(g_p))$ has $f$ commuting with all $\varphi_p$, so $f$ is $G$-equivariant by Theorem~\ref{thm:ff}, and $g_p=f\otimes\ZZ_p$ through the comparison isomorphisms. So $f$ is a rational $G$-map that is integral at every $p$, that is, an element of $\Hom_G(\ZZ^{X},\ZZ^{X'})$; conversely each orbit matrix is the realization of a finite étale correspondence between $\Spec\mathcal O_{K_X}[1/N]$ and $\Spec\mathcal O_{K_{X'}}[1/N]$ (pull back, then trace), which respects $M$, the $\varphi_p$ and the comparison data. Part (b) follows from Theorem~\ref{thm:integral}, and (c) from $\det u=\pm2^{789}3^{378}$.
 \end{proof}
 
 For $f_1$ the primes $2$ and $3$ are both ramified; for $f_2$ the prime $3$ is unramified (Frobenius at $3$ has cycle type $2\cdot7\cdot14$), so there the obstruction sits at a good prime, in the lattice $M$. It is invisible to the local data at $3$ alone: over $W(\overline{\FF}_3)$ both lattices become $W^{X}$ with $\varphi$ permuting coordinates by Frobenius, which has the same cycle type on $X_2$ and $X_7$. It is the global rationality of $f$ (Theorem~\ref{thm:ff}) that turns a local integrality condition into the global one of Theorem~\ref{thm:integral}.
@@ -180,7 +180,7 @@ By \script{scripts/shadow_matrix.py} with GAP 4.16 and its character table libra
 \begin{table}[ht]
 \centering\small
 \caption{Which realizations separate the four distinctions (\script{data/shadow_matrix.json}). ``Yes, oriented'': once one of the two constituents of degree $770$, equivalently one $\sqrt{-23}$, is named.}\label{tab:matrix}
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.05}
 \begin{tabular}{@{}p{3.9cm}p{1.2cm}p{2.1cm}p{2.9cm}p{3.6cm}@{}}
 \toprule
 realization & (A) & (B) $23A/23B$ & (C) duads/heptads & (D) seven covers\\
@@ -190,7 +190,7 @@ Frobenius cycle types & yes & no & no & no (same classes)\\
 Euler factors over $\QQ$ & yes & no & no & rational one against the orbit of six\\
 Euler factors over character fields & yes & yes, oriented & no & not tested\\
 ramified local groups, real place & yes & no & yes, at $p=2$ only & real place: rational one against the other two real\\
-integral $\ell$-adic lattices & yes & yes, oriented & yes, at $\ell=2,3$ only & no (parabolic $H^1$)\\
+integral $\ell$-adic lattices & yes & yes, oriented & yes, at $\ell=2,3$ only & equal dimensions of parabolic $H^1$\\
 $G$-set & yes & yes & yes & yes\\
 \bottomrule
 \end{tabular}
@@ -198,7 +198,7 @@ $G$-set & yes & yes & yes & yes\\
 
 The entries of Table~\ref{tab:matrix} are justified as follows. Artin motives are pure of weight $0$ and type $(0,0)$, so the Gaussian law of \cite[Theorem~4.1]{AGG} has variance $0$ for all of them: the Gaussian shadow sees only the rank. Column (B): both classes act on the points as one $23$-cycle, all rational characters agree on them (Computation~\ref{comp:table}(i)), and the inertia group at $23$ (Section~\ref{sec:entropy}) is $23{:}11$, which contains elements of both classes; the trace of Frobenius on the motive $M_{1540}=M(\chi_{770})\oplus M(\overline{\chi}_{770})$, taken in $E=\End(M_{1540})\cong\QQ(\sqrt{-23})$, is a canonical element of $E$ equal to $b_{23}$ or its conjugate, but naming it is the choice of an orientation; the Steiner system on the roots makes that choice canonical, and the Frobenius signs in \script{data/frobenius_signs.json} are this invariant. Column (C): the Euler factors agree because the zeta functions do (Lean: \script{dedekindZeta_duadField_eq_heptadField}); the local groups and the integral lattices are Sections~\ref{sec:entropy} and~\ref{sec:integral}. Column (D): the Hurwitz scheme is $\Spec\QQ\sqcup\Spec L$ with $L$ sextic, complex conjugation fixes three of the seven classes, the rational cover is the only one with two real ovals, and all seven triples have the same parabolic cohomology dimensions $4$, $4$, $8$ \cite{GM}.
 
-The matrix has a simple shape. Every realization that factors through the $\QQ$-linear motive (rows $1$ to $3$) sees only distinction (A). Distinction (B) needs coefficients beyond $\QQ$ and an orientation. Distinction (C) needs either an integral structure at $2$ and $3$, or local or global permutation structure, that is, the algebra.
+The matrix has a simple shape. Every realization that factors through the $\QQ$-linear motive (rows $1$ to $3$) separates neither (B) nor (C), and of (D) at most what the field of moduli separates. Distinction (B) needs coefficients beyond $\QQ$ and an orientation. Distinction (C) needs either an integral structure at $2$ and $3$, or local or global permutation structure, that is, the algebra.
 
 \section{Intrinsic entropy from Artin data}\label{sec:entropy}
 The derivation of Gaussian geometry in \cite{AGG} realizes a prescribed entropy covariance but does not derive the entropy amplitudes, and its Remark~6.2 asks for an intrinsic calibration, ``perhaps through finite \'etale/Artin data''. Artin data do supply canonical partitions.
@@ -287,16 +287,17 @@ Items (1) and (3) are where the abelian problem gives no guidance: for an abelia
 \section{Summary and next question}\label{sec:next}
 \begin{enumerate}[label=(\roman*)]
 \item The duad and heptad motives are a single rational Artin motive with two integral forms, distinct exactly at $2$ and $3$ and equal over $\ZZ[1/6]$ through one explicit map; over $\FF_2$ the difference is proved in Lean.
-\item Crystalline Frobenius data are fully faithful on Artin motives, at a single prime for $\M$; so a definition keeping $(D,\varphi_p)$ cannot separate rationally isomorphic Artin motives, and a definition must keep integral data at $2$ and $3$, or the algebra structure, to separate the two fields.
+\item Crystalline Frobenius data are fully faithful on Artin motives, at a single prime for $\M$, so they cannot separate rationally isomorphic Artin motives; integral data at $2$ and $3$, or the algebra structure, can.
 \item In the synthesis category the two objects are distinct, but only through $T_2$ and $T_3$; the algebra structure separates them everywhere and removes the period freedom for these objects.
-\item Hodge data, the Gaussian shadow, cycle types and Euler factors over $\QQ$ see nothing beyond distinction (A).
+\item Hodge data, the Gaussian shadow, cycle types and Euler factors over $\QQ$ separate neither $23A$ from $23B$ nor the two fields.
 \item Artin data calibrate entropy intrinsically; the calibration separates the two fields at $2$ only, and it is a function of the $G$-set, not of the motive.
 \end{enumerate}
 
 \begin{question}\label{q:jac}
-The quotients $C_2=Y/H_2$ and $C_7=Y/H_7$ of the Galois closure $Y$ of the $\M$ cover have genus $46$, isogenous Jacobians and equal zeta functions \cite{GM}. Are $\Jac(C_2)[2]$ and $\Jac(C_7)[2]$ isomorphic as $\GQ$-modules? Theorem~\ref{thm:F2} is the analogous statement for the permutation modules, and $H^1(C_i)=H^1(Y)^{H_i}$, so the question is whether the $\FF_2$-difference between the permutation modules survives in weight one.
+The quotients $C_2=Y/H_2$ and $C_7=Y/H_7$ of the Galois closure $Y$ of the $\M$ cover have genus $46$, isogenous Jacobians and equal zeta functions \cite{GM}. Are $\Jac(C_2)[2]$ and $\Jac(C_7)[2]$ isomorphic as $\GQ$-modules? Theorem~\ref{thm:F2} answers this for the permutation modules; as $H^1(C_i)=H^1(Y)^{H_i}$, the question is whether that difference survives in weight one.
 \end{question}
 
+{\small
 \begin{thebibliography}{HJLPPZ26}
 \bibitem[3Sh]{3Sh} Spec $\ZZ$ over $\FF_1$ research project, \emph{Three shadows of absolute arithmetic geometry: towards a motivic dynamical Gestalt}, research note, 17 December 2026.
 \bibitem[AGG]{AGG} Spec $\ZZ$ over $\FF_1$ research project, \emph{Deriving arithmetic Gaussian geometry from the asymptotic tensor geometry of motivic shtukas}, research note, 17 December 2026.
@@ -314,4 +315,5 @@ The quotients $C_2=Y/H_2$ and $C_7=Y/H_7$ of the Galois closure $Y$ of the $\M$ 
 \bibitem[Syn]{Syn} J. Janik, \emph{The absolute shtuka: a synthesized candidate definition}, working note, 13 December 2026.
 \bibitem[Ulam]{Ulam} Ulam.ai, \emph{Shtukas over Spec $\ZZ$: definition, calculus and use}, working document, 15 December 2026.
 \end{thebibliography}
+}
 \end{document}
