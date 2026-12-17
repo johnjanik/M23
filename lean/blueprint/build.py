@@ -559,6 +559,8 @@ STATUS = {
                    "map_labelling_eq, sign_pow, isPlus_pow_iff, isMinus_g₂, isPlus_g₃"),
     "S7": ("done", "Mathieu.RealizesM23, sum_smul_eq, relation_eq_zero, heptad_sums_ne, "
                    "duad_sums_ne, heptad_sums_ne_of_gal, duad_sums_ne_of_gal"),
+    "S6": ("done", "Mathieu.finrank_invariants, card_orbits_mul, fixCnt_blockRep, natCard_orbits, "
+                   "finrank_invariants_table (with census_eq)"),
     "C8": ("done", "Mathieu.repG_h1, stabilizer_odd; PerfectCode.h1Vanishes, "
                    "PermModule.crossed_eq_coboundary; M23.Kit.chain_stab"),
     "PC1": ("done", "Parabolic.Zpar, Bpar, H1par"),
