@@ -40,6 +40,10 @@ import M23.AutSteiner
 import M23.Bases
 import M23.ClassVectors
 import M23.GL4
+import M23.CyclicCodes
+import M23.CyclicSteiner
+import M23.Invariants
+import M23.InvariantsLow
 
 /-- info: 'Mathieu.card_M23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
@@ -770,6 +774,162 @@ import M23.GL4
 /-- info: 'Mathieu.GL4.eq_top_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.GL4.eq_top_of_orders
+
+/-! ### The two cyclic Golay codes and their Steiner systems (GM Section 2.1) -/
+
+/-- info: 'Mathieu.X_pow_23_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.X_pow_23_sub_one
+
+/-- info: 'Mathieu.Gplus_perfect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Gplus_perfect
+
+/-- info: 'Mathieu.Gminus_perfect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Gminus_perfect
+
+/-- info: 'Mathieu.weights_Gplus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.weights_Gplus
+
+/-- info: 'Mathieu.weights_Gminus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.weights_Gminus
+
+/-- info: 'Mathieu.steiner_Gplus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.steiner_Gplus
+
+/-- info: 'Mathieu.steiner_Gminus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.steiner_Gminus
+
+/-- info: 'Mathieu.ncard_blocks_Gplus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_blocks_Gplus
+
+/-- info: 'Mathieu.ncard_blocks_Gminus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.ncard_blocks_Gminus
+
+/-- info: 'Mathieu.isBlock_shift_Gplus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isBlock_shift_Gplus
+
+/-- info: 'Mathieu.isBlock_shift_Gminus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isBlock_shift_Gminus
+
+/-- info: 'Mathieu.isBlock_mul_Gplus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isBlock_mul_Gplus
+
+/-- info: 'Mathieu.isBlock_mul_Gminus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isBlock_mul_Gminus
+
+/-- info: 'Mathieu.isBlock_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isBlock_neg_iff
+
+/-- info: 'Mathieu.map_neg_Gplus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.map_neg_Gplus
+
+/-- info: 'Mathieu.Gplus_ne_Gminus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Gplus_ne_Gminus
+
+/-! ### Two cyclic Steiner systems and the sign of an element of order 23 (GM Lemma 2.1, Definition 2.2) -/
+
+/-- info: 'Mathieu.map_golay_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.map_golay_of_shift
+
+/-- info: 'Mathieu.steiner_of_shift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.steiner_of_shift
+
+/-- info: 'Mathieu.steiner_of_shift_mem' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.steiner_of_shift_mem
+
+/-- info: 'Mathieu.map_alphaP' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.map_alphaP
+
+/-- info: 'Mathieu.map_alphaM' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.map_alphaM
+
+/-- info: 'Mathieu.isPlus_or_isMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isPlus_or_isMinus
+
+/-- info: 'Mathieu.not_isPlus_and_isMinus' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.not_isPlus_and_isMinus
+
+/-- info: 'Mathieu.map_labelling_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.map_labelling_eq
+
+/-- info: 'Mathieu.isMinus_g₂' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isMinus_g₂
+
+/-- info: 'Mathieu.isPlus_g₃' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isPlus_g₃
+
+/-- info: 'Mathieu.sign_pow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.sign_pow
+
+/-- info: 'Mathieu.isPlus_pow_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isPlus_pow_iff
+
+/-! ### The invariants J5 and J7 (GM Proposition 8.1 (i)) -/
+
+/-- info: 'Mathieu.isHeptad_of_fives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isHeptad_of_fives
+
+/-- info: 'Mathieu.mem_M23_of_fives' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.mem_M23_of_fives
+
+/-- info: 'Mathieu.rename_J5_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.rename_J5_iff
+
+/-- info: 'Mathieu.rename_J7_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.rename_J7_iff
+
+/-! ### Invariants of degree at most five (GM Proposition 8.1 (ii)) -/
+
+/-- info: 'Mathieu.isSymmetric_of_totalDegree_le_four' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.isSymmetric_of_totalDegree_le_four
+
+/-- info: 'Mathieu.exists_isSymmetric_sub_J5' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_isSymmetric_sub_J5
+
+/-- info: 'Mathieu.orbit_five_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.orbit_five_iff
+
+/-- info: 'Mathieu.card_fiveSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_fiveSet
+
+/-- info: 'Mathieu.card_not_fiveSet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_not_fiveSet
 
 /-! ### Theorems that use compiled evaluations -/
 
