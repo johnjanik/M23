@@ -40,6 +40,9 @@ import M23.AutSteiner
 import M23.Bases
 import M23.ClassVectors
 import M23.GL4
+import M23.Symplectic
+import M23.HeptadSums
+import M23.Molien
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
@@ -931,6 +934,76 @@ import M23.InvariantsLow
 #guard_msgs in
 #print axioms Mathieu.card_not_fiveSet
 
+/-! ### The stabilizer of W in Sp8(F2) and two Frobenius generators (four-qubit note, Theorem 2) -/
+
+/-- info: 'Mathieu.Sp.eq_D_mul_R' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.eq_D_mul_R
+
+/-- info: 'Mathieu.Sp.D_R_D' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.D_R_D
+
+/-- info: 'Mathieu.Sp.card_P' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.card_P
+
+/-- info: 'Mathieu.Sp.closure_eq_P' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.closure_eq_P
+
+/-- info: 'Mathieu.Sp.closure_g_h' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.Sp.closure_g_h
+
+/-- info: 'Mathieu.sum_smul_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.sum_smul_eq
+
+/-- info: 'Mathieu.relation_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.relation_eq_zero
+
+/-- info: 'Mathieu.heptad_sums_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_sums_ne
+
+/-- info: 'Mathieu.duad_sums_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.duad_sums_ne
+
+/-- info: 'Mathieu.heptad_sums_ne_of_gal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.heptad_sums_ne_of_gal
+
+/-- info: 'Mathieu.duad_sums_ne_of_gal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.duad_sums_ne_of_gal
+
+/-- info: 'Mathieu.fixCnt_eq_of_cycleType' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.fixCnt_eq_of_cycleType
+
+/-- info: 'Mathieu.fixCnt_blocks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.fixCnt_blocks
+
+/-- info: 'Mathieu.dp_spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.dp_spec
+
+/-- info: 'Mathieu.fixCnt_blockRep' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.fixCnt_blockRep
+
+/-- info: 'Mathieu.card_orbits_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.card_orbits_mul
+
+/-- info: 'Mathieu.finrank_invariants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.finrank_invariants
+
 /-! ### Theorems that use compiled evaluations -/
 
 /--
@@ -1060,3 +1133,30 @@ info: 'Mathieu.ncard_real_classVectors' depends on axioms: [propext,
 -/
 #guard_msgs in
 #print axioms Mathieu.ncard_real_classVectors
+
+/--
+info: 'Mathieu.sum_fixCnt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.sum_fixCnt
+
+/--
+info: 'Mathieu.natCard_orbits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.natCard_orbits
+
+/--
+info: 'Mathieu.finrank_invariants_table' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.finrank_invariants_table
