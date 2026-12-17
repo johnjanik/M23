@@ -429,12 +429,16 @@ node("D2", "K", 3, "The two stabilizers are not conjugate",
      "The centralizer of g1 lies in the stabilizer of Fix(g1) and fixes no duad "
      "(D5).", "GM 6", ["D5"])
 node("D3", "P", 4, "Gassmann implies equal zeta functions",
-     "In a Galois extension of Q with group Gamma, if two subgroups meet every "
-     "conjugacy class in the same number of elements, their fixed fields have "
-     "the same splitting type at every unramified prime, hence the same "
-     "Dedekind zeta function.",
-     "Perlis's theorem. Not in Mathlib; a self-contained piece of algebraic "
-     "number theory and the largest single proof in this plan.", "GM Cor 6.2")
+     "In a Galois extension of Q with group Gamma, if two subgroups have the same "
+     "permutation character (equivalently, meet every conjugacy class in the same "
+     "number of elements), then over every prime p their fixed fields have the same "
+     "number of primes of each inertia degree, hence the same number of ideals of "
+     "each norm and the same Dedekind zeta function.",
+     "Perlis's theorem, proved on Mathlib's decomposition and inertia groups and "
+     "Dedekind zeta function: the primes over p are counted by the orbits of the "
+     "decomposition group on the inertia orbits of the cosets (twisted Burnside "
+     "lemma, Moebius inversion over divisors), the ideals by their prime factors.",
+     "GM Cor 6.2")
 node("D4", "P", 4, "Cor 6.2: two fields of degree 253",
      "For every f over Q whose Galois group acts on the roots as M23, the duad "
      "field and the heptad field have degree 253, are arithmetically equivalent "
@@ -566,12 +570,13 @@ STATUS = {
     "S6": ("done", "Mathieu.finrank_invariants, card_orbits_mul, fixCnt_blockRep, natCard_orbits, "
                    "finrank_invariants_table (with census_eq)"),
     "S8": ("done", "Mathieu.ActsThroughM23, IsCovariant, natDegree_minpoly, exists_unique_tschirnhaus"),
-    "S9": ("part", "for any automorphism acting by an element of order 23: Mathieu.labelling_criterion, "
-                   "labelling_criterion_int, labelling_of_order_23; Frobenius elements (Dedekind) "
-                   "not formalized"),
-    "D4": ("part", "degree 253, not isomorphic, equal permutation characters: Mathieu.finrank_duadField, "
-                   "finrank_heptadField, duadField_not_equiv_heptadField, "
-                   "ncard_fixed_conj_duad_eq_heptad; equal zeta functions need D3"),
+    "S9": ("done", "Mathieu.labelling_criterion, labelling_criterion_int, labelling_of_order_23, "
+                   "frobenius_order_23, exists_frobenius, labelling_of_frobenius"),
+    "D3": ("done", "Perlis.card_mul_card_fixedBy, card_orbitSize_eq, card_primes_inertiaDeg_eq, "
+                   "card_absNorm_eq, dedekindZeta_eq"),
+    "D4": ("done", "Mathieu.finrank_duadField, finrank_heptadField, duadField_not_equiv_heptadField, "
+                   "ncard_fixed_conj_duad_eq_heptad, card_fixedBy_duad_eq_heptad, "
+                   "dedekindZeta_duadField_eq_heptadField"),
     "C8": ("done", "Mathieu.repG_h1, stabilizer_odd; PerfectCode.h1Vanishes, "
                    "PermModule.crossed_eq_coboundary; M23.Kit.chain_stab"),
     "PC1": ("done", "Parabolic.Zpar, Bpar, H1par"),

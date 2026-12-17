@@ -49,6 +49,9 @@ import M23.Tschirnhaus
 import M23.DuadHeptadFields
 import M23.Labelling
 import M23.ClassVectorsAll
+import M23.PerlisZeta
+import M23.DuadHeptadZeta
+import M23.Frobenius
 import M23.CyclicCodes
 import M23.CyclicSteiner
 import M23.Invariants
@@ -1046,6 +1049,48 @@ import M23.InvariantsLow
 #guard_msgs in
 #print axioms Mathieu.labelling_of_order_23
 
+/-- info: 'Mathieu.frobenius_order_23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.frobenius_order_23
+
+/-- info: 'Mathieu.exists_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.exists_frobenius
+
+/-- info: 'Mathieu.labelling_of_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.labelling_of_frobenius
+
+/-! ### Perlis's theorem (Gassmann's criterion, used for GM Corollary 6.2) -/
+
+/-- info: 'Perlis.card_mul_card_fixedBy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Perlis.card_mul_card_fixedBy
+
+/-- info: 'Perlis.card_orbitSize_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Perlis.card_orbitSize_eq
+
+/-- info: 'Perlis.inertiaDeg_psi_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Perlis.inertiaDeg_psi_mul
+
+/-- info: 'Perlis.card_primes_inertiaDeg_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Perlis.card_primes_inertiaDeg_eq
+
+/-- info: 'Perlis.card_absNorm_eq_of_equiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Perlis.card_absNorm_eq_of_equiv
+
+/-- info: 'Perlis.card_absNorm_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Perlis.card_absNorm_eq
+
+/-- info: 'Perlis.dedekindZeta_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Perlis.dedekindZeta_eq
+
 /-! ### Result F: the 57 class vectors, the kernel-checked parts -/
 
 /-- info: 'Nielsen.rhoCls_cls_iff' depends on axioms: [propext, Quot.sound] -/
@@ -1253,6 +1298,24 @@ info: 'Mathieu.ncard_fixed_conj_duad_eq_heptad' depends on axioms: [propext,
 -/
 #guard_msgs in
 #print axioms Mathieu.ncard_fixed_conj_duad_eq_heptad
+
+/--
+info: 'Mathieu.card_fixedBy_duad_eq_heptad' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.card_fixedBy_duad_eq_heptad
+
+/--
+info: 'Mathieu.dedekindZeta_duadField_eq_heptadField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Mathieu.census_eq._native.native_decide.ax_1_1]
+-/
+#guard_msgs in
+#print axioms Mathieu.dedekindZeta_duadField_eq_heptadField
 
 /-- info: 'Mathieu.vcensus_eq' depends on axioms: [propext, Mathieu.vcensus_eq._native.native_decide.ax_1_1] -/
 #guard_msgs in
