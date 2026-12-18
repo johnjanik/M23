@@ -26,6 +26,9 @@ import M23.Achiral
 import M23.FixedPoint
 import M23.LocalTails
 import M23.FramedLifts
+import M23.AffinePatch
+import M23.CentralDatum
+import M23.MomentRecurrence
 import M23.TensorDescent
 import M23.TailRecurrence
 import M23.TailArithmetic
@@ -1343,6 +1346,154 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.LocalTails.Interpolation.group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.LocalTails.Interpolation.group
+
+/-- info: 'Mathieu.LocalTails.Affine.regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Affine.regular
+
+/-- info: 'Mathieu.LocalTails.Affine.descend' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Affine.descend
+
+/-- info: 'Mathieu.LocalTails.Affine.glue' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Affine.glue
+
+/-- info: 'Mathieu.LocalTails.Affine.glueHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Affine.glueHom
+
+/-- info: 'Mathieu.LocalTails.Affine.commute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Affine.commute
+
+/-- info: 'Mathieu.LocalTails.Central.fourier' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.fourier
+
+/-- info: 'Mathieu.LocalTails.Central.orbit_log' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.orbit_log
+
+/-- info: 'Mathieu.LocalTails.Central.logarithmic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.logarithmic
+
+/-- info: 'Mathieu.LocalTails.Central.central' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.central
+
+/-- info: 'Mathieu.LocalTails.Relation.reduceTerm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Relation.reduceTerm
+
+/-- info: 'Mathieu.LocalTails.Bound.reduce' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Bound.reduce
+
+/-- info: 'Mathieu.LocalTails.Bound.action' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Bound.action
+
+/-- info: 'Mathieu.LocalTails.vand_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.vand_bound
+
+/-- info: 'Mathieu.LocalTails.vand_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.vand_ne
+
+/-- info: 'Mathieu.LocalTails.MomentJets.numerator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.MomentJets.numerator
+
+/-- info: 'Mathieu.LocalTails.MomentJets.tensor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.MomentJets.tensor
+
+/-- info: 'Mathieu.LocalTails.MomentJets.remainder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.MomentJets.remainder
+
+/-- info: 'Mathieu.LocalTails.MomentJets.interpolation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.MomentJets.interpolation
+
+/-- info: 'Mathieu.LocalTails.MomentJets.group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.MomentJets.group
+
+/-- info: 'Mathieu.LocalTails.divided' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.divided
+
+/-- info: 'Mathieu.LocalTails.rootRelation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.rootRelation
+
+/-- info: 'Mathieu.LocalTails.Series.kernel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.kernel
+
+/-- info: 'Mathieu.LocalTails.Series.truncate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.truncate
+
+/-- info: 'Mathieu.LocalTails.Series.cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.cost
+
+/-- info: 'Mathieu.LocalTails.Series.jets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.jets
+
+/-- info: 'Mathieu.LocalTails.Series.hensel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.hensel
+
+/-- info: 'Mathieu.LocalTails.Series.Centre.spec' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.Centre.spec
+
+/-- info: 'Mathieu.LocalTails.Series.Centre.group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.Centre.group
+
+/-- info: 'Mathieu.LocalTails.Series.Case.factor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.Case.factor
+
+/-- info: 'Mathieu.LocalTails.Series.Case.simple_fibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.Case.simple_fibre
+
+/-- info: 'Mathieu.LocalTails.Series.Case.exists_centre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.Case.exists_centre
+
+/-- info: 'Mathieu.LocalTails.Series.sorted_pass' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.sorted_pass
+
+/-- info: 'Mathieu.LocalTails.Series.tensor_rule' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.tensor_rule
+
+/-- info: 'Mathieu.LocalTails.Series.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.recurrence
+
+/-- info: 'Mathieu.LocalTails.Series.slot_of_division' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.slot_of_division
+
+/-- info: 'Mathieu.LocalTails.Series.verify_rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.verify_rows
+
+/-- info: 'Mathieu.LocalTails.Series.case_group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Series.case_group
 
 /-! ### Theorems that use compiled evaluations -/
 

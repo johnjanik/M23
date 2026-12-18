@@ -374,7 +374,7 @@ All names below lie in `Mathieu.LocalTails` except for the compiled
 implementation in `M23.Native.Tail`. From `lean/`, run
 
 ```sh
-lake build M23.FramedLifts M23.TailCertificate M23.TailArithmetic M23.TailRecurrence M23.TensorDescent
+lake build M23.AffinePatch M23.CentralDatum M23.TailCertificate M23.MomentRecurrence
 lake build
 ```
 
@@ -453,12 +453,96 @@ its ten-jet. The resulting detector and an equivariant action on its
 generic values give five-set preservation. With transitivity and the
 order witness, `Interpolation.group` gives M23.
 
-**Missing link.** The executable theorem says the specified test returns
-`some true`. Its interpretation as moments of the Hensel roots still needs
-a refinement proof for polynomial arrays, labels, trace arithmetic,
-and sparse tensor recurrence. One must then construct `Interpolation`,
-including its truncated tensor identity and weighted polynomial remainder,
-and verify the generic action, transitivity and inertia witness for the
-three maps. The kernel proof of `Interpolation.group` has no dependency
-on `tensor_check`. There is no unconditional Lean theorem here asserting
-the geometric group of any of the three specific polynomials.
+### Constructing the detector from a finite table
+
+The main implication is now
+[`Series.case_group`](../lean/M23/MomentRecurrence.lean).
+For one of the three explicit polynomials and its specified expansion
+centre, the inputs are a labelling of the fibre, a finite certificate
+for that labelling, an action on the roots fixing the coefficient field
+and parameter, transitivity, and an element whose order does not divide
+253. The conclusion is equality with M23. The proof constructs the
+interpolation data internally.
+
+1. [TailCentres](../lean/M23/TailCentres.lean) verifies degree, monicity,
+   and the identity $P=P'g$ for each polynomial. The three centres
+   $1,i+4,2$ are nonzero when $i^2=2i-5$. Thus $P-t_0$ and $P'$ are
+   coprime. Over an algebraically closed field of characteristic 23,
+   `Case.exists_centre` gives a labelling by 23 distinct simple roots.
+   The enumeration is arbitrary. Matching the executable orientation
+   requires a particular labelling.
+2. [HenselTails](../lean/M23/HenselTails.lean) lifts each simple root
+   over $k[[s]]$ for $P(X)=s+t_0$. The lifted derivative is a unit.
+   [MomentRecurrence](../lean/M23/MomentRecurrence.lean) derives the
+   five-slot differential system by the product rule, then proves by
+   induction that the finite table equals the series coefficients
+   through order ten. Sorting preserves the exponent sum and the
+   product in each heptad. Only the vanishing test needs sorted tuples.
+3. [RootJets](../lean/M23/RootJets.lean) takes the actual quotient
+   $k[[s]]/(s^{11})$. The Taylor vanishing region bounds the degrees
+   of the truncated moment polynomials. Repeated division by X gives
+   the layers of the divided difference. Layer j has degree at most
+   $22-j$. The identity follows inductively from
+   $P=X\operatorname{divX}(P)+P(0)$.
+4. [MomentJets](../lean/M23/MomentJets.lean) distributes the five
+   products of layers against the moments. It proves the truncated
+   tensor identity, constructs the derivative product and shows that
+   both have weight at most 110.
+5. [WeightedReduction](../lean/M23/WeightedReduction.lean) proves the
+   reduction lemma. If a root exponent is at least 23, remove 23 copies
+   and substitute the relation. Each term adds at most 22 copies and
+   has coefficient cost $23\deg(q_j)+j\leq23$. Induction on the sum
+   of root exponents terminates even in the constant term, where the
+   parameter degree may increase. The Vandermonde costs ten. Thus
+   $\Delta B(B-D)$ has a remainder with coefficient degrees at most
+   ten. The earlier split evaluation and jet argument now apply.
+   The same bounded expression gives equivariance from the action on
+   roots and the fixed parameter.
+
+**Remaining computation proof.** The compiled `tensor_check` returns
+`some true`. A proof interpreting that return value as a
+`Series.Certificate` is still required. Its four fields are the
+one-slot division identities, the initial heptad sums, the ten update
+equations, and the sorted vanishing tests. In particular this requires
+certifying the polynomial arrays, cyclic labelling and trace calculation,
+and relating sparse updates at sorted indices to the full table.
+`Series.case_group` has no dependency on compiled evaluation. It still
+requires the geometric action, transitivity and order witness. There is
+no unconditional Lean computation of the geometric groups here.
+
+### The central differential and affine patching
+
+[CentralDatum](../lean/M23/CentralDatum.lean) supplies an explicit
+Kummer function. Let $d=11-h$, take $r=b^{23}$, and for each square z
+in the prime field let $n_z$ be the integer representative of $z^h$.
+Then $r^{11}=b$ and $r^d=1$. Put
+
+$$
+U=\frac{\prod_z(x-z)^{n_z}}{\prod_z(x-rz)^{n_z}}.
+$$
+
+For a derivation with $D(x)=1$ killing the primitive twelfth root used
+to label the five positions, `Central.central` proves the formula of
+§4 for $D(U)/U$ away from the poles. The finite Fourier sum in
+`Central.fourier` isolates the exponent $10-d$. The logarithmic
+derivative is therefore verified without an assumption on residues
+implying logarithmicity.
+
+[AffinePatch](../lean/M23/AffinePatch.lean) proves a gluing theorem
+for a Noetherian ring R with a non-zero-divisor t. For the t-adic
+completion $\widehat R$ the square with the two localizations gives
+
+$$
+R \simeq R[1/t]\times_{\widehat R[1/t]}\widehat R
+$$
+
+in the sense of the universal property on elements and ring maps.
+Completion preserves injectivity of multiplication by t. Reducing
+modulo $t^n$ detects divisibility of a numerator by $t^n$, so one can
+clear denominators and recover a unique global section.
+`Affine.glueHom` applies this to morphisms from a given affine source
+to an affine target. Constructing the source cover from the pieces
+requires effective descent of the cover algebras. That step, the
+auxiliary and tame pieces, and projective algebraization remain open
+in the Wewers argument. Neither of these new lemmas provides an
+unconditional instance of `Reduction`.
