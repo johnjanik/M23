@@ -7,13 +7,13 @@ Lean with Mathlib (`propext`, `Classical.choice`, `Quot.sound`).  In particular 
 there uses `sorry`, a custom axiom, or compiled evaluation.
 
 **Theorems that use compiled evaluations.**  The last part lists the theorems that depend
-on one of the five compiled evaluations of the project (`native_decide`):
+on one of the six compiled evaluations of the project (`native_decide`):
 `Mathieu.census_eq` in `M23.CensusCount`, `Mathieu.cen_eq`, `Mathieu.ncensus_eq` in
 `M23.ClassCount`, and `Mathieu.vcensus_eq`, `Mathieu.vcensus_eq_r` in `M23.ClassVecCount`
-and `M23.ClassVecCountR`.  Lean records such an evaluation as an axiom named after the
+and `M23.ClassVecCountR`, plus `Mathieu.LocalTails.tensor_check` in `M23.TailCertificate`.  Lean records such an evaluation as an axiom named after the
 theorem, for example `Mathieu.census_eq._native.native_decide.ax_1_1`; it stands for trust
 in the Lean compiler and in the compiled functions of `M23Native.Census`,
-`M23Native.Classes` and `M23Native.ClassVec`.
+`M23Native.Classes`, `M23Native.ClassVec` and `M23Native.TailTensor`.
 The guards pin the dependency: each theorem uses the evaluations listed with it and the
 three standard axioms, and nothing else.
 
@@ -25,6 +25,11 @@ appears in the statement.
 import M23.Achiral
 import M23.FixedPoint
 import M23.LocalTails
+import M23.FramedLifts
+import M23.TensorDescent
+import M23.TailRecurrence
+import M23.TailArithmetic
+import M23.TailCertificate
 import M23.Normalizer
 import M23.Lagrangian
 import M23.ResultB
@@ -1227,7 +1232,125 @@ import M23.InvariantsLow
 #guard_msgs in
 #print axioms Mathieu.passports_census
 
+/-- info: 'Mathieu.LocalTails.adic_ext' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.adic_ext
+
+/-- info: 'Mathieu.LocalTails.boundary_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.boundary_lift
+
+/-- info: 'Mathieu.LocalTails.boundary_commutes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.boundary_commutes
+
+/-- info: 'Mathieu.LocalTails.Descent.etale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Descent.etale
+
+/-- info: 'Mathieu.LocalTails.Descent.lifting' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Descent.lifting
+
+/-- info: 'Mathieu.LocalTails.Descent.equivariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Descent.equivariant
+
+/-- info: 'Mathieu.LocalTails.Descent.natural' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Descent.natural
+
+/-- info: 'Mathieu.LocalTails.TwoTail.independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.TwoTail.independent
+
+/-- info: 'Mathieu.LocalTails.TwoTail.step' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.TwoTail.step
+
+/-- info: 'Mathieu.LocalTails.TwoTail.tags' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.TwoTail.tags
+
+/-- info: 'Mathieu.LocalTails.locations_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.locations_injective
+
+/-- info: 'Mathieu.LocalTails.location_signature' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.location_signature
+
+/-- info: 'Mathieu.LocalTails.location_harmonic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.location_harmonic
+
+/-- info: 'Mathieu.LocalTails.Reduction.patchData' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Reduction.patchData
+
+/-- info: 'Mathieu.LocalTails.Reduction.unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Reduction.unique
+
+/-- info: 'Mathieu.LocalTails.singleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.singleton
+
+/-- info: 'Mathieu.LocalTails.projector' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.projector
+
+/-- info: 'Mathieu.LocalTails.Interpolation.evaluation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Interpolation.evaluation
+
+/-- info: 'Mathieu.LocalTails.split_eval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.split_eval
+
+/-- info: 'Mathieu.LocalTails.decode_add' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.decode_add
+
+/-- info: 'Mathieu.LocalTails.decode_mul' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.decode_mul
+
+/-- info: 'Mathieu.LocalTails.euler_slot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.euler_slot
+
+/-- info: 'Mathieu.LocalTails.taylor_row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.taylor_row
+
+/-- info: 'Mathieu.LocalTails.jet_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.jet_zero
+
+/-- info: 'Mathieu.LocalTails.Interpolation.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Interpolation.vanishes
+
+/-- info: 'Mathieu.LocalTails.Interpolation.detects' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Interpolation.detects
+
+/-- info: 'Mathieu.LocalTails.Interpolation.preservesFive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Interpolation.preservesFive
+
+/-- info: 'Mathieu.LocalTails.Interpolation.group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Interpolation.group
+
 /-! ### Theorems that use compiled evaluations -/
+
+/-- info: 'Mathieu.LocalTails.tensor_check' depends on axioms: [propext,
+ Quot.sound,
+ Mathieu.LocalTails.tensor_check._native.native_decide.ax_1_1] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.tensor_check
 
 /--
 info: 'Mathieu.census_eq' depends on axioms: [propext, Mathieu.census_eq._native.native_decide.ax_1_1]
