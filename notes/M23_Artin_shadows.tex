@@ -1,0 +1,319 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{computation}[theorem]{Computation}
+\newtheorem{expectation}[theorem]{Expectation}
+\newtheorem{heuristic}[theorem]{Heuristic}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Qbar}{\overline{\QQ}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Sht}{\operatorname{Sht}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\M}{M_{23}}
+\newcommand{\GQ}{G_{\QQ}}
+\newcommand{\script}[1]{\nolinkurl{#1}}
+\makeatletter\g@addto@macro\UrlBreaks{\do\_\do\.\do\/}\makeatother
+
+\title[Artin motives of $M_{23}$ and the curve over $\mathbb F_1$]{Artin motives of $M_{23}$ as a test\\ of the arithmetic curve over $\mathbb F_1$}
+\date{17 December 2026. Working note of the $M_{23}$ Golay project.}
+
+\begin{document}
+\begin{abstract}
+The three candidate shadows of an arithmetic curve over $\FF_1$ (the prime-orbit geometry of Connes and Consani, the absolute shtuka, and arithmetic Gaussian geometry) are tested on the Artin motives of $\M$ over $\QQ$. The duad and heptad fields of an $\M$-polynomial have the same zeta function, and their motives are isomorphic with rational coefficients. We show that the integral permutation lattices are isomorphic over $\ZZ_\ell$ exactly for $\ell\ne 2,3$, with one explicit map that is an isomorphism over $\ZZ[1/6]$, and we prove in Lean that they are not isomorphic over $\FF_2$. Crystalline Frobenius data are fully faithful on Artin motives, already at a single prime when the Galois group is simple. A test matrix of seven realizations against four distinctions that $\M$ makes over $\QQ$ shows which realizations a definition must keep: Hodge data, cycle types and Euler factors over $\QQ$ separate neither $23A$ from $23B$ nor the duad field from the heptad field; the integral lattices at $2$ and $3$, the decomposition groups at $2$, and the $G$-set do. The decomposition and inertia groups of two $\M$-polynomials are found as subgroups of $\M$; the entropies they define separate the two fields at $2$ and nowhere else, although every count that the characters determine agrees.
+\end{abstract}
+\maketitle
+
+\section{Purpose, objects and labels}\label{sec:purpose}
+Three working notes of the $\Spec\ZZ$ over $\FF_1$ project propose that the scaling site of Connes and Consani, Scholze's shtukas and an arithmetic Gaussian geometry are shadows of one object \cite{3Sh}, derive the Gaussian layer from the tensor geometry of motivic shtukas \cite{AGG}, and give a candidate definition of the absolute shtuka over $R=\ZZ[1/N]$ \cite{Syn}. The note \cite{3Sh} ends with a first comparison problem for the abelian Artin category (its Problem~7.2) and asks that the next test be nonabelian Artin motives. This note carries out that test with $\M$, using what the $\M$ project already has: the group from the generators of \cite{HJLPPZ26}, the Golay code, the two $\M$-polynomials $f_1$, $f_2$ of the repository and their resolvents of degree $253$ (\script{data/golay_resolvents.json}).
+
+\subsection*{Objects}
+$G=\M$ acts on the set $X_1$ of $23$ points, on the set $X_2$ of $253$ duads and on the set $X_7$ of $253$ heptads of the Steiner system $S(4,7,23)$. For $f\in\{f_1,f_2\}$ with splitting field $L$ and $\Gal(L/\QQ)=G$, a transitive $G$-set $X=G/H$ has the field $K_X=L^{H}$ of degree $|X|$, and the Artin motive $h(X)=h^0(\Spec K_X)$, whose Betti realization is the permutation module $\QQ[X]$. The stabilizers $H_2=L_3(4){:}2$ of a duad and $H_7=2^4{:}A_7$ of a heptad have index $253$, are not conjugate, and have the same permutation character $1+22+230$ (Lean: \script{stabilizers_not_conj}, \script{card_fixedBy_duad_eq_heptad}). So $K_{X_2}$ and $K_{X_7}$ are arithmetically equivalent \cite{Per77} and not isomorphic, and $h(X_2)\cong h(X_7)$ as rational motives.
+
+\subsection*{Labels}
+As in \cite{MS}: a \emph{Theorem}, \emph{Proposition} or \emph{Corollary} is proved here or follows from the cited literature; a \emph{Computation} is a finite computation whose script is named and whose output is in \script{data/}; \emph{Expectation} and \emph{Heuristic} are not proved. The scripts are \script{scripts/integral_gassmann.py}, \script{scripts/shadow_matrix.py} with \script{scripts/gap/artin_shadows.g}, and \script{scripts/artin_entropy.py} with \script{scripts/gap/local_groups.g}; the Lean module is \script{lean/M23/DuadHeptadF2.lean}.
+
+\subsection*{Two remarks on the framing}
+(i) $\M$ is the Galois group of a Galois realization over $\QQ$, and through the Tannakian correspondence for Artin motives every faithful representation gives a motive with motivic Galois group $\M$. Among pure motives this is the only possibility: a motive with finite motivic Galois group has weight $0$ (the weight cocharacter is trivial on a finite group), so it is an Artin motive.
+
+(ii) $\M$ acts faithfully on no K3 surface. By Mukai \cite{Muk88} a finite group of symplectic automorphisms of a K3 surface is a subgroup of $\M$ with at least five orbits on $24$ points, which $\M$ (orbits $1+23$) is not; and for any finite group acting, the symplectic part is normal with cyclic quotient, which for the simple group $\M$ forces the action to be symplectic.
+
+\section{The integral theorem}\label{sec:integral}
+The orbits of $G$ on $X_2\times X_7$ are given by $|d\cap h|\in\{0,1,2\}$; let $A_0$, $A_1$, $A_2$ be the $253\times253$ matrices of these orbits (rows duads, columns heptads). Then $\Hom_{R[G]}(R[X_7],R[X_2])$ is free over any commutative ring $R$ with basis $A_0,A_1,A_2$. Let $R_1$, $R_2$ be the adjacency matrices of the Johnson scheme $J(23,2)$ on duads ($|d\cap d'|=1$, resp.\ $0$).
+
+\begin{computation}[\script{scripts/integral_gassmann.py}]\label{comp:orbitals}
+A duad lies in $21$ heptads, meets $112$ in one point and misses $120$ (orbits of sizes $5313$, $28336$, $30360$). The Steiner numbers $\lambda_2=21$, $\lambda_3=5$, $\lambda_4=1$ give
+\[
+A_2A_2^{T}=21I+5R_1+R_2,\qquad A_1A_2^{T}=16R_1+8R_2,\qquad A_0A_2^{T}=12R_2,
+\]
+checked on the matrices. $R_1$ and $R_2$ have eigenvalues $42,19,-2$ and $210,-20,1$ on the constituents $1$, $22$, $230$ of $\QQ[X_2]$; the minimal polynomials are checked with exact integer arithmetic.
+\end{computation}
+
+\begin{theorem}\label{thm:integral}
+For integers $a$, $b$, $c$,
+\[
+|\det(aA_0+bA_1+cA_2)|=2^{263}\,3^{126}\,|120a+112b+21c|\,|{-5a}+3b+2c|^{22}\,|a-2b+c|^{230}.
+\]
+Consequently $\ZZ_\ell[X_2]\cong\ZZ_\ell[X_7]$ as $\ZZ_\ell[G]$-modules if and only if $\ell\ne2,3$. The map $u=A_0+A_1-11A_2$ has $|\det u|=2^{789}3^{378}$ and is an isomorphism $\ZZ[1/6][X_7]\to\ZZ[1/6][X_2]$.
+\end{theorem}
+
+\begin{proof}
+By Computation~\ref{comp:orbitals}, $B=aA_0+bA_1+cA_2$ satisfies $BA_2^T=21c\,I+(16b+5c)R_1+(12a+8b+c)R_2$, which acts on the three constituents by
+\[
+21(120a+112b+21c),\qquad 48(-5a+3b+2c),\qquad 12(a-2b+c).
+\]
+For $(a,b,c)=(0,0,1)$ this gives $\det(A_2)^2=21^2\cdot96^{22}\cdot12^{230}$, so $|\det A_2|=7\cdot2^{285}\cdot3^{127}$, and dividing gives the formula. Since the $A_k$ span $\Hom$ over $\ZZ_\ell$, an isomorphism exists if and only if some $B$ with entries in $\ZZ_\ell$ has a unit determinant. For $\ell=2,3$ every determinant is divisible by $\ell$. For $\ell\ge5$ the forms take the values $1$, $-24$, $-12$ at $(1,1,-11)$, all prime to $\ell$.
+\end{proof}
+
+The formula is checked against ten exact determinants and the conclusion against the ranks of all combinations modulo $\ell=2,3,5,7,11,23$; the best ranks are $67$ modulo $2$ and $127$ modulo $3$ (\script{data/integral_gassmann.json}). Over $\FF_2$ there is a structural reason, which we formalized.
+
+\begin{theorem}[Lean: \script{Mathieu.no_equivariant_equiv}]\label{thm:F2}
+There is no $\M$-equivariant $\FF_2$-linear isomorphism $\FF_2[X_2]\to\FF_2[X_7]$. More precisely, every equivariant map from $\FF_2[X_2]$ to the Golay code $\mathcal G$ has rank at most $1$, while $\FF_2[X_7]\to\mathcal G$, $h\mapsto\mathbf 1_h$, is onto.
+\end{theorem}
+
+\begin{proof}
+Let $T\colon\FF_2[X_2]\to\mathcal G$ be equivariant and $v=T(\delta_{\{0,1\}})$. Then $v$ is fixed by the stabilizer of the duad $\{0,1\}$, in particular by two of its elements $s_1$, $s_2$ of orders $4$ and $3$, and a check over the $4096$ codewords shows that only $0$ and $\mathbf 1$ are fixed by both. These are fixed by $G$, which is transitive on duads, so $T$ sends every duad to $v$. The heptads span $\mathcal G$ by definition, and $\dim\mathcal G=12$. If $\varphi$ were an isomorphism, $T=\psi\circ\varphi$ with $\psi(h)=\mathbf 1_h$ would have rank $12$.
+\end{proof}
+
+The Lean module uses only the three standard axioms (guards in \script{M23/Audit.lean}). Dually, the computation gives equivariant maps of rank $22$ from $\FF_2[X_2]$ onto the even weight code and only rank $11$ from $\FF_2[X_7]$. No such codeword argument is available at $3$; there the obstruction is the factor $3^{126}$.
+
+\section{Frobenius data and the synthesis category}\label{sec:frobenius}
+Let $N\ge1$, let $L/\QQ$ be finite Galois unramified outside $N$ with $\Gamma=\Gal(L/\QQ)$, and let $V$ be a finite-dimensional $\QQ[\Gamma]$-module, an Artin motive. Its de Rham realization is $D(V)=(V\otimes_\QQ L)^{\Gamma}$, $\Gamma$ acting diagonally, a $\QQ$-vector space with $D(V)\otimes_\QQ L\cong V\otimes_\QQ L$. For $p\nmid N$ the crystalline realization is $D(V)\otimes\QQ_p$ with the crystalline Frobenius $\varphi_p$: choosing $\mathfrak P\mid p$ with decomposition group generated by $F=\Frob_{\mathfrak P}$, the isomorphism $D(V)\otimes\QQ_p\cong(V\otimes L_{\mathfrak P})^{\langle F\rangle}$ carries $\varphi_p$ to $1\otimes F$, which equals $\rho(F)^{-1}\otimes1$ there.
+
+\begin{theorem}[Frobenius data are fully faithful]\label{thm:ff}
+Let $V$, $V'$ be Artin motives as above and $S$ a set of primes not dividing $N$ whose Frobenius classes generate $\Gamma$ as a normal subgroup. A $\QQ$-linear map $f\colon D(V)\to D(V')$ with $f\varphi_p=\varphi'_pf$ for all $p\in S$ is $D(g)$ for a unique $g\in\Hom_\Gamma(V,V')$. If $\Gamma$ is simple, a single prime $p\nmid N$ that does not split completely in $L$ suffices.
+\end{theorem}
+
+\begin{proof}
+Put $W=\Hom_\QQ(V,V')$, with $\Gamma$ acting by conjugation, so that $D(W)$ is the space of $\QQ$-linear maps from $D(V)$ to $D(V')$, compatibly with $\varphi_p$. The map $f$ corresponds to an element $y\in W\otimes L$ fixed by $\rho(g)\otimes g$ for all $g\in\Gamma$. Let
+\[
+U=\{g\in\Gamma:(\rho(g)\otimes1)y=y\},
+\]
+a subgroup. It is normal: from $(\rho(h)\otimes h)y=y$ we get $(\rho(h)^{-1}\otimes1)y=(1\otimes h)y$, so for $u\in U$
+\[
+(\rho(huh^{-1})\otimes1)y=(\rho(h)\otimes1)(\rho(u)\otimes1)(1\otimes h)y=(\rho(h)\otimes h)y=y.
+\]
+The condition $f\varphi_p=\varphi'_pf$ says $F\in U$ for the Frobenius $F$ of one, hence every, prime above $p$. So $U=\Gamma$ under either hypothesis, and then $(1\otimes g)y=y$ for all $g$, that is $y\in W\otimes L^{\Gamma}=W$, and $y$ is $\Gamma$-invariant. Uniqueness holds because $D$ is faithful.
+\end{proof}
+
+By Chebotarev's theorem the set of all primes not dividing $N$ satisfies the hypothesis, which gives the full faithfulness of $(D,(\varphi_p)_{p\nmid N})$ on Artin motives unramified outside $N$. For $G=\M$ one non-split prime suffices; for the pair $(X_2,X_7)$ this is consistent with the fact that $\varphi_p$ has the same characteristic polynomial on both.
+
+\subsection*{The synthesis category}
+In \cite[Definition~4.1]{Syn} an absolute shtuka over $R$ is a tuple $(D,\mathrm{Fil};M;(\varphi_p)_{p\nmid N};(T_p)_p;(\iota_p);(c_p))$ with $T_p$ a $\ZZ_p$-lattice with $\GQ$-action for \emph{every} prime $p$, and a morphism is a $\QQ$-linear map $f$ of the $D$'s compatible with $\mathrm{Fil}$, $M$ and the $\varphi_p$, together with $\GQ$-equivariant maps $g_p\colon T_p\to T'_p$ for all $p$ compatible with $f$. For a finite $G$-set $X$ let $h(X)\in\Sht(R)$ be the object of \cite[Theorem~6.1]{Syn} attached to $\Spec\mathcal O_{K_X}[1/N]$, with $D=K_X$, $\mathrm{Fil}^0D=D$ and $T_p=\ZZ_p^{X}$, the functions on $X$, which is the permutation module $\ZZ_p[X]$.
+
+\begin{corollary}\label{cor:sht}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The morphisms are
+\[
+\Hom_{\Sht(R)}(h(X),h(X'))=\Hom_G(\ZZ^{X},\ZZ^{X'}),\quad \Hom_{\Sht(R)_\QQ}(h(X),h(X'))=\Hom_G(\QQ^{X},\QQ^{X'}).
+\]
+\item $h(X_2)$ and $h(X_7)$ are isomorphic in $\Sht(R)_\QQ$ and not in $\Sht(R)$, whatever $N$ is; an isomorphism fails exactly at $T_2$ and $T_3$.
+\item If the definition kept $T_p$ only for $p\nmid6$, the map $u$ of Theorem~\ref{thm:integral} would be an isomorphism $h(X_2)\cong h(X_7)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+A morphism $(f,(g_p))$ has $f$ commuting with all $\varphi_p$, so $f$ is $G$-equivariant by Theorem~\ref{thm:ff}, and $g_p=f\otimes\ZZ_p$ through the comparison isomorphisms. So $f$ is a rational $G$-map that is integral at every $p$, that is, an element of $\Hom_G(\ZZ^{X},\ZZ^{X'})$; conversely each orbit matrix is the realization of a finite étale correspondence between $\Spec\mathcal O_{K_X}[1/N]$ and $\Spec\mathcal O_{K_{X'}}[1/N]$ (pull back, then trace), which respects $M$, the $\varphi_p$ and the comparison data. Part (b) follows from Theorem~\ref{thm:integral}, and (c) from $\det u=\pm2^{789}3^{378}$.
+\end{proof}
+
+For $f_1$ the primes $2$ and $3$ are both ramified; for $f_2$ the prime $3$ is unramified (Frobenius at $3$ has cycle type $2\cdot7\cdot14$), so there the obstruction sits at a good prime, in the lattice $M$. It is invisible to the local data at $3$ alone: over $W(\overline{\FF}_3)$ both lattices become $W^{X}$ with $\varphi$ permuting coordinates by Frobenius, which has the same cycle type on $X_2$ and $X_7$. It is the global rationality of $f$ (Theorem~\ref{thm:ff}) that turns a local integrality condition into the global one of Theorem~\ref{thm:integral}.
+
+\subsection*{Algebra structure}
+The period space of \cite[\S8]{Syn} parametrizes the comparison data $c_p$ up to automorphisms, and Question~(Rigidity) there asks for a natural structure that selects countably many period points. For the objects $h(X)$ there is one: the multiplication of $K_X$.
+
+\begin{proposition}\label{prop:algebra}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If the comparison isomorphisms of $h(X)$ are required to be isomorphisms of $\QQ_p$-algebras, each $c_p$ is determined up to the finite group $\Aut(K_X\otimes\QQ_p)$, and the algebra objects are classified by $G$-sets; in particular $h(X_2)\not\cong h(X_7)$ as algebra objects, also in $\Sht(R)_\QQ$.
+\item For $X=X_1$, $X_2$, $X_7$ the field $K_X$ has no automorphism but the identity, because the stabilizers $M_{22}$, $L_3(4){:}2$, $2^4{:}A_7$ are maximal and not normal, hence self-normalizing. So $\varphi_p$ is of the form $\alpha\otimes1$ with $\alpha$ a ring endomorphism of $K_X$ only when $p$ splits completely in $L$, and then $\varphi_p=1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A finite étale algebra over $\QQ_p$ has a finite automorphism group. By Grothendieck's Galois theory, étale algebras whose lattices are compatible permutation modules are the same as finite $\GQ$-sets. (b) $\Aut(K_X)=N_G(H)/H$. If $\varphi_p=\alpha\otimes1$ then $\alpha$ respects the multiplication, so $\alpha=1$, and $\varphi_p=1$ on $\mathcal O_{K_X}\otimes\ZZ_p$ means that every residue field is $\FF_p$.
+\end{proof}
+
+Part (b) is the $\M$ form of the remark that the global operators $\Phi_n$ of \cite[\S8, Remark (Candidates)(iii)]{Syn} exist for rank-one objects only. For a cyclotomic field $\varphi_p=\sigma_p\otimes1$ for every $p\nmid N$, and Borger and de Smit showed that this is the only case: a finite étale $\QQ$-algebra with a $\Lambda$-structure that has an integral model lies in a product of cyclotomic fields \cite{BdS08}, \cite{Bor11}. The fields of $\M$ contain no abelian field but $\QQ$, so they lie outside every $\Lambda$-ring version of $\FF_1$.
+
+\section{The shadow test matrix}\label{sec:matrix}
+We test seven realizations that a definition of the arithmetic curve over $\FF_1$ might keep against four distinctions that $\M$ makes over $\QQ$:
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item the motive $h(X_1)/\QQ(0)$ of rank $22$ against $\QQ(0)^{22}$;
+\item a Frobenius element in $23A$ against one in $23B$, equivalently the motive of the character $\chi_{770}$ against its conjugate;
+\item the duad field against the heptad field;
+\item the seven covers of the Nielsen class $(2A,23A,23B)$ \cite{GM}.
+\end{enumerate}
+
+\begin{computation}\label{comp:table}
+By \script{scripts/shadow_matrix.py} with GAP 4.16 and its character table library:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The $12$ rational irreducible characters of $\M$ (degrees 1, 22, 90, 230, 231, 462, 253, 1540, 1792, 1980, 1035 and 2024) take equal values on $23a$ and $23b$; the power maps send $23a$ to $23b$ under $g\mapsto g^5$ and $g\mapsto g^{-1}$, and to $23a$ under $g\mapsto g^2$.
+\item The only irreducible characters separating $23a$ from $23b$ are the two of degree $770$: $\chi_{770}(23a)=b_{23}=\frac{-1+\sqrt{-23}}{2}$ and $\chi_{770}(23b)=-1-b_{23}$. On $\chi_{770}$ the eigenvalue $\zeta_{23}^k$ of an element of $23a$ has multiplicity $34$ when $k$ is a nonzero square modulo $23$ and $33$ otherwise.
+\item Every one of the $17$ classes has the same cycle type on duads and on heptads; the two permutation characters agree and decompose as $1+22+230$; the stabilizers are $\mathrm{PSL}(3,4){:}C_2$ and $C_2^4{:}A_7$, not conjugate in $S_{23}$.
+\end{enumerate}
+\end{computation}
+
+\begin{table}[ht]
+\centering\small
+\caption{Which realizations separate the four distinctions (\script{data/shadow_matrix.json}). ``Yes, oriented'': once one of the two constituents of degree $770$, equivalently one $\sqrt{-23}$, is named.}\label{tab:matrix}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}p{3.9cm}p{1.2cm}p{2.1cm}p{2.9cm}p{3.6cm}@{}}
+\toprule
+realization & (A) & (B) $23A/23B$ & (C) duads/heptads & (D) seven covers\\
+\midrule
+Hodge/Gaussian & no & no & no & no (all genus $4$)\\
+Frobenius cycle types & yes & no & no & no (same classes)\\
+Euler factors over $\QQ$ & yes & no & no & rational one against the orbit of six\\
+Euler factors over character fields & yes & yes, oriented & no & not tested\\
+ramified local groups, real place & yes & no & yes, at $p=2$ only & real place: rational one against the other two real\\
+integral $\ell$-adic lattices & yes & yes, oriented & yes, at $\ell=2,3$ only & equal dimensions of parabolic $H^1$\\
+$G$-set & yes & yes & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The entries of Table~\ref{tab:matrix} are justified as follows. Artin motives are pure of weight $0$ and type $(0,0)$, so the Gaussian law of \cite[Theorem~4.1]{AGG} has variance $0$ for all of them: the Gaussian shadow sees only the rank. Column (B): both classes act on the points as one $23$-cycle, all rational characters agree on them (Computation~\ref{comp:table}(i)), and the inertia group at $23$ (Section~\ref{sec:entropy}) is $23{:}11$, which contains elements of both classes; the trace of Frobenius on the motive $M_{1540}=M(\chi_{770})\oplus M(\overline{\chi}_{770})$, taken in $E=\End(M_{1540})\cong\QQ(\sqrt{-23})$, is a canonical element of $E$ equal to $b_{23}$ or its conjugate, but naming it is the choice of an orientation; the Steiner system on the roots makes that choice canonical, and the Frobenius signs in \script{data/frobenius_signs.json} are this invariant. Column (C): the Euler factors agree because the zeta functions do (Lean: \script{dedekindZeta_duadField_eq_heptadField}); the local groups and the integral lattices are Sections~\ref{sec:entropy} and~\ref{sec:integral}. Column (D): the Hurwitz scheme is $\Spec\QQ\sqcup\Spec L$ with $L$ sextic, complex conjugation fixes three of the seven classes, the rational cover is the only one with two real ovals, and all seven triples have the same parabolic cohomology dimensions $4$, $4$, $8$ \cite{GM}.
+
+The matrix has a simple shape. Every realization that factors through the $\QQ$-linear motive (rows $1$ to $3$) separates neither (B) nor (C), and of (D) at most what the field of moduli separates. Distinction (B) needs coefficients beyond $\QQ$ and an orientation. Distinction (C) needs either an integral structure at $2$ and $3$, or local or global permutation structure, that is, the algebra.
+
+\section{Intrinsic entropy from Artin data}\label{sec:entropy}
+The derivation of Gaussian geometry in \cite{AGG} realizes a prescribed entropy covariance but does not derive the entropy amplitudes, and its Remark~6.2 asks for an intrinsic calibration, ``perhaps through finite \'etale/Artin data''. Artin data do supply canonical partitions.
+
+\begin{definition}\label{def:chain}
+Let $X$ be a transitive $G$-set with the uniform measure, $p$ a prime, and $D\supseteq I$ the decomposition and inertia groups of a prime of $L$ above $p$. The \emph{local chain} of $X$ at $p$ releases the partitions
+\[
+X\ \longrightarrow\ I\backslash X\ \longrightarrow\ D\backslash X
+\]
+at the times $1$ (all inertia orbits) and $f\log p$ (the $f$ inertia orbits inside a $D$-orbit whose prime has residue degree $f$). In the calculus of \cite[\S3]{Ulam}, where $\|x\|^2=\int (x^*)^2$ is the sum over the jumps of the entropy profile of the time squared times the entropy lost, its norm is
+\[
+\|x_p\|^2=\frac1{|X|}\sum_{\mathfrak p}f_{\mathfrak p}e_{\mathfrak p}\log e_{\mathfrak p}+\sum_{\mathfrak p}(f_{\mathfrak p}\log p)^2\,\frac{e_{\mathfrak p}f_{\mathfrak p}}{|X|}\log f_{\mathfrak p},
+\]
+the sums over the primes $\mathfrak p$ of $K_X$ above $p$. The times are our choice, read off the mapping torus in which the orbit of $p$ has length $\log p$.
+\end{definition}
+
+At an unramified prime the chain is the cycle partition of $\Frob_p$, which is the same on $X_2$ and $X_7$ for every class (Computation~\ref{comp:table}(iii)). So all unramified chains agree, and so do their Chebotarev averages: the average entropy of the Frobenius partition is $3.291028$ on both duads and heptads ($1.105581$ on points).
+
+\begin{computation}[\script{scripts/artin_entropy.py}, PARI/GP and GAP]\label{comp:local}
+The stem fields of $f_1$ and $f_2$ are ramified at $\{2,3,23\}$ and $\{2,7,23\}$. Among the $204$ classes of subgroups of $\M$ (table of marks), the pairs $(D,I)$ whose orbits on points match the primes of the stem field, whose orbit lengths on duads and heptads match the local degrees of \script{data/gassmann_local.json}, with $D/I$ cyclic, $I$ having a normal Sylow $p$-subgroup $P$ with $I/P$ cyclic, and a generator of $D/I$ acting on $I/P$ by $x\mapsto x^p$, are:
+\begin{center}\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+& $p$ & $D$ & $I$ & primes $[e,f]$ of the duad field / heptad field\\
+\midrule
+$f_1$ & $2$ & $A_4{:}C_4$ & $A_4$ & differ (below)\\
+& $3$ & $QD_{16}$ & $C_8$ & equal: $27$ primes\\
+& $23$ & $23{:}11$ & $23{:}11$ & equal: one prime, $e=253$\\
+$f_2$ & $2$ & $(2^4{:}15){:}4$ & $2^4{:}15$ & $[3,1],[30,1],[60,1],[80,2]$ / $[5,1],[48,1],[60,2],[80,1]$\\
+& $7$ & $C_{14}$ & $C_2$ & equal: $21$ primes\\
+& $23$ & $23{:}11$ & $23{:}11$ & equal: one prime, $e=253$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each is unique except at $23$, where $D=23{:}11$ and $I\in\{23,\,23{:}11\}$ both fit; the discriminant decides. The conductor of the permutation character on points \cite[Ch.~VI, \S2]{Ser79} is $22+22b\,|G_1|/|G_0|$ for the break $b$ of $G_1=C_{23}$, that is $22+2b$ if $I=23{:}11$ and $22(1+b)$ if $I=C_{23}$, and $v_{23}(\mathrm{disc})$ of the stem field is $30$ for $f_1$ and $24$ for $f_2$; so $I=23{:}11$, with break $4$ and $1$, both prime to $11$ as they must be. For $f_1$ at $2$ the primes $[e,f]$ are
+\[
+\begin{aligned}
+\text{duad field:}\quad & [3,1]^5,[3,2],[4,2],[4,4]^2,[6,4],[12,2],[12,4]^3,\\
+\text{heptad field:}\quad & [1,1],[1,4],[4,1],[4,4],[6,2]^2,[6,4]^2,[12,1]^3,[12,2],[12,4]^2.
+\end{aligned}
+\]
+\end{computation}
+
+At $2$ the decomposition group $A_4{:}C_4$ of $f_1$ fixes one heptad and no duad, as the centralizer of $g_1$ does at $t=0$ \cite{GM}.
+
+\begin{proposition}\label{prop:counts}
+For every prime the two fields have the same number of primes above $p$ and the same number $\sum_{\mathfrak p}f_{\mathfrak p}$ of inertia orbits, while the entropies of the local chains differ at $p=2$ and agree at $3$, $7$ and $23$:
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & primes & inertia orbits & entropy lost at time $1$ & $\|x_2\|^2$\\
+\midrule
+$f_1$, $p=2$ & duads & $14$ & $35$ & $2.130392$ & $10.754809$\\
+& heptads & $14$ & $35$ & $2.151692$ & $9.312380$\\
+$f_2$, $p=2$ & duads & $4$ & $5$ & $4.158564$ & $5.000998$\\
+& heptads & $4$ & $5$ & $4.093867$ & $4.725692$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+The number of $D$-orbits and of $I$-orbits on $X$ is the inner product of the permutation character with the trivial character of $D$, resp.\ $I$, and the two permutation characters agree; the entropies are Computation~\ref{comp:local} (\script{data/artin_entropy.json}).
+\end{proof}
+
+So the answer to the calibration question is positive and limited. Artin data give canonical entropy amplitudes with no choice beyond the times, but these amplitudes are not functions on the $\QQ$-linear category of motives: whatever the characters determine agrees for the two fields, and the entropy differs because orbit sizes of a non-cyclic group are not determined by its character. At unramified primes, where the group is cyclic, the entropy is a function of the zeta function. An entropy that separates arithmetically equivalent fields must be read from the $G$-set, the same structure as in Proposition~\ref{prop:algebra}.
+
+\section{\texorpdfstring{$\M$}{M23} against existing theories of \texorpdfstring{$\FF_1$}{F1}}\label{sec:f1}
+\emph{$\Lambda$-rings.} Borger's $\FF_1$ is the category of $\Lambda$-rings, with descent data given by commuting Frobenius lifts \cite{Bor11}; Borger and de Smit show that its finite étale part over $\QQ$ with integral models is cyclotomic \cite{BdS08}. Proposition~\ref{prop:algebra}(b) makes this explicit for $\M$: the only Frobenius lifts that are ring endomorphisms of $K_{X_1}$, $K_{X_2}$, $K_{X_7}$ are trivial. An $\FF_1$-geometry that sees the $\M$ fields must give up global commuting Frobenius lifts and keep them prime by prime, as \cite{Syn} does.
+
+\emph{Prime orbits.} In the mapping torus of Connes and Consani \cite{CC24}, extended to abelian covers through class field theory \cite{CC25}, the monodromy of the orbit of $p$ is abelian. The coefficient test of \cite{PO} asks that $\det(1-q^{-s}F)$ along prime orbits recover Euler factors. For $\M$ the duad and heptad fields have the same length spectrum and the same permutation monodromy at every unramified prime, so no unramified prime-orbit invariant, abelian or not, separates them. The separation must come from the ramified orbits ($p=2$) or from integral coefficients at $2$ and $3$.
+
+\begin{problem}[Problem~7.2 of \cite{3Sh} for $\M$]\label{prob:72}
+Construct a realization of the Artin motives of $\M$ unramified outside $N$ in an explicitly defined candidate geometry such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item the objects $h(X_1)/\QQ(0)$ and $\QQ(0)^{22}$ are distinct, and $h(X_2)$, $h(X_7)$ are isomorphic as $\QQ$-linear objects but distinct as algebra objects and integrally at $2$ and $3$ (Theorem~\ref{thm:integral});
+\item at unramified primes the coefficient monodromy of the orbit of $p$ is the Frobenius class in $\M$, including the Steiner orientation of the classes $23A$, $23B$, which no rational trace sees;
+\item local Euler factors with the ramified convention are recovered at $2$, $3$, $7$, $23$, together with the groups $D\supseteq I$ of Computation~\ref{comp:local}, which separate $h(X_2)$ from $h(X_7)$ at $2$;
+\item the filtered and Gaussian realizations forget everything but the rank (Section~\ref{sec:matrix});
+\item in place of the abelian covers of class field theory, the construction is compatible with the arithmetic surface: the representation $\rho\colon\pi_1(U_{\ZZ[1/N]})\to\M$ of the cover of \cite{HJLPPZ26}, $U=\mathbb P^1\setminus\{0,\pm\sqrt{-23}\}$, with local monodromy $(2A,23A,23B)$, specializing to the $\M$ fields at rational points.
+\end{enumerate}
+\end{problem}
+
+Items (1) and (3) are where the abelian problem gives no guidance: for an abelian group, Gassmann equivalent subgroups are conjugate, and decomposition groups at ramified primes have orbit sizes determined by characters.
+
+\section{Summary and next question}\label{sec:next}
+\begin{enumerate}[label=(\roman*)]
+\item The duad and heptad motives are a single rational Artin motive with two integral forms, distinct exactly at $2$ and $3$ and equal over $\ZZ[1/6]$ through one explicit map; over $\FF_2$ the difference is proved in Lean.
+\item Crystalline Frobenius data are fully faithful on Artin motives, at a single prime for $\M$, so they cannot separate rationally isomorphic Artin motives; integral data at $2$ and $3$, or the algebra structure, can.
+\item In the synthesis category the two objects are distinct, but only through $T_2$ and $T_3$; the algebra structure separates them everywhere and removes the period freedom for these objects.
+\item Hodge data, the Gaussian shadow, cycle types and Euler factors over $\QQ$ separate neither $23A$ from $23B$ nor the two fields.
+\item Artin data calibrate entropy intrinsically; the calibration separates the two fields at $2$ only, and it is a function of the $G$-set, not of the motive.
+\end{enumerate}
+
+\begin{question}\label{q:jac}
+The quotients $C_2=Y/H_2$ and $C_7=Y/H_7$ of the Galois closure $Y$ of the $\M$ cover have genus $46$, isogenous Jacobians and equal zeta functions \cite{GM}. Are $\Jac(C_2)[2]$ and $\Jac(C_7)[2]$ isomorphic as $\GQ$-modules? Theorem~\ref{thm:F2} answers this for the permutation modules; as $H^1(C_i)=H^1(Y)^{H_i}$, the question is whether that difference survives in weight one.
+\end{question}
+
+{\small
+\begin{thebibliography}{HJLPPZ26}
+\bibitem[3Sh]{3Sh} Spec $\ZZ$ over $\FF_1$ research project, \emph{Three shadows of absolute arithmetic geometry: towards a motivic dynamical Gestalt}, research note, 17 December 2026.
+\bibitem[AGG]{AGG} Spec $\ZZ$ over $\FF_1$ research project, \emph{Deriving arithmetic Gaussian geometry from the asymptotic tensor geometry of motivic shtukas}, research note, 17 December 2026.
+\bibitem[BdS08]{BdS08} J. Borger, B. de Smit, \emph{Galois theory and integral models of $\Lambda$-rings}, Bull. Lond. Math. Soc. \textbf{40} (2008), 439--446. \href{https://doi.org/10.1112/blms/bdn024}{doi:10.1112/blms/bdn024}.
+\bibitem[Bor11]{Bor11} J. Borger, \emph{The basic geometry of Witt vectors, I: The affine case}, Algebra Number Theory \textbf{5} (2011), 231--285. \href{https://doi.org/10.2140/ant.2011.5.231}{doi:10.2140/ant.2011.5.231}.
+\bibitem[CC24]{CC24} A. Connes, C. Consani, \emph{Knots, primes and the adele class space}, arXiv:2401.08401 (2024).
+\bibitem[CC25]{CC25} A. Connes, C. Consani, \emph{Knots, primes and class field theory}, arXiv:2501.06560 (2025).
+\bibitem[GM]{GM} J. A. Janik, \emph{The Golay code and the arithmetic of the Mathieu $M_{23}$ cover}, draft, \script{paper/golay_m23.tex} in this repository.
+\bibitem[HJLPPZ26]{HJLPPZ26} X. Huang, B. Jackson, K.-H. Lee, B. Poonen, R. Pries, S. Zhang, \emph{The Mathieu group $M_{23}$ is a Galois group over $\mathbb{Q}$}, arXiv:2608.08538v2 (2026).
+\bibitem[MS]{MS} \emph{The $M_{23}$ cover and shtukas: a reading of the Golay results}, \script{notes/M23_and_shtukas.tex} in this repository, 11 December 2026.
+\bibitem[Muk88]{Muk88} S. Mukai, \emph{Finite groups of automorphisms of K3 surfaces and the Mathieu group}, Invent. Math. \textbf{94} (1988), 183--221. \href{https://doi.org/10.1007/BF01394352}{doi:10.1007/BF01394352}.
+\bibitem[Per77]{Per77} R. Perlis, \emph{On the equation $\zeta_K(s)=\zeta_{K'}(s)$}, J. Number Theory \textbf{9} (1977), 342--360. \href{https://doi.org/10.1016/0022-314X(77)90070-1}{doi:10.1016/0022-314X(77)90070-1}.
+\bibitem[PO]{PO} \emph{Prime orbits, modular time and shtukas over Spec $\ZZ$}, working note, 16 December 2026.
+\bibitem[Ser79]{Ser79} J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979. \href{https://doi.org/10.1007/978-1-4757-5673-9}{doi:10.1007/978-1-4757-5673-9}.
+\bibitem[Syn]{Syn} J. Janik, \emph{The absolute shtuka: a synthesized candidate definition}, working note, 13 December 2026.
+\bibitem[Ulam]{Ulam} Ulam.ai, \emph{Shtukas over Spec $\ZZ$: definition, calculus and use}, working document, 15 December 2026.
+\end{thebibliography}
+}
+\end{document}

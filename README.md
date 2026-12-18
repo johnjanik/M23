@@ -47,7 +47,8 @@ m23golay/     library: permutations, Golay codes, M23 from the HJLPPZ generators
 scripts/      verification and data-generation scripts (see below)
 data/         computed data (JSON): group facts, L-polynomials, resolvents, invariants
 paper/        manuscript; tables are generated from data/ by scripts/make_tables.py
-notes/        the original research note; M23_and_shtukas.tex (the shtuka reading)
+notes/        the original research note; M23_and_shtukas.tex (the shtuka reading);
+              M23_Artin_shadows.tex (Artin motives as a test of the curve over F_1)
 refs/         the author's earlier paper
 tests/        fast regression tests
 ```
@@ -91,6 +92,10 @@ redistributed here). Then:
 | `python3 scripts/gassmann_local.py` | factors the duad and heptad resolvents of f1, f2 over Q_p at the ramified primes (PARI): the two fields of degree 253 differ at p = 2 and nowhere else; writes `data/gassmann_local.json` | 17 min |
 | `gap -q scripts/gap/m23_parabolic_ranks.g < /dev/null` | ranks of the Galois representations H^1(P^1, j_* V) for the 17 characters of M23 and for the 2-modular modules 11, 44, 120 | 1 min |
 | `python3 scripts/make_tables.py` | regenerates `paper/tables/*.tex` | instant |
+| `python3 scripts/integral_gassmann.py` | the duad and heptad permutation lattices over Z_l: the determinant of every equivariant map, isomorphism exactly for l ≠ 2, 3, one map invertible over Z[1/6], the Golay witness at 2; writes `data/integral_gassmann.json` | 10 s |
+| `python3 scripts/artin_entropy.py` | decomposition and inertia groups of f1, f2 at 2, 3, 7, 23 as subgroups of M23 (PARI and GAP), the primes [e, f] of the duad and heptad fields, entropies of the local chains; writes `data/artin_entropy.json` | 10 s |
+| `python3 scripts/shadow_matrix.py` | the shadow test matrix of `notes/M23_Artin_shadows.tex` from the character table (GAP) and the files above; writes `data/shadow_matrix.json` | 5 s |
+| `python3 scripts/verify_artin_note.py` and `gap -q scripts/gap/verify_integral.g` | independent checks of `notes/M23_Artin_shadows.tex`: every number of the note recomputed from the data files, and the integral theorem with GAP's own M23 and the MeatAxe | 40 s |
 
 The degree 253 resolvents in `data/golay_resolvents.json` are produced by
 `m23golay.arith.heptad_resolvent` and `duad_resolvent` (about 15 s each).
@@ -119,6 +124,24 @@ is new there, with code:
   account for W and for the rational 23-torsion class of the twisted Jacobian.
 
 None of this is in the manuscript yet.
+
+## Artin motives and the curve over F_1
+
+`notes/M23_Artin_shadows.tex` (PDF next to it) tests candidate definitions of Spec Z over F_1
+on the Artin motives of M23:
+
+- The duad and heptad permutation lattices are isomorphic over Z_l exactly for l ≠ 2, 3; the
+  determinant of a A0 + b A1 + c A2 is 2^263 3^126 |120a+112b+21c| |-5a+3b+2c|^22 |a-2b+c|^230,
+  and A0 + A1 - 11 A2 is an isomorphism over Z[1/6]. Over F_2 the non-isomorphism is proved in
+  Lean (`lean/M23/DuadHeptadF2.lean`).
+- Crystalline Frobenius data are fully faithful on Artin motives, at a single non-split prime
+  when the Galois group is simple; in the absolute shtuka category the two motives differ only
+  through the lattices at 2 and 3.
+- The shadow test matrix: Hodge data, cycle types and Euler factors over Q separate none of
+  23A/23B, duads/heptads and the seven covers; the decomposition groups at 2, the lattices at
+  2 and 3 and the G-set do.
+- Decomposition and inertia groups at the ramified primes as subgroups of M23, and the entropies
+  they define: these differ for the two fields at 2 and nowhere else.
 
 ## Handoff to RustMath
 

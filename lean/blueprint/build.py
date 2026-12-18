@@ -458,6 +458,15 @@ node("D7", "X", 0, "253 is the least such index",
      "No two non-conjugate subgroups of index below 253 are Gassmann equivalent.",
      "Needs all 204 classes of subgroups of M23 (computed with GAP's table of "
      "marks). Stays a cited computation.", "GM Prop 6.1")
+node("D8", "K", 4, "F2[duads] and F2[heptads] are not isomorphic",
+     "The permutation modules of M23 on duads and on heptads over F2 are not "
+     "isomorphic, although their permutation characters agree (D1): an "
+     "equivariant map from F2[duads] to the Golay code has rank at most 1, "
+     "while the heptads span it.",
+     "Two elements of the stabilizer of the duad {0, 1}, of orders 4 and 3, fix "
+     "only the codewords 0 and 1 (a check over the 4096 codewords); M23 is "
+     "transitive on duads (M3).",
+     "Artin note Thm 2.3", ["D1", "C1", "C2", "C3", "M3", "M4"])
 
 # ---------------------------------------------------------------- E, F
 node("E1", "K", 3, "Involutions fix a heptad",
@@ -592,6 +601,8 @@ STATUS = {
                    "ker_domRestrict₂; Mathieu.exists_theta, theta_count_Ni"),
     "B1": ("done", "Mathieu.resultB_dimensions, finrank_H1par_Ni, finrank_WG_Ni, orthogonal_WG_Ni, cupP0_nondegenerate, cupP0_self, basisH1par, basisWG, WG_eq_span"),
     "D2": ("done", "Mathieu.heptad_stabilizer_moves_duad, stabilizers_not_conj"),
+    "D8": ("done", "Mathieu.no_equivariant_equiv, duad_image_le, heptadSum_rep, "
+                   "golay_le_range, fixed_golay, stab_fix_check"),
     "D5": ("done", "Mathieu.Cen_eq, mem_Cen_iff, card_centralizer_g₁, cen_orbits_heptads, "
                    "cen_orbits_duads, cen_moves_duad"),
     "E1": ("done", "Mathieu.involution_fix, involution_fix_card"),
@@ -659,7 +670,7 @@ PANELS = [
      "The equality of the two permutation characters is checked on every "
      "element. With Perlis's theorem it gives the arithmetic equivalence of the "
      "two fields of degree 253 for every M23-polynomial.",
-     ["D1", "D2", "D3", "D4", "D5", "D6", "D7"]),
+     ["D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"]),
     ("EF", "Results E and F: real structure and other class vectors",
      "Part (i) is a complete theorem about polynomials. The oval count and the "
      "action on W are formal as combinatorics; their geometric meaning is "
