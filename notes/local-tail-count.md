@@ -25,9 +25,10 @@ This is a written mathematical argument with **partial formalization**.
 [LocalTails.lean](../lean/M23/LocalTails.lean) proves the polynomial
 identities, the group implication from five-set preservation, the residue
 equations, and the exhaustion and orbit theorems under the explicit
-structure `PatchData`. No instance of that structure is constructed in Lean.
-The geometric arguments giving its fields, the special-map theorem, and the
-Python tensor calculation remain outside the kernel.
+structure `PatchData`. The next layer constructs `PatchData` from a family of framed lifts and
+a marked reduction map. The compiled Lean tensor test is independent of
+Python. Both arguments have open geometric or algebraic inputs detailed
+in [§8](#8-lean-proof-boundary).
 
 ## 1. Choosing signatures
 
@@ -365,5 +366,99 @@ ordered primitive cycle, and `transport` gives the Frobenius permutation
 on positions. The structure assumes neither surjectivity onto all seven
 points nor the desired fibre sizes. The theorems `exhaust`,
 `inertia_fibre`, `local_orbit`, `local_degrees` and `harmonic_unique`
-supply the finite argument. The translation from §5 to these hypotheses
-is mathematical prose, not a formalization of stable reduction.
+supply the finite argument. Section 8 describes how much of §5 now has a Lean proof.
+
+## 8. Lean proof boundary
+
+All names below lie in `Mathieu.LocalTails` except for the compiled
+implementation in `M23.Native.Tail`. From `lean/`, run
+
+```sh
+lake build M23.FramedLifts M23.TailCertificate M23.TailArithmetic M23.TailRecurrence M23.TensorDescent
+lake build
+```
+
+### From the closed boundary to the ordered Nielsen set
+
+[BoundaryLifting](../lean/M23/BoundaryLifting.lean) proves the affine
+boundary step of Wewers §4.2.3. For formally étale R-algebras A, B
+complete for ideals I, J, respectively, an R-algebra isomorphism
+$A/I \simeq B/J$ lifts uniquely to an R-algebra isomorphism
+$A \simeq B$. Formal smoothness gives maps in both directions.
+Formal unramifiedness and separatedness give uniqueness and prove that
+the composites are identities. The same uniqueness lifts a commuting
+square of automorphisms, so equivariance can be checked on the closed
+fibre.
+
+[FramedLifts](../lean/M23/FramedLifts.lean) applies this to an indexed
+family of boundary problems. For each patch, `Descent.etale` proves that
+there is exactly one family of lifted boundary identifications.
+`Descent.lifting` composes this with effective patching and algebraization
+on isomorphism classes. `Descent.equivariant` proves that this equivalence
+and its inverse commute with a group action when the restriction maps do.
+
+**Geometric inputs still required.** The formal and algebraic lift types
+are parameters. The fields `patching` and `algebraize` require existence
+and uniqueness over each compatible family. One must still construct the
+auxiliary and tame pieces, identify the boundary algebras and the
+specialization map (23), prove formal gluing and projective algebraization
+with their group actions, and recover the marked stable cover. Thus this
+is a conditional reduction of Theorem 4.5, with an unconditional affine
+lemma. It does not establish Theorem 4.5 for special G-maps in Lean.
+
+For M23, `TwoTail` uses two boundaries. Its ordered coordinates, tame
+action on the primitive coordinate, free new-tail scalings, and comparison
+of frames by central and primitive restrictions remain inputs from §5.
+The `forget` map to Nielsen classes and the marked reduction in
+`Reduction` also require geometric constructions. From these inputs:
+
+* `TwoTail.independent` proves that changing the new patch has no effect
+  on the Nielsen class, by surjectivity of a finite free orbit map.
+* `TwoTail.tags` chooses a reference frame in each fibre and encodes
+  the two restrictions relative to it. Equality of the cover and these
+  two restrictions forces equality of primitive patches.
+* For a primitive twelfth root $z$, the exponents $6,3,9,4,8$ give five
+  distinct positions. Lean proves the signature equations, harmonic
+  value and 23rd-power action.
+* `Reduction.patchData` first constructs `PatchCore` and applies
+  `exhaust`. Consequently the Frobenius image has a representative.
+  Taking its cross-ratio determines the target index. No action of
+  Frobenius on individual framed lifts is needed. `Reduction.unique`
+  then gives the unique simultaneous fixed point for the supplied actions.
+
+### From the moment test to the group
+
+[TailCertificate](../lean/M23/TailCertificate.lean) calls
+[TailTensor](../lean/M23Native/TailTensor.lean) via `native_decide`.
+This adds a compiler dependency isolated by the audit. It uses the
+repository's Golay basis and generator, reconstructs the eleven orbits,
+and checks the Frobenius cycle by closure and the nonzero scalar
+Vandermonde square. The quotient calculation uses natural numbers for
+the two field coordinates. The verifier checks the proposed derivative
+quotients by multiplication. It computes the trace products and all ten
+Taylor updates for the 80,730 sorted tuples at the three centres, using
+the orientations in §7. The build reads no Python results.
+
+[TailArithmetic](../lean/M23/TailArithmetic.lean) proves that decoding
+the executable addition and multiplication gives field addition and
+multiplication in characteristic 23 for any $i$ with $i^2=2i-5$.
+[TailRecurrence](../lean/M23/TailRecurrence.lean) proves the one-slot
+Euler identity for a formal root and the Taylor recurrence for each
+row of the differential system, including order zero.
+[TensorDescent](../lean/M23/TensorDescent.lean) proves that unit root
+differences give injective five-variable evaluation even over a
+nonreduced ring. It evaluates the divided differences, uses the heptad
+intersection bound, and proves the weighted remainder vanishes from
+its ten-jet. The resulting detector and an equivariant action on its
+generic values give five-set preservation. With transitivity and the
+order witness, `Interpolation.group` gives M23.
+
+**Missing link.** The executable theorem says the specified test returns
+`some true`. Its interpretation as moments of the Hensel roots still needs
+a refinement proof for polynomial arrays, labels, trace arithmetic,
+and sparse tensor recurrence. One must then construct `Interpolation`,
+including its truncated tensor identity and weighted polynomial remainder,
+and verify the generic action, transitivity and inertia witness for the
+three maps. The kernel proof of `Interpolation.group` has no dependency
+on `tensor_check`. There is no unconditional Lean theorem here asserting
+the geometric group of any of the three specific polynomials.

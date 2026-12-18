@@ -115,23 +115,28 @@ def flip : Equiv.Perm Position := Equiv.swap 1 2 * Equiv.swap 3 4
 
 /-- Ordered primitive patching choices after quotienting the new tail.
 The tag records a bound on the number of choices identifying a given lift.
-The last two fields describe the tame generator and Frobenius on positions. -/
-structure PatchData where
+This part precedes the construction of the Frobenius transport. -/
+structure PatchCore where
   patch : (j : Position) → Fin (11 * jump j) → Points
   tag : (j : Position) → Fin (11 * jump j) → Fin (11 * symmetry j)
   separated : ∀ j, Function.Injective (fun t => (patch j t, tag j t))
   distinct : ∀ j l t u, patch j t = patch l u → j = l
+
+structure PatchData extends PatchCore where
   inertia : Equiv.Perm Points
   frob : Equiv.Perm Points
   step : ∀ j t, inertia (patch j t) =
     patch j (⟨(t.val + 1) % (11 * jump j), Nat.mod_lt _ (by unfold jump; split <;> decide)⟩)
   transport : ∀ j t, ∃ u, frob (patch j t) = patch (flip j) u
 
+instance : Coe PatchData PatchCore := ⟨PatchData.toPatchCore⟩
+
 open Classical in
-noncomputable def fibre (D : PatchData) (j : Position) : Finset Points :=
+noncomputable def fibre (D : PatchCore) (j : Position) : Finset Points :=
   Finset.univ.image (D.patch j)
 
-variable (D : PatchData)
+section
+variable (D : PatchCore)
 
 theorem mem_fibre (j : Position) (x : Points) :
     x ∈ fibre D j ↔ ∃ t, D.patch j t = x := by
@@ -191,6 +196,10 @@ theorem exhaust :
   intro x
   have hx : x ∈ U := all.symm ▸ Finset.mem_univ x
   simpa [U] using hx
+
+end
+
+variable (D : PatchData)
 
 /-- The orbit relation expressed by invariant predicates. Using all such
 predicates detects exactly the orbit, by taking the orbit itself. -/

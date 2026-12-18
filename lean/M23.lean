@@ -5,6 +5,11 @@ import M23.RealPoints
 import M23.Achiral
 import M23.FixedPoint
 import M23.LocalTails
+import M23.FramedLifts
+import M23.TensorDescent
+import M23.TailRecurrence
+import M23.TailArithmetic
+import M23.TailCertificate
 import M23.Normalizer
 import M23.Parabolic
 import M23.Cup

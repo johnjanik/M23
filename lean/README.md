@@ -24,7 +24,7 @@ Result B (ii)), the class vectors (C, 23A, 23B) of Theorem E (iv) with their rea
 the sizes and real classes of all 57 rational three-point class vectors of Section 7 (Result F),
 and the group lemma of Theorem 4.8 (ii) for GL₄(𝔽₂) are formalized (second table below); the
 remaining parts of Results B to F are in progress. The rows of the second table marked "compiled" rest on evaluations by compiled code
-(five in the whole project); every other row is checked by the kernel alone.
+(five for the tables, plus a separate tail tensor evaluation); every other row is checked by the kernel alone.
 
 | Statement of [J] | Lean | File |
 |---|---|---|
@@ -159,6 +159,11 @@ Everything else in the table is unconditional.
   `M23/ClassVecSearch.lean` and checked by the kernel. The audit lists these theorems
   separately and checks, for each, that it depends on the evaluations named there and on
   nothing else.
+* The separate compiled test `Mathieu.LocalTails.tensor_check` in
+  `M23/TailCertificate.lean` runs `M23Native/TailTensor.lean` on three
+  characteristic-23 polynomials. The audit isolates this sixth evaluation.
+  The conditional interpolation and lifting theorems have no compiler
+  dependency. See [the proof boundary](../notes/local-tail-count.md#8-lean-proof-boundary).
 * No `sorry` and no added axiom anywhere.
 * The statements. The definitions a reader should compare with the paper are short:
   `Nielsen.Ni`, `Nielsen.NiIn`, `Nielsen.Triple.Q₁`, `Q₂`, `mirror`, `kappa`, `braidOrbit`
@@ -251,7 +256,7 @@ cd lean && python3 gen/emit.py
 | `M23/Centralizer.lean` | The centralizer of g₁: generators, orbits on heptads and duads; stabilizers of a heptad and of a duad. |
 | `M23Native/Census.lean` | The functions run as compiled code: sums over the products of the tables of a chain, cycle profiles, sets mapped to themselves. No imports; its library is compiled to native code. |
 | `M23/Kit/Enum.lean` | What the compiled sum computes (`sumProds_chain`): the sum of a weight over the elements of the group of a chain, each once; reading the counters of a census. |
-| `M23/CensusCount.lean` | Table 1 as data and the compiled count `census_eq`, one of the five `native_decide` of the project (the others are in `M23/ClassCount.lean`, `M23/ClassVecCount.lean` and `M23/ClassVecCountR.lean`). |
+| `M23/CensusCount.lean` | Table 1 as data and the compiled count `census_eq`, one of the five census evaluations (the others are in `M23/ClassCount.lean`, `M23/ClassVecCount.lean` and `M23/ClassVecCountR.lean`). |
 | `M23/Census.lean` | The census: cycle types (Table 1) and Proposition 6.1. |
 | `M23/OrderEight.lean` | Proposition 7.4 for the class 8A: no involution inverts an element of order 8. |
 | `M23/TransitiveCheck.lean` | Labels of the subgroups of order 23 and the kernel computation of the 163 orbits of the normalizer of ⟨g₂⟩ on them. |
