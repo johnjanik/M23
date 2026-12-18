@@ -31,6 +31,7 @@ import M23.Steiner
 import M23.RealRoots
 import M23.Ovals
 import M23.ConjCohomology
+import M23.AchiralTate
 import M23.Centralizer
 import M23.Census
 import M23.OrderEight
@@ -556,6 +557,24 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.finrank_range_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.finrank_range_conj
+
+/-! ### Real Tate quotients (row 1 intersection supplied as a hypothesis) -/
+
+/-- info: 'Mathieu.AchiralTate.dimensions_rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.AchiralTate.dimensions_rows
+
+/-- info: 'Mathieu.AchiralTate.norm_chain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.AchiralTate.norm_chain
+
+/-- info: 'Mathieu.AchiralTate.dim_image' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.AchiralTate.dim_image
+
+/-- info: 'Mathieu.AchiralTate.image_rows_of_intersection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.AchiralTate.image_rows_of_intersection
 
 /-! ### The centralizer of `g₁` on heptads and duads -/
 
