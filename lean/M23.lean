@@ -6,6 +6,9 @@ import M23.Achiral
 import M23.FixedPoint
 import M23.LocalTails
 import M23.FramedLifts
+import M23.AffinePatch
+import M23.CentralDatum
+import M23.MomentRecurrence
 import M23.TensorDescent
 import M23.TailRecurrence
 import M23.TailArithmetic
