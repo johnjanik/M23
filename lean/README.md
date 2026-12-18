@@ -1,9 +1,9 @@
 # Lean 4 formalization
 
-Machine-checked proofs of the results of
+Machine-checked results and conditional theorems for
 
 * **[J]** J. A. Janik, *Real structure and the Galois fixed point in the Nielsen class
-  (2, 23A, 23B) of M23* (`refs/Janik_2026_achiral_fixed_point.pdf`), and, in progress,
+  (2, 23A, 23B) of M23* ([revised manuscript](../refs/Janik_2026_achiral_fixed_point_2026-12-17.pdf)), and
 * **[GM]** Results A to F of `paper/golay_m23.tex`.
 
 Lean 4.36.0 with Mathlib v4.36.0. The plan, with every definition and theorem and the
@@ -11,7 +11,18 @@ dependencies between them, is in `blueprint/BLUEPRINT.md`.
 
 ## Status
 
-The achiral paper [J] is formalized. Of [GM], the statement of Result A about monodromy
+The first table covers the original finite group results of [J]. Theorems 1.1 and
+1.2 use `Nielsen.HurwitzData`. For the December 18 revision, the following
+distinctions matter.
+
+| Section | Lean result | Remaining input |
+|---|---|---|
+| §6 | [Tate image dimensions](M23/AchiralTate.lean) | [Independent rank check](gen/achiral_tate.py) for row 1 |
+| §7 | [Central differential](M23/CentralDatum.lean), [framed count](M23/FramedLifts.lean), [local degrees](M23/LocalTails.lean) | Geometric construction of the framed lifts and marked reduction |
+| §8 | [Descent and uniqueness](M23/FixedPoint.lean) | The [model inputs and geometric proof](../notes/conceptual-fixed-point.md) of existence, exclusion and invariance |
+| §10 | [Conditional monodromy theorem](M23/MomentRecurrence.lean) and [compiled tensor test](M23/TailCertificate.lean) | [Certificate interpretation and geometric hypotheses](../notes/local-tail-count.md#8-lean-proof-boundary) |
+
+Of [GM], the statement of Result A about monodromy
 tuples, Proposition 4.5, Corollary 4.4 on lifts to 2¹¹:M23, the dimensions and the fifteen
 lifts of Result B, the Steiner system, the two cyclic codes G± of Section 2.1 with their Steiner systems, Lemma 2.1 for the conjugates of M23 and the sign of an element of order 23 (Definition 2.2), the stabilizers of J5 and J7, the invariants of degree at most five and the Molien table (Proposition 8.1, Table 7), Proposition 8.2 (covariants are Tschirnhaus maps), Lemma 5.4 (distinct heptad sums and duad sums), Corollary 6.2 with Perlis's theorem (Gassmann-equivalent subgroups have fixed fields with the same Dedekind zeta function), Proposition 5.1 with Frobenius elements at a prime where f is irreducible, Proposition 3.2 on the centralizer of g₁, the census of Table 1,
 Proposition 6.1 (every element fixes as many duads as heptads), the statement on the class
@@ -170,13 +181,13 @@ Everything else in the table is unconditional.
   in `M23/Nielsen.lean`, `Nielsen.Triple.rho` (complex conjugation for three real branch
   points) in `M23/ClassVecSearch.lean`, and `Mathieu.M23`, `T`, `C2A`, `C23A`, `C23B`.
 
-The Python scripts in `gen/` only search for certificates (a stabilizer chain, conjugating
+The certificate generators in `gen/` search for witnesses (a stabilizer chain, conjugating
 elements, words, the list of conjugates of g1, combinations of code words, factorizations
 into elements of odd order, paths in the oval graph, cocycles and dual linear forms, orbit
 trees, one subgroup of order 23 from each orbit of the normalizer of ⟨g₂⟩,
 representatives of conjugacy classes, words in a Singer cycle and an element of order 7
 that give a transvection). Lean
-checks every certificate, so a bug in
+checks these certificates, so a bug in
 the scripts can make the build fail but cannot make a false statement pass.
 
 ## Build
