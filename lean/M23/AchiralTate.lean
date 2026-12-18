@@ -48,20 +48,30 @@ theorem dim_tate [FiniteDimensional 𝔽 V] (N : V →ₗ[𝔽] V) (sq : N ∘�
 end Quotients
 
 /-- The two intrinsic dimensions, in the order (ambient, Golay). -/
-def dimensions {i : Fin 7} (hi : π i = i) : ℕ × ℕ :=
+noncomputable def dimensions {i : Fin 7} (hi : π i = i) : ℕ × ℕ :=
   (finrank 𝔽 (TateZero (conjP hi - 1) (conjP_sub_one_sq hi)),
    finrank 𝔽 (TateZero (conjQ hi - 1) (conjQ_sub_one_sq hi)))
+
+private theorem dimensions_of_ranks {i : Fin 7} (hi : π i = i) {a b r s : ℕ}
+    (ha : finrank 𝔽 (LinearMap.ker (conjP hi - 1)) = a)
+    (hb : finrank 𝔽 (LinearMap.ker (conjQ hi - 1)) = b)
+    (hr : finrank 𝔽 (LinearMap.range (conjP hi - 1)) = r)
+    (hs : finrank 𝔽 (LinearMap.range (conjQ hi - 1)) = s) :
+    dimensions hi = (a - r, b - s) :=
+  congrArg₂ Prod.mk
+    ((dim_tate _ (conjP_sub_one_sq hi)).trans (congrArg₂ Nat.sub ha hr))
+    ((dim_tate _ (conjQ_sub_one_sq hi)).trans (congrArg₂ Nat.sub hb hs))
 
 theorem dimensions_rows :
     dimensions real0 = (0, 0) ∧ dimensions real1 = (2, 2) ∧
     dimensions real4 = (0, 0) := by
-  obtain ⟨hp1, hp0, hp4⟩ := finrank_fixed_conjP
-  obtain ⟨hq1, hq0, hq4⟩ := finrank_fixed_conjQ
-  obtain ⟨⟨rp1, rp0, rp4⟩, rq1, rq0, rq4⟩ := finrank_range_conj
-  unfold dimensions
-  rw [dim_tate, dim_tate, dim_tate, dim_tate, dim_tate, dim_tate,
-    hp0, hq0, hp1, hq1, hp4, hq4, rp0, rq0, rp1, rq1, rp4, rq4]
-  exact ⟨rfl, rfl, rfl⟩
+  exact ⟨
+    dimensions_of_ranks real0 finrank_fixed_conjP.2.1 finrank_fixed_conjQ.2.1
+      finrank_range_conj.1.2.1 finrank_range_conj.2.2.1,
+    dimensions_of_ranks real1 finrank_fixed_conjP.1 finrank_fixed_conjQ.1
+      finrank_range_conj.1.1 finrank_range_conj.2.1,
+    dimensions_of_ranks real4 finrank_fixed_conjP.2.2 finrank_fixed_conjQ.2.2
+      finrank_range_conj.1.2.2 finrank_range_conj.2.2.2⟩
 
 variable {i : Fin 7}
 
@@ -91,19 +101,22 @@ theorem dim_image (hi : π i = i) :
       finrank 𝔽 (LinearMap.ker (conjQ hi - 1)) :=
   dim_quot (norm_chain hi).2
 
+private theorem image_zero {x y f r : ℕ} (sum : x + y = f)
+    (le : r ≤ y) (hf : f = 2) (hr : r = 2) : x = 0 := by omega
+
+private theorem image_one {x y f : ℕ} (sum : x + y = f)
+    (hy : y = 2) (hf : f = 3) : x = 1 := by omega
+
 /-- Only the middle row needs an extra intersection calculation. -/
 theorem image_rows_of_intersection
     (h : finrank 𝔽 (ambientNorms real1) = 2) :
     finrank 𝔽 (ImageQuotient real0) = 0 ∧
     finrank 𝔽 (ImageQuotient real1) = 1 ∧
     finrank 𝔽 (ImageQuotient real4) = 0 := by
-  obtain ⟨f1, f0, f4⟩ := finrank_fixed_conjQ
-  obtain ⟨_, _, r0, r4⟩ := finrank_range_conj
-  have a := dim_image real0
-  have b := dim_image real1
-  have d := dim_image real4
-  have u := Submodule.finrank_mono (norm_chain real0).1
-  have v := Submodule.finrank_mono (norm_chain real4).1
-  omega
+  exact ⟨image_zero (dim_image real0) (Submodule.finrank_mono (norm_chain real0).1)
+      finrank_fixed_conjQ.2.1 finrank_range_conj.2.2.1,
+    image_one (dim_image real1) h finrank_fixed_conjQ.1,
+    image_zero (dim_image real4) (Submodule.finrank_mono (norm_chain real4).1)
+      finrank_fixed_conjQ.2.2 finrank_range_conj.2.2.2⟩
 
 end Mathieu.AchiralTate
