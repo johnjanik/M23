@@ -23,6 +23,7 @@ hypothesis is an argument of the theorem, not an axiom, so it does not appear be
 appears in the statement.
 -/
 import M23.Achiral
+import M23.FixedPoint
 import M23.Normalizer
 import M23.Lagrangian
 import M23.ResultB
@@ -558,6 +559,16 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.finrank_range_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.finrank_range_conj
+
+/-! ### Galois descent with explicit geometric hypotheses -/
+
+/-- info: 'Mathieu.FixedPoint.descends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.FixedPoint.descends
+
+/-- info: 'Mathieu.FixedPoint.unique_rational_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.FixedPoint.unique_rational_witness
 
 /-! ### Real Tate quotients (row 1 intersection supplied as a hypothesis) -/
 

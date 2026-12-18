@@ -88,3 +88,10 @@ locus defined over Q is Galois fixed. Seek an intrinsic comparison with the
 real Tate image and oval counts. Matching labels is evidence only.
 Publish a dependency table distinguishing Lean proofs, external theorems,
 reproducible computations, conditional statements and open questions.
+
+## Results and verification
+
+The [fixed-point synthesis](conceptual-fixed-point.md) links the four
+investigations, records the remaining hypotheses and gives the commands
+to rerun the checks. In particular the full torsion test uses special
+base loci for the exclusions and one generic marked model for existence.
