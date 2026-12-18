@@ -24,6 +24,7 @@ appears in the statement.
 -/
 import M23.Achiral
 import M23.FixedPoint
+import M23.LocalTails
 import M23.Normalizer
 import M23.Lagrangian
 import M23.ResultB
@@ -559,6 +560,68 @@ import M23.InvariantsLow
 /-- info: 'Mathieu.finrank_range_conj' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.finrank_range_conj
+
+/-! ### Local tail arithmetic and counting under PatchData -/
+
+/-- info: 'Mathieu.LocalTails.preserves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.preserves
+
+/-- info: 'Mathieu.LocalTails.monodromy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.monodromy
+
+/-- info: 'Mathieu.LocalTails.tail7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.tail7
+
+/-- info: 'Mathieu.LocalTails.tail8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.tail8
+
+/-- info: 'Mathieu.LocalTails.new_tails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.new_tails
+
+/-- info: 'Mathieu.LocalTails.opposite' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.opposite
+
+/-- info: 'Mathieu.LocalTails.positions7' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.positions7
+
+/-- info: 'Mathieu.LocalTails.positions8' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.positions8
+
+/-- info: 'Mathieu.LocalTails.frobenius_inverse' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.frobenius_inverse
+
+/-- info: 'Mathieu.LocalTails.lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.lower
+
+/-- info: 'Mathieu.LocalTails.exhaust' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.exhaust
+
+/-- info: 'Mathieu.LocalTails.inertia_fibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.inertia_fibre
+
+/-- info: 'Mathieu.LocalTails.local_orbit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.local_orbit
+
+/-- info: 'Mathieu.LocalTails.local_degrees' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.local_degrees
+
+/-- info: 'Mathieu.LocalTails.harmonic_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.harmonic_unique
 
 /-! ### Galois descent with explicit geometric hypotheses -/
 
