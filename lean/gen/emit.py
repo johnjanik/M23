@@ -179,6 +179,11 @@ def emit_classreps():
 
 
 
+def emit_triples():
+    import triples
+    triples.emit(OUT, HEADER)
+
+
 def emit_gl4():
     import gl4
     gprog, levels = gl4.build_chain()
@@ -232,4 +237,5 @@ if __name__ == "__main__":
     emit_autsteiner()
     emit_bases()
     emit_classreps()
+    emit_triples()
     emit_gl4()
