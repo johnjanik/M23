@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""A numerical test of the functional equation of the Artin L-function of degree 7 of K_W.
+"""A numerical check of the Artin L-function of degree 7 of K_W against its functional equation.
 
 Let K be the octic field of data/a8_field.json, with Galois group A_8 on its closure K_W.  Then
 zeta_K(s) = zeta(s) L(s), where L is the Artin L-function of the irreducible representation of
 degree 7 of A_8.  Its conductor is N = |d_K| = 2^20 3^4 23^6, its gamma factor is
-gamma(s) = Gamma_R(s)^3 Gamma_R(s+1)^4 (K is totally complex), and the representation is
-orthogonal, so the conjectured functional equation is
+gamma(s) = Gamma_R(s)^3 Gamma_R(s+1)^4 (K is totally complex), and
 
     Lambda(s) = N^(s/2) gamma(s) L(s) = Lambda(1 - s).
 
-For an entire L this is equivalent to the identity
+This is a theorem, the quotient of the functional equations of zeta_K (Hecke) and of zeta.  So
+the script checks the computed data: the Dirichlet coefficients, the Euler factors at the bad
+primes and the conductor.  It is not a test of the Artin conjecture (L entire): a pole of L at a
+zero of zeta would change the identity below by roughly 10^-31 of its size, far below the
+precision reached here.
+
+For an entire L the functional equation is equivalent to the identity
 
     Theta(1/t) = t Theta(t),      Theta(t) = sum_n a_n k(n t / sqrt(N)),
 
