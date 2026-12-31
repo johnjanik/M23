@@ -1,0 +1,119 @@
+# L-functions attached to the M23 realization
+
+## Question and starting point
+
+Huang, Jackson, Lee, Poonen, Pries and Zhang realized M23 over Q. Which Galois
+representations does that realization give, and which of their L-functions can
+be written down, with every local factor, from data in this repository?
+
+There are three representations, and each gives a different kind of L-function.
+
+| | Representation | L-function | Local data we have |
+|---|---|---|---|
+| 1 | G_Q -> M23 from the splitting field of f1 or f2, composed with the 17 irreducible characters | Artin, degrees 1 to 2024 | cycle types of Frobenius, the 23A/23B decision (`data/frobenius_signs.json`), decomposition and inertia groups (`data/artin_entropy.json`) |
+| 2 | H^1 of the genus 4 curve X, and H^1(P^1, j_* V) for the other characters | Hasse-Weil, degree 8 for X | L-polynomials at 19 primes (`data/zeta_X.json`), counts to 107 (`data/rustmath_wpf_tables.json`) |
+| 3 | G_Q -> GL_4(F_2) = A_8 on the Golay Lagrangian W | Artin for A_8, degree 7 from the octic field | Frobenius predictions (`data/a8_frobenius_predictions.json`), no polynomial |
+
+A scratch calculation on 31 December gave the Artin conductors of all 17
+characters for f1 and f2. The 22-dimensional character has conductor
+2^36 3^18 23^30 for f1 and 2^44 7^8 23^24 for f2, the discriminants of the stem
+fields. Step 1 turns that calculation into a reproducible script and data file.
+
+Limits that hold throughout:
+
+* Meromorphic continuation and the functional equation of an Artin L-function
+  are theorems (Brauer). Holomorphy is Artin's conjecture and is open for M23.
+* A numerical check of a functional equation needs about sqrt(N) Dirichlet
+  coefficients. For the M23 fields N is at least 10^52, so no such check is
+  planned in step 1. Step 3 is the only place where one is within reach.
+* The names A and B of two classes with the same cycle type are a convention.
+  The table automorphisms of M23 exchange 7A with 7B together with 14A and 14B,
+  and exchange 11A/11B, 15A/15B, 23A/23B independently. Every statement must be
+  invariant under these, or must state the convention it uses.
+
+## 1. Artin L-data for f1 and f2
+
+Deliverables: `scripts/artin_ldata.py`, `scripts/gap/artin_ldata.g`,
+`data/artin_ldata.json`, tests in `tests/`.
+
+For each of f1, f2 and each irreducible character chi:
+
+* **Conductor.** At a ramified prime take I and its Sylow p-subgroup P from
+  `data/artin_entropy.json`. Check in GAP that no proper nontrivial subgroup of
+  P is normal in I, so that the ramification filtration has one break b. Solve
+  for b from v_p of the stem discriminant. Then
+  f_p(chi) = codim V^I + b |P|/|I| codim V^P.
+* **Bad Euler factor.** The characteristic polynomial of Frobenius on V^I, from
+  the action of D/I. Use the generators of D/I that act on tame inertia as
+  x -> x^p. Record whether the factor depends on the choice of generator.
+* **Gamma factor.** Complex conjugation is in 2A (seven real roots):
+  Gamma_R(s)^a Gamma_R(s+1)^b with a, b = (chi(1) +- chi(2A))/2.
+* **Root number.** +1 for the seven orthogonal characters (Froehlich and
+  Queyrut). Left open for the five complex pairs.
+* **Good Euler factors.** The class of Frobenius at every unramified prime
+  below a bound. The cycle type of f mod p settles twelve classes. For the
+  cycle types of 7, 11, 14, 15 and 23 use the p-adic Steiner labelling of
+  `scripts/golay_trace_formula.py` with the known value of J5(f).
+
+Checks:
+
+* Every conductor exponent is an integer (Artin). There are 17 x 6 cases.
+* chi_22 reproduces v_p of the stem discriminant at every ramified prime.
+* 1 + chi_22 + chi_230 is the permutation character on duads and on heptads.
+  Its conductor exponent at a tame prime must equal sum f (e - 1) over the
+  primes of the fields of degree 253 (`data/artin_entropy.json`).
+* The 23A/23B decisions agree with `data/frobenius_signs.json` up to one global
+  exchange.
+* A class of order 14 squares into the class of order 7 with the same letter.
+* The observed class frequencies are compared with |C|/|M23|.
+
+Known gap: for f2 at 7 the group D/I is cyclic of order 7 and I has order 2.
+The characters of degrees 45 and 990 take irrational values on D, so their
+Euler factors at 7 depend on whether Frobenius lies in 7A or 7B. Deciding that
+needs the roots of f2 in a ramified extension of Q_7. Record both candidates
+and mark the orientation open until it is computed.
+
+## 2. Trace-formula motives
+
+For an irreducible character chi with H^0 = H^2 = 0, the trace of Frobenius on
+H^1(P^1, j_* V_chi) at a good prime p is
+
+    a_p(chi) = - sum over t in P^1(F_p) of tr(Frob_t | V_chi^{I_t}).
+
+* chi_22 gives H^1(X). Test a_p against `data/zeta_X.json` at every prime of
+  the table. The test has no free parameter.
+* Compute a_p for chi_230, chi_231, chi_253, chi_1035, chi_2024 from the same
+  fibre factorizations. Ranks come from `scripts/gap/m23_parabolic_ranks.g`.
+  Check the Weil bound |a_p| <= rank * sqrt(p).
+* The five complex pairs need the class of Frobenius in every fibre. Reuse the
+  labelling of `scripts/golay_trace_formula.py`, which already treats 855
+  fibres at 28 primes.
+* State the local terms at t = 0 and at the two conjugate branch points from
+  the inertia invariants, as the Golay trace formula does over F_2.
+* Only the first coefficient of each Euler factor is cheap. Full factors need
+  traces over F_{p^k} up to half the rank.
+
+For X itself the open items are the conductor and the Euler factors at 2, 3
+and 23. The exponent at 23 is at most 8 because the reduction is tame there.
+
+## 3. The A_8 octic
+
+W = F_2^4 carries a surjection G_Q -> GL_4(F_2) = A_8 that is unramified outside
+{2, 3, 23} (Result B). The target is a polynomial of degree 8 (or of degree 15,
+for the points of W) with that Galois group whose Frobenius cycle types match
+`data/a8_frobenius_predictions.json` at every counted prime.
+
+* Routes: the 2-torsion of Jac(X) through the 120 tritangent planes of the
+  canonical model (`scripts/jac2_frobenius_orbits.py`); the fifteen lifts to
+  2^11:M23, which are conjugate over Q; a search among octic fields unramified
+  outside {2, 3, 23}, filtered by the predictions.
+* With a polynomial in hand: discriminant, the Artin L-function of degree 7 as
+  the quotient of the Dedekind zeta function by zeta, and a numerical check of
+  the functional equation in PARI if the conductor allows it.
+* This is the hardest of the three steps and has the highest value: it would be
+  the first L-function in the project that can be continued numerically.
+
+## Order of work
+
+1 first, because its inputs are complete. 2 next, because the chi_22 test gives
+an independent check of the class data of step 1 in families. 3 last.
