@@ -199,10 +199,16 @@ Open in step 3:
   primes. A certificate would follow from the exact canonical model: verify
   algebraically that the 15 sets of planes are defined over the field of
   degree 15.
-* The functional equation of the Artin L-function of degree 7 (the quotient of
-  the Dedekind zeta function of the octic field by zeta). The conductor is
-  2^20 3^4 23^6, about 1.3 * 10^16; PARI asks for 1.1 * 10^8 coefficients at
-  16 bits and 8 * 10^8 at 40 bits.
+* Done: the functional equation of the Artin L-function of degree 7 (the
+  quotient of the Dedekind zeta function of the octic field by zeta), conductor
+  2^20 3^4 23^6. PARI's lfuncheckfeq exceeds 13 GB at this conductor, so
+  `scripts/a8_functional_equation.py` sums the theta series itself, with
+  2.6 * 10^8 coefficients. Theta(1/t) = t Theta(t) holds to 2 * 10^-11 at
+  t = 1.1 and to 10^-10 at t = 1.25; two controls with one wrong ingredient
+  fail at the level 5 * 10^-3.
+* Not attempted: the L-functions of the other irreducible representations of
+  A_8 (the one of degree 14 belongs to the field of degree 15, conductor
+  2^28 3^4 23^14, beyond this method), zeros and special values.
 * The two fields of degree 15 (points and hyperplanes of W) are different; the
   one computed is the action on the 15 sets of planes.
 

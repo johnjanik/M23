@@ -192,6 +192,7 @@ redistributed here). The regression suite skips tests that require missing exter
 | `python3 scripts/trace_formula_motives.py` | the traces of Frobenius on H^1(P^1, j_* V_chi) for the 16 nontrivial irreducible characters of M23 at the 28 good primes 5 <= p <= 127, by the trace formula over the fibres of the cover (PARI for the p-adic roots); checked against the point counts of X, the Frobenius classes of f1 and f2, and fibres next to the branch points; writes `data/trace_formula_motives.json` | 13 min on 4 cores |
 | `python3 scripts/tritangent_planes.py` | the 120 tritangent planes of the canonical model of X modulo p = 47, 59, 71, 73, 101 (msolve), the permutation by Frobenius, Jac(X)[2] with its Weil pairing rebuilt from syzygetic triples of planes, the characteristic polynomial of Frobenius on it and the Frobenius-stable Lagrangians; writes `data/tritangent_planes.json`. Needs `msolve` and `sympy` | 4 min |
 | `python3 scripts/a8_field.py` | polynomials of degree 15 and 8 for the A_8 field K_W: 59-adic and 71-adic lifts of the tritangent planes in both conjugate models, the 15 traces attached to the sets of planes, rational reconstruction, the octic resolvent (GAP), and the checks against the predictions (PARI); writes `data/a8_field.json`. Needs `msolve`, `gap`, `gp`, `sympy` | 4 min |
+| `python3 scripts/a8_functional_equation.py` | numerical test of the functional equation of the Artin L-function of degree 7 of K_W (conductor 2^20 3^4 23^6): the theta identity with 2.6 * 10^8 Dirichlet coefficients from the factorization of the octic modulo 14 million primes (PARI), and two controls that must fail; writes `data/a8_functional_equation.json`. Needs `gp`, 6 GB of memory | 10 min on 4 cores |
 | `python3 scripts/shadow_matrix.py` | the shadow test matrix of `notes/M23_Artin_shadows.tex` from the character table (GAP) and the files above; writes `data/shadow_matrix.json` | 5 s |
 | `python3 scripts/verify_artin_note.py` and `gap -q scripts/gap/verify_integral.g` | independent checks of `notes/M23_Artin_shadows.tex`: every number of the note recomputed from the data files, and the integral theorem with GAP's own M23 and the MeatAxe | 40 s |
 
@@ -319,9 +320,24 @@ with field discriminant 2^28 3^4 23^14 and 7 real roots (complex conjugation is 
   identification with K_W uses that the Golay Lagrangian is the only Lagrangian stable under
   Frobenius at 59 and at 71.
 
-The Artin L-function of degree 7 of the octic field has conductor 2^20 3^4 23^6, about
-1.3 * 10^16. See [notes/l-functions-work-plan.md](notes/l-functions-work-plan.md) for the state
-of the numerical test of its functional equation.
+**Its L-function.** Let L(s) be the Artin L-function of the representation of degree 7 of A_8,
+so that the Dedekind zeta function of the octic field is zeta(s) L(s). Its conductor is
+N = 2^20 3^4 23^6 (about 1.3 * 10^16), its gamma factor is Gamma_R(s)^3 Gamma_R(s+1)^4, and the
+expected functional equation is Lambda(s) = Lambda(1 - s). `scripts/a8_functional_equation.py`
+tests it through the equivalent identity Theta(1/t) = t Theta(t) for the theta series
+Theta(t) = sum a_n k(n t / sqrt(N)), summed over n ≤ 2.6 * 10^8 (`data/a8_functional_equation.json`):
+
+| t | Theta(1/t) | t Theta(t) | relative difference |
+|---|---|---|---|
+| 1.1 | 744.7025258552 | 744.7025258692 | 2 * 10^-11 |
+| 1.25 | 794.4064977346 | 794.4064978151 | 1 * 10^-10 |
+
+With the Euler factor at 3 replaced by 1 the two sides differ by 4 * 10^-3, and with the
+conductor divided by 9 by 8 * 10^-3. This is the first L-function of the project whose
+functional equation is tested beyond the half-plane of convergence. The agreement also confirms
+the conductor and the Euler factors at 2, 3 and 23 of the octic field. The test is numerical: it
+supports the functional equation, hence the Artin conjecture for this representation, and proves
+neither.
 
 ## Artin motives and the curve over F_1
 
