@@ -107,6 +107,37 @@ H^1(P^1, j_* V_chi) at a good prime p is
 For X itself the open items are the conductor and the Euler factors at 2, 3
 and 23. The exponent at 23 is at most 8 because the reduction is tame there.
 
+Status, 31 December: `scripts/trace_formula_motives.py` writes
+`data/trace_formula_motives.json` with a_p(chi) for all 16 nontrivial characters
+at the 28 good primes up to 127; `tests/test_trace_formula_motives.py` holds the
+checks. What was done beyond the list above:
+
+* The term at 0 is (chi(s) + chi(s g1))/2 for s in the centralizer of g1. The
+  class of s modulo g1 is read from the cycle types of Frobenius on the seven
+  unramified and the eight ramified points; the eleven classes of the quotient
+  are separated by these, with one exception. When Frobenius has order 7 the
+  class 7A or 7B is decided by the Fano plane on the seven points, through an
+  integer invariant of the polynomial of degree 7.
+* The term at sqrt(-23) is chi(s) for the element s of the normalizer of the
+  inertia group with s g2 s^-1 = g2^p; its class 11A or 11B depends on p mod 23.
+* Both rules are tested on fibres that are unramified at p and reduce to a
+  branch fibre (t = p^2 and t = sqrt(-23) + p^23). Next to sqrt(-23) the two
+  candidate Steiner systems have the same invariant J5 modulo p^23, so those
+  fibres need 72 p-adic digits.
+* The fibres over t = 2 and t = -3703/947 reproduce the Frobenius classes of f1
+  and f2 from step 1 at every prime of the table.
+
+Open in step 2:
+
+* Full Euler factors: traces over F_{p^k}. For the character of degree 22 they
+  are the known L-polynomials of X; for the others nothing beyond a_p is known.
+* Conductors and bad Euler factors of the M_chi, including X.
+* More primes. For the seven rational characters only cycle types are needed, so
+  the table can be extended cheaply; the point counts that check the character of
+  degree 22 stop at 127.
+* Whether the M_chi are irreducible. With 28 primes no statistical test of this
+  is meaningful: the prime 47, which is 1 mod 23, dominates every second moment.
+
 ## 3. The A_8 octic
 
 W = F_2^4 carries a surjection G_Q -> GL_4(F_2) = A_8 that is unramified outside
