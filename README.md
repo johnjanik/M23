@@ -188,6 +188,11 @@ redistributed here). The regression suite skips tests that require missing exter
 | `python3 scripts/make_tables.py` | regenerates `paper/tables/*.tex` | instant |
 | `python3 scripts/integral_gassmann.py` | the duad and heptad permutation lattices over Z_l: the determinant of every equivariant map, isomorphism exactly for l ≠ 2, 3, one map invertible over Z[1/6], the Golay witness at 2; writes `data/integral_gassmann.json` | 10 s |
 | `python3 scripts/artin_entropy.py` | decomposition and inertia groups of f1, f2 at 2, 3, 7, 23 as subgroups of M23 (PARI and GAP), the primes [e, f] of the duad and heptad fields, entropies of the local chains; writes `data/artin_entropy.json` | 10 s |
+| `python3 scripts/artin_ldata.py` | Artin L-data of f1, f2 for the 17 irreducible characters of M23: conductors from the ramification filtration and Euler factors at the ramified primes (GAP), gamma factors, root numbers of the orthogonal characters, and the class of Frobenius at the primes below 1000, with the pairs 7A/7B, 11A/11B, 14A/14B, 15A/15B, 23A/23B decided by the p-adic Steiner labelling (PARI); writes `data/artin_ldata.json` | 1 min on 4 cores |
+| `python3 scripts/trace_formula_motives.py` | the traces of Frobenius on H^1(P^1, j_* V_chi) for the 16 nontrivial irreducible characters of M23 at the 28 good primes 5 <= p <= 127, by the trace formula over the fibres of the cover (PARI for the p-adic roots); checked against the point counts of X, the Frobenius classes of f1 and f2, and fibres next to the branch points; writes `data/trace_formula_motives.json` | 13 min on 4 cores |
+| `python3 scripts/tritangent_planes.py` | the 120 tritangent planes of the canonical model of X modulo p = 47, 59, 71, 73, 101 (msolve), the permutation by Frobenius, Jac(X)[2] with its Weil pairing rebuilt from syzygetic triples of planes, the characteristic polynomial of Frobenius on it and the Frobenius-stable Lagrangians; writes `data/tritangent_planes.json`. Needs `msolve` and `sympy` | 4 min |
+| `python3 scripts/a8_field.py` | polynomials of degree 15 and 8 for the A_8 field K_W: 59-adic and 71-adic lifts of the tritangent planes in both conjugate models, the 15 traces attached to the sets of planes, rational reconstruction, the octic resolvent (GAP), and the checks against the predictions (PARI); writes `data/a8_field.json`. Needs `msolve`, `gap`, `gp`, `sympy` | 4 min |
+| `python3 scripts/a8_functional_equation.py` | numerical test of the functional equation of the Artin L-function of degree 7 of K_W (conductor 2^20 3^4 23^6): the theta identity with 2.6 * 10^8 Dirichlet coefficients from the factorization of the octic modulo 14 million primes (PARI), and two controls that must fail; writes `data/a8_functional_equation.json`. Needs `gp`, 6 GB of memory | 10 min on 4 cores |
 | `python3 scripts/shadow_matrix.py` | the shadow test matrix of `notes/M23_Artin_shadows.tex` from the character table (GAP) and the files above; writes `data/shadow_matrix.json` | 5 s |
 | `python3 scripts/verify_artin_note.py` and `gap -q scripts/gap/verify_integral.g` | independent checks of `notes/M23_Artin_shadows.tex`: every number of the note recomputed from the data files, and the integral theorem with GAP's own M23 and the MeatAxe | 40 s |
 
@@ -218,6 +223,121 @@ is new there, with code:
   account for W and for the rational 23-torsion class of the twisted Jacobian.
 
 The [shtuka note](notes/M23_and_shtukas.tex) develops these calculations separately.
+
+## Artin L-functions of the two M23-fields
+
+`data/artin_ldata.json` (from `scripts/artin_ldata.py`, read with `m23golay/ldata.py`) holds what
+defines L(s, chi) for the 17 irreducible characters of M23 and the splitting fields of f1 and f2.
+The plan and the two further steps are in [notes/l-functions-work-plan.md](notes/l-functions-work-plan.md).
+
+- At each wild prime the ramification filtration has one break: 5 and 4 for f1 at 2 and 23,
+  23 and 1 for f2 at 2 and 23. The conductor of the character of degree 22 is the discriminant of
+  the stem field, 2^36 3^18 23^30 for f1 and 2^44 7^8 23^24 for f2. The largest conductor, for
+  the character of degree 2024 of f1, is 2^4374 3^1770 23^2720.
+- The Euler factors at the ramified primes are determined, except for the two characters of
+  degree 990 for f2 at 7, where two complex conjugate candidates remain.
+- The gamma factor of chi is Gamma_R(s)^a Gamma_R(s+1)^b with a, b = (chi(1) ± chi(2A))/2. The root
+  number is +1 for the seven orthogonal characters and is not computed for the five complex pairs.
+- The class of Frobenius is listed for the 165 unramified primes below 1000. The decisions
+  between 23A and 23B agree with `data/frobenius_signs.json`.
+
+These L-functions have meromorphic continuation and a functional equation by Brauer's theorem.
+No numerical check of the functional equation is made: the conductors are at least 10^52.
+
+## Trace-formula motives
+
+For an irreducible character chi ≠ 1 of M23 the cover gives a local system V_chi on P^1 minus the
+three branch points, and M_chi = H^1(P^1, j_* V_chi) is a motive of weight 1 whose rank is
+chi(1) - dim V^{g1} - 2 dim V^{g2}: 8 for the character of degree 22, where M_chi = H^1(X), then
+22, 22, 84, 90, 90, 90, 98, 326, 326, 372, 372, 416, 416, 414, 832 in the order of the character
+table. `data/trace_formula_motives.json` (from `scripts/trace_formula_motives.py`) lists
+
+    a_p(chi) = - sum over x in P^1(F_p) of tr(Frob_x | V_chi^{I_x})
+
+for all 16 characters at the 28 good primes 5 ≤ p ≤ 127, with the class of Frobenius in every
+fibre. The local terms at the branch points come from the centralizer of g1 and from the
+normalizer of the group generated by g2; at 0 a Frobenius of order 7 is placed in 7A or 7B by the
+Fano plane on the seven unramified points.
+
+- The character of degree 22 gives a_p = p + 1 - #X(F_p) at all 28 primes, against
+  `data/zeta_X.json` and `data/rustmath_wpf_tables.json`.
+- The fibres over t = 2 and t = -3703/947 have the Frobenius classes found for f1 and f2 in
+  `data/artin_ldata.json`: 55 agreements, 40 of them in classes that share their cycle type
+  with another class.
+- The rules at the branch points are tested on fibres that are unramified at p and reduce to a
+  branch fibre: t = p^2 at all 28 primes and at eight further primes where Frobenius has order 7
+  at 0 (both orientations of the Fano plane occur among them), and t = sqrt(-23) + p^23 at the
+  nine primes where the branch points are rational and p is not 1 mod 23.
+- The Weil bound holds with room: |a_p| is at most 0.2 rank sqrt(p) in the table.
+
+These are first coefficients of Euler factors. A full factor of M_chi needs the traces over
+F_{p^k} up to half the rank, and the conductors are not computed, so no L-function of M_chi is
+assembled yet.
+
+## Tritangent planes and the A_8 field
+
+The canonical model of X lies on a smooth quadric, so its 120 odd theta characteristics are the
+120 tritangent planes. `scripts/tritangent_planes.py` computes them modulo five primes from the
+canonical model of Le Lay's data (as used in `scripts/achiral/witness.py`) and rebuilds
+Jac(X)[2] from them: three planes are syzygetic exactly when their nine contact points lie on a
+form of bidegree (2, 2), and these relations give the Weil pairing.
+
+- The model has #X(F_p) points at every prime tested, for both square roots of -23. This is a
+  check that the canonical model belongs to the curve of HJLPPZ.
+- There are 120 planes, the pairing has rank 8, and the planes are the zeros of an odd quadratic
+  form, as they must be.
+- The characteristic polynomial of Frobenius on Jac(X)[2], computed from its action on the
+  planes, is the L-polynomial of X modulo 2 at all five primes.
+- At p = 59 and 71 Frobenius stabilizes exactly one Lagrangian. It carries the characteristic
+  polynomial that the trace formula gives for the Golay Lagrangian W, and Frobenius permutes its
+  15 sets of 8 planes with cycle type 5^3, as predicted in `data/a8_frobenius_predictions.json`.
+
+**A polynomial for the A_8 field.** `scripts/a8_field.py` lifts the planes p-adically and
+reconstructs the action of Galois on the 15 sets of planes of the Golay Lagrangian
+(`data/a8_field.json`). The field K_W of Result B is the splitting field of
+
+    x^8 + 8 x^6 - 128 x^5 + 672 x^4 - 1088 x^3 + 576 x^2 + 256 x + 4480,
+
+with Galois group A_8 (PARI), field discriminant 2^20 3^4 23^6 and no real root. The action on
+the 15 sets of planes is given by
+
+    x^15 - 3 x^14 - 51 x^13 + 81 x^12 + 761 x^11 - 977 x^10 - 2764 x^9 + 14010 x^8 - 2917 x^7
+      - 109705 x^6 - 69433 x^5 + 102979 x^4 + 38687 x^3 - 51479 x^2 - 9144 x + 8010,
+
+with field discriminant 2^28 3^4 23^14 and 7 real roots (complex conjugation is a transvection).
+
+- The computations at 59 and at 71 give the same polynomials. The rational coefficients have at
+  most 283 bits, recovered from residues of more than 2200 bits.
+- Both polynomials have the factorization types predicted in
+  `data/a8_frobenius_predictions.json` at all 29 primes of that table.
+- K_W is ramified at 3. Hence Jac(X)[2] is ramified at 3 and X cannot have good reduction at 3.
+  This answers the question asked with Question "A_8" of the manuscript, with the same status
+  as the polynomials.
+- The discriminant exponents determine the tame inertia groups: at 3 (exponents 4 and 4) inertia
+  has order 2 and is generated by a transvection of W, like complex conjugation; at 23
+  (exponents 6 and 14) it is cyclic of order 15. At 2 the ramification is wild.
+- Status: computed from p-adic approximations, with the checks above; not proved. The
+  identification with K_W uses that the Golay Lagrangian is the only Lagrangian stable under
+  Frobenius at 59 and at 71.
+
+**Its L-function.** Let L(s) be the Artin L-function of the representation of degree 7 of A_8,
+so that the Dedekind zeta function of the octic field is zeta(s) L(s). Its conductor is
+N = 2^20 3^4 23^6 (about 1.3 * 10^16), its gamma factor is Gamma_R(s)^3 Gamma_R(s+1)^4, and the
+expected functional equation is Lambda(s) = Lambda(1 - s). `scripts/a8_functional_equation.py`
+tests it through the equivalent identity Theta(1/t) = t Theta(t) for the theta series
+Theta(t) = sum a_n k(n t / sqrt(N)), summed over n ≤ 2.6 * 10^8 (`data/a8_functional_equation.json`):
+
+| t | Theta(1/t) | t Theta(t) | relative difference |
+|---|---|---|---|
+| 1.1 | 744.7025258552 | 744.7025258692 | 2 * 10^-11 |
+| 1.25 | 794.4064977346 | 794.4064978151 | 1 * 10^-10 |
+
+With the Euler factor at 3 replaced by 1 the two sides differ by 4 * 10^-3, and with the
+conductor divided by 9 by 8 * 10^-3. This is the first L-function of the project whose
+functional equation is tested beyond the half-plane of convergence. The agreement also confirms
+the conductor and the Euler factors at 2, 3 and 23 of the octic field. The test is numerical: it
+supports the functional equation, hence the Artin conjecture for this representation, and proves
+neither.
 
 ## Artin motives and the curve over F_1
 

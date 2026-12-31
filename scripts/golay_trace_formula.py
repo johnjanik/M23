@@ -248,9 +248,9 @@ def moebius(f, m: int):
 class Fibre:
     """The 23 roots of F(t0, V), scaled by p^E, in (Z/p^M)[t]/(T), with the Frobenius permutation."""
 
-    def __init__(self, p, f, ks, mob, m):
+    def __init__(self, p, f, ks, mob, m, N: int = PRECISION):
         g = moebius(f, m) if mob else f
-        K, T, roots, prec = padic_roots(g, p, ks)
+        K, T, roots, prec = padic_roots(g, p, ks, N)
         self.p, self.k = p, K
         E = 0
         if mob:
