@@ -67,11 +67,22 @@ Checks:
 * A class of order 14 squares into the class of order 7 with the same letter.
 * The observed class frequencies are compared with |C|/|M23|.
 
-Known gap: for f2 at 7 the group D/I is cyclic of order 7 and I has order 2.
-The characters of degrees 45 and 990 take irrational values on D, so their
-Euler factors at 7 depend on whether Frobenius lies in 7A or 7B. Deciding that
-needs the roots of f2 in a ramified extension of Q_7. Record both candidates
-and mark the orientation open until it is computed.
+Status, 31 December: done, with `m23golay/ldata.py` to read the file and
+`tests/test_artin_ldata.py` for the checks above. The bound is 1000 (165
+unramified primes for each field). Two items remain open.
+
+* For f2 at 7 the group D/I is cyclic of order 7 and I has order 2. The two
+  characters of degree 990 take irrational values on D, and their Euler factors
+  at 7 depend on whether Frobenius lies in 7A or 7B. Deciding that needs the
+  roots of f2 in a ramified extension of Q_7. Both candidates are recorded. The
+  characters of degree 45 also take irrational values on D, but their inertia
+  invariants are three copies of the regular representation of D/I, so their
+  factor is determined.
+* The root numbers of the five complex pairs.
+
+A further check that was not made: the discriminants of the two fields of
+degree 253 at the wild primes would test the breaks independently of the stem
+field.
 
 ## 2. Trace-formula motives
 

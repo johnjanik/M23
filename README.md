@@ -188,6 +188,7 @@ redistributed here). The regression suite skips tests that require missing exter
 | `python3 scripts/make_tables.py` | regenerates `paper/tables/*.tex` | instant |
 | `python3 scripts/integral_gassmann.py` | the duad and heptad permutation lattices over Z_l: the determinant of every equivariant map, isomorphism exactly for l ≠ 2, 3, one map invertible over Z[1/6], the Golay witness at 2; writes `data/integral_gassmann.json` | 10 s |
 | `python3 scripts/artin_entropy.py` | decomposition and inertia groups of f1, f2 at 2, 3, 7, 23 as subgroups of M23 (PARI and GAP), the primes [e, f] of the duad and heptad fields, entropies of the local chains; writes `data/artin_entropy.json` | 10 s |
+| `python3 scripts/artin_ldata.py` | Artin L-data of f1, f2 for the 17 irreducible characters of M23: conductors from the ramification filtration and Euler factors at the ramified primes (GAP), gamma factors, root numbers of the orthogonal characters, and the class of Frobenius at the primes below 1000, with the pairs 7A/7B, 11A/11B, 14A/14B, 15A/15B, 23A/23B decided by the p-adic Steiner labelling (PARI); writes `data/artin_ldata.json` | 1 min on 4 cores |
 | `python3 scripts/shadow_matrix.py` | the shadow test matrix of `notes/M23_Artin_shadows.tex` from the character table (GAP) and the files above; writes `data/shadow_matrix.json` | 5 s |
 | `python3 scripts/verify_artin_note.py` and `gap -q scripts/gap/verify_integral.g` | independent checks of `notes/M23_Artin_shadows.tex`: every number of the note recomputed from the data files, and the integral theorem with GAP's own M23 and the MeatAxe | 40 s |
 
@@ -218,6 +219,26 @@ is new there, with code:
   account for W and for the rational 23-torsion class of the twisted Jacobian.
 
 The [shtuka note](notes/M23_and_shtukas.tex) develops these calculations separately.
+
+## Artin L-functions of the two M23-fields
+
+`data/artin_ldata.json` (from `scripts/artin_ldata.py`, read with `m23golay/ldata.py`) holds what
+defines L(s, chi) for the 17 irreducible characters of M23 and the splitting fields of f1 and f2.
+The plan and the two further steps are in [notes/l-functions-work-plan.md](notes/l-functions-work-plan.md).
+
+- At each wild prime the ramification filtration has one break: 5 and 4 for f1 at 2 and 23,
+  23 and 1 for f2 at 2 and 23. The conductor of the character of degree 22 is the discriminant of
+  the stem field, 2^36 3^18 23^30 for f1 and 2^44 7^8 23^24 for f2. The largest conductor, for
+  the character of degree 2024 of f1, is 2^4374 3^1770 23^2720.
+- The Euler factors at the ramified primes are determined, except for the two characters of
+  degree 990 for f2 at 7, where two complex conjugate candidates remain.
+- The gamma factor of chi is Gamma_R(s)^a Gamma_R(s+1)^b with a, b = (chi(1) ± chi(2A))/2. The root
+  number is +1 for the seven orthogonal characters and is not computed for the five complex pairs.
+- The class of Frobenius is listed for the 165 unramified primes below 1000. The decisions
+  between 23A and 23B agree with `data/frobenius_signs.json`.
+
+These L-functions have meromorphic continuation and a functional equation by Brauer's theorem.
+No numerical check of the functional equation is made: the conductors are at least 10^52.
 
 ## Artin motives and the curve over F_1
 
