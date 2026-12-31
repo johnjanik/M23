@@ -190,6 +190,7 @@ redistributed here). The regression suite skips tests that require missing exter
 | `python3 scripts/artin_entropy.py` | decomposition and inertia groups of f1, f2 at 2, 3, 7, 23 as subgroups of M23 (PARI and GAP), the primes [e, f] of the duad and heptad fields, entropies of the local chains; writes `data/artin_entropy.json` | 10 s |
 | `python3 scripts/artin_ldata.py` | Artin L-data of f1, f2 for the 17 irreducible characters of M23: conductors from the ramification filtration and Euler factors at the ramified primes (GAP), gamma factors, root numbers of the orthogonal characters, and the class of Frobenius at the primes below 1000, with the pairs 7A/7B, 11A/11B, 14A/14B, 15A/15B, 23A/23B decided by the p-adic Steiner labelling (PARI); writes `data/artin_ldata.json` | 1 min on 4 cores |
 | `python3 scripts/trace_formula_motives.py` | the traces of Frobenius on H^1(P^1, j_* V_chi) for the 16 nontrivial irreducible characters of M23 at the 28 good primes 5 <= p <= 127, by the trace formula over the fibres of the cover (PARI for the p-adic roots); checked against the point counts of X, the Frobenius classes of f1 and f2, and fibres next to the branch points; writes `data/trace_formula_motives.json` | 13 min on 4 cores |
+| `python3 scripts/tritangent_planes.py` | the 120 tritangent planes of the canonical model of X modulo p = 47, 59, 71, 73, 101 (msolve), the permutation by Frobenius, Jac(X)[2] with its Weil pairing rebuilt from syzygetic triples of planes, the characteristic polynomial of Frobenius on it and the Frobenius-stable Lagrangians; writes `data/tritangent_planes.json`. Needs `msolve` and `sympy` | 4 min |
 | `python3 scripts/shadow_matrix.py` | the shadow test matrix of `notes/M23_Artin_shadows.tex` from the character table (GAP) and the files above; writes `data/shadow_matrix.json` | 5 s |
 | `python3 scripts/verify_artin_note.py` and `gap -q scripts/gap/verify_integral.g` | independent checks of `notes/M23_Artin_shadows.tex`: every number of the note recomputed from the data files, and the integral theorem with GAP's own M23 and the MeatAxe | 40 s |
 
@@ -270,6 +271,28 @@ Fano plane on the seven unramified points.
 These are first coefficients of Euler factors. A full factor of M_chi needs the traces over
 F_{p^k} up to half the rank, and the conductors are not computed, so no L-function of M_chi is
 assembled yet.
+
+## Tritangent planes and the A_8 field
+
+The canonical model of X lies on a smooth quadric, so its 120 odd theta characteristics are the
+120 tritangent planes. `scripts/tritangent_planes.py` computes them modulo five primes from the
+canonical model of Le Lay's data (as used in `scripts/achiral/witness.py`) and rebuilds
+Jac(X)[2] from them: three planes are syzygetic exactly when their nine contact points lie on a
+form of bidegree (2, 2), and these relations give the Weil pairing.
+
+- The model has #X(F_p) points at every prime tested, for both square roots of -23. This is a
+  check that the canonical model belongs to the curve of HJLPPZ.
+- There are 120 planes, the pairing has rank 8, and the planes are the zeros of an odd quadratic
+  form, as they must be.
+- The characteristic polynomial of Frobenius on Jac(X)[2], computed from its action on the
+  planes, is the L-polynomial of X modulo 2 at all five primes.
+- At p = 59 and 71 Frobenius stabilizes exactly one Lagrangian. It carries the characteristic
+  polynomial that the trace formula gives for the Golay Lagrangian W, and Frobenius permutes its
+  15 sets of 8 planes with cycle type 5^3, as predicted in `data/a8_frobenius_predictions.json`.
+
+This is the first stage of step 3 of [notes/l-functions-work-plan.md](notes/l-functions-work-plan.md):
+the 15 sets of planes attached to W are now explicit modulo p. A polynomial for the A_8 field
+needs them p-adically, which is the next stage.
 
 ## Artin motives and the curve over F_1
 

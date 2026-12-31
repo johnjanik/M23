@@ -155,6 +155,36 @@ for the points of W) with that Galois group whose Frobenius cycle types match
 * This is the hardest of the three steps and has the highest value: it would be
   the first L-function in the project that can be continued numerically.
 
+Status, 31 December. First stage done: `scripts/tritangent_planes.py` and
+`data/tritangent_planes.json`.
+
+* The canonical model (Le Lay's data over Q(sqrt(-23)), as in
+  `scripts/achiral/witness.py`) has #X(F_p) points at the primes tested.
+* On the quadric, written as P^1 x P^1 where its rulings are rational (4873 a
+  square mod p), a tritangent plane is a curve a + b u + c v + u v = 0 for which
+  G(u, v)(c + u)^3 is the square of a cubic. msolve finds the 240 solutions
+  (120 planes, two signs) in seconds.
+* Syzygetic triples (nine contact points on a form of bidegree (2, 2)) give the
+  Weil pairing, hence coordinates in F_2^8 for the 120 theta characteristics and
+  the matrix of Frobenius. Its characteristic polynomial is the L-polynomial of
+  X mod 2 at 47, 59, 71, 73, 101.
+* At 59 and 71 the Golay Lagrangian is the only Frobenius-stable Lagrangian, so
+  its 15 sets of 8 planes are known there without any further choice.
+
+Next stages:
+
+1. Lift the planes 59-adically (Newton iteration on the seven equations, in the
+   unramified extension of degree 20) for both square roots of -23.
+2. Identify the two models modulo 59 (they are projectively equivalent over
+   F_59), so that a set of planes in one model is matched with the same set in
+   the conjugate model.
+3. For each of the 15 sets take the sum of a coordinate of its planes in the
+   model, plus the same sum in the conjugate model. These 15 numbers are
+   conjugate over Q. Reconstruct their polynomial of degree 15 over Q.
+4. Check it: discriminant supported on {2, 3, 23}, Frobenius cycle types against
+   `data/a8_frobenius_predictions.json`. Then the octic resolvent and PARI's
+   `lfun` for the functional equation.
+
 ## Order of work
 
 1 first, because its inputs are complete. 2 next, because the chi_22 test gives

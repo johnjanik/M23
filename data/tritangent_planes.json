@@ -1,0 +1,407 @@
+{
+ "description": "The 120 tritangent planes of the canonical model of X modulo p (both square roots of -23): the permutation by Frobenius, the characteristic polynomial of Frobenius on Jac(X)[2] rebuilt from the planes, and the Lagrangians stable under Frobenius with the characteristic polynomial on each and the cycle types on its 15 sets of 8 planes and on its 15 nonzero points.",
+ "primes": [
+  {
+   "p": 47,
+   "sqrt_minus_23": 20,
+   "points": 47,
+   "field_degree": 14,
+   "frobenius_on_planes": "1 7^17",
+   "rational_base_plane": true,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^7+x+1",
+   "frobenius_on_theta": "1 7^17",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    }
+   ],
+   "expected": {
+    "points": 47,
+    "P_mod_2": "x^8+x^7+x+1",
+    "charpoly_on_W": "x^4+x^2+x+1",
+    "cycle_types_15": [
+     "1 7^2"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 3
+  },
+  {
+   "p": 47,
+   "sqrt_minus_23": 27,
+   "points": 47,
+   "field_degree": 14,
+   "frobenius_on_planes": "1 7^17",
+   "rational_base_plane": true,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^7+x+1",
+   "frobenius_on_theta": "1 7^17",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    }
+   ],
+   "expected": {
+    "points": 47,
+    "P_mod_2": "x^8+x^7+x+1",
+    "charpoly_on_W": "x^4+x^2+x+1",
+    "cycle_types_15": [
+     "1 7^2"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 3
+  },
+  {
+   "p": 59,
+   "sqrt_minus_23": 6,
+   "points": 72,
+   "field_degree": 20,
+   "frobenius_on_planes": "10^12",
+   "rational_base_plane": false,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
+   "frobenius_on_theta": "10^12",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^3+x^2+x+1",
+     "on_15_sets_of_planes": "5^3",
+     "on_15_points": "5^3"
+    }
+   ],
+   "expected": {
+    "points": 72,
+    "P_mod_2": "x^8+x^6+x^4+x^2+1",
+    "charpoly_on_W": "x^4+x^3+x^2+x+1",
+    "cycle_types_15": [
+     "5^3"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 1
+  },
+  {
+   "p": 59,
+   "sqrt_minus_23": 53,
+   "points": 72,
+   "field_degree": 20,
+   "frobenius_on_planes": "10^12",
+   "rational_base_plane": false,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
+   "frobenius_on_theta": "10^12",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^3+x^2+x+1",
+     "on_15_sets_of_planes": "5^3",
+     "on_15_points": "5^3"
+    }
+   ],
+   "expected": {
+    "points": 72,
+    "P_mod_2": "x^8+x^6+x^4+x^2+1",
+    "charpoly_on_W": "x^4+x^3+x^2+x+1",
+    "cycle_types_15": [
+     "5^3"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 1
+  },
+  {
+   "p": 71,
+   "sqrt_minus_23": 30,
+   "points": 68,
+   "field_degree": 20,
+   "frobenius_on_planes": "10^12",
+   "rational_base_plane": false,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
+   "frobenius_on_theta": "10^12",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^3+x^2+x+1",
+     "on_15_sets_of_planes": "5^3",
+     "on_15_points": "5^3"
+    }
+   ],
+   "expected": {
+    "points": 68,
+    "P_mod_2": "x^8+x^6+x^4+x^2+1",
+    "charpoly_on_W": "x^4+x^3+x^2+x+1",
+    "cycle_types_15": [
+     "5^3"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 1
+  },
+  {
+   "p": 71,
+   "sqrt_minus_23": 41,
+   "points": 68,
+   "field_degree": 20,
+   "frobenius_on_planes": "10^12",
+   "rational_base_plane": false,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
+   "frobenius_on_theta": "10^12",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^3+x^2+x+1",
+     "on_15_sets_of_planes": "5^3",
+     "on_15_points": "5^3"
+    }
+   ],
+   "expected": {
+    "points": 68,
+    "P_mod_2": "x^8+x^6+x^4+x^2+1",
+    "charpoly_on_W": "x^4+x^3+x^2+x+1",
+    "cycle_types_15": [
+     "5^3"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 1
+  },
+  {
+   "p": 73,
+   "sqrt_minus_23": 14,
+   "points": 83,
+   "field_degree": 28,
+   "frobenius_on_planes": "1 7^9 14^4",
+   "rational_base_plane": true,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^7+x+1",
+   "frobenius_on_theta": "1 7^9 14^4",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    }
+   ],
+   "expected": {
+    "points": 83,
+    "P_mod_2": "x^8+x^7+x+1",
+    "charpoly_on_W": "x^4+x^3+x^2+1",
+    "cycle_types_15": [
+     "1 7^2"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 1
+  },
+  {
+   "p": 73,
+   "sqrt_minus_23": 59,
+   "points": 83,
+   "field_degree": 28,
+   "frobenius_on_planes": "1 7^9 14^4",
+   "rational_base_plane": true,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^7+x+1",
+   "frobenius_on_theta": "1 7^9 14^4",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^2+x+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    },
+    {
+     "charpoly": "x^4+x^3+x^2+1",
+     "on_15_sets_of_planes": "1 7^2",
+     "on_15_points": "1 7^2"
+    }
+   ],
+   "expected": {
+    "points": 83,
+    "P_mod_2": "x^8+x^7+x+1",
+    "charpoly_on_W": "x^4+x^3+x^2+1",
+    "cycle_types_15": [
+     "1 7^2"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 1
+  },
+  {
+   "p": 101,
+   "sqrt_minus_23": 49,
+   "points": 114,
+   "field_degree": 12,
+   "frobenius_on_planes": "2^3 6^19",
+   "rational_base_plane": false,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^6+x^2+1",
+   "frobenius_on_theta": "2^3 6^19",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1^3 3^4",
+     "on_15_points": "1^3 3^4"
+    }
+   ],
+   "expected": {
+    "points": 114,
+    "P_mod_2": "x^8+x^6+x^2+1",
+    "charpoly_on_W": "x^4+x^3+x+1",
+    "cycle_types_15": [
+     "1 2 3^2 6",
+     "1^3 3^4"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 7
+  },
+  {
+   "p": 101,
+   "sqrt_minus_23": 52,
+   "points": 114,
+   "field_degree": 12,
+   "frobenius_on_planes": "2^3 6^19",
+   "rational_base_plane": false,
+   "zeros_of_an_odd_quadratic_form": true,
+   "charpoly_on_Jac2": "x^8+x^6+x^2+1",
+   "frobenius_on_theta": "2^3 6^19",
+   "stable_lagrangians": [
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1 2 3^2 6",
+     "on_15_points": "1 2 3^2 6"
+    },
+    {
+     "charpoly": "x^4+x^3+x+1",
+     "on_15_sets_of_planes": "1^3 3^4",
+     "on_15_points": "1^3 3^4"
+    }
+   ],
+   "expected": {
+    "points": 114,
+    "P_mod_2": "x^8+x^6+x^2+1",
+    "charpoly_on_W": "x^4+x^3+x+1",
+    "cycle_types_15": [
+     "1 2 3^2 6",
+     "1^3 3^4"
+    ]
+   },
+   "charpoly_check": true,
+   "candidates_for_W": 7
+  }
+ ]
+}
