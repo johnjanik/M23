@@ -10,7 +10,6 @@
    "rational_base_plane": true,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^7+x+1",
-   "frobenius_on_theta": "1 7^17",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^2+x+1",
@@ -63,7 +62,6 @@
    "rational_base_plane": true,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^7+x+1",
-   "frobenius_on_theta": "1 7^17",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^2+x+1",
@@ -116,7 +114,6 @@
    "rational_base_plane": false,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
-   "frobenius_on_theta": "10^12",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^3+x^2+x+1",
@@ -144,7 +141,6 @@
    "rational_base_plane": false,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
-   "frobenius_on_theta": "10^12",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^3+x^2+x+1",
@@ -172,7 +168,6 @@
    "rational_base_plane": false,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
-   "frobenius_on_theta": "10^12",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^3+x^2+x+1",
@@ -200,7 +195,6 @@
    "rational_base_plane": false,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^6+x^4+x^2+1",
-   "frobenius_on_theta": "10^12",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^3+x^2+x+1",
@@ -228,7 +222,6 @@
    "rational_base_plane": true,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^7+x+1",
-   "frobenius_on_theta": "1 7^9 14^4",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^2+x+1",
@@ -261,7 +254,6 @@
    "rational_base_plane": true,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^7+x+1",
-   "frobenius_on_theta": "1 7^9 14^4",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^2+x+1",
@@ -294,7 +286,6 @@
    "rational_base_plane": false,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^6+x^2+1",
-   "frobenius_on_theta": "2^3 6^19",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^3+x+1",
@@ -353,7 +344,6 @@
    "rational_base_plane": false,
    "zeros_of_an_odd_quadratic_form": true,
    "charpoly_on_Jac2": "x^8+x^6+x^2+1",
-   "frobenius_on_theta": "2^3 6^19",
    "stable_lagrangians": [
     {
      "charpoly": "x^4+x^3+x+1",

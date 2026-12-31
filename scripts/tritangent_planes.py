@@ -93,50 +93,93 @@ def count_points(Qp, Cp, p: int) -> int:
     return sum(1 for pt in pts if evaluate(Qp, pt, p) == 0 and evaluate(Cp, pt, p) == 0)
 
 
-def bidegree33(Qp, Cp, p: int):
-    """Coordinates w with Q = w0 w1 + w2 w3, and G(u, v) = C at the point (1, -u v, v, u):
-    the dictionary (i, j) -> coefficient of u^i v^j."""
+def hensel_sqrt(a: int, root: int, p: int, n: int) -> int:
+    """The square root of a modulo p^n that is congruent to root modulo p."""
+    r, k = root % p, 1
+    while k < n:
+        k = min(2 * k, n)
+        r = (r - (r * r - a) * pow(2 * r, -1, p**k)) % p**k
+    assert (r * r - a) % p**n == 0
+    return r
+
+
+def hyperbolic_basis(Qm, p: int, n: int = 1):
+    """Vectors e1, f1, e2, f2 modulo p^n with Q(w0 e1 + w1 f1 + w2 e2 + w3 f2) = w0 w1 + w2 w3,
+    and the Gram matrix of the polar form of Q.  Every choice is made modulo p, so the result
+    for p^n reduces to the result for p."""
+    m = p**n
+
     def Qf(v):
         t = 0
-        for m, c in Qp.items():
-            i, j = [k for k in range(4) for _ in range(m[k])]
+        for mon, c in Qm.items():
+            i, j = [k for k in range(4) for _ in range(mon[k])]
             t += c * v[i] * v[j]
-        return t % p
+        return t % m
 
     def B(v, w):
-        return (Qf([a + b for a, b in zip(v, w)]) - Qf(v) - Qf(w)) % p
+        return (Qf([a + b for a, b in zip(v, w)]) - Qf(v) - Qf(w)) % m
 
     unit = [[int(i == j) for j in range(4)] for i in range(4)]
-    comb = lambda cs, vs: [sum(c * v[i] for c, v in zip(cs, vs)) % p for i in range(4)]
+    comb = lambda cs, vs: [sum(c * v[i] for c, v in zip(cs, vs)) % m for i in range(4)]
+    inv = lambda t: pow(t, -1, m)
+    independent = lambda v, w: any((v[i] * w[j] - v[j] * w[i]) % p for i in range(4) for j in range(4))
     e1 = [1, 0, 0, 0]
     assert Qf(e1) == 0
-    g = next(v for v in unit if B(e1, v))
-    g = [x * pow(B(e1, g), -1, p) % p for x in g]
+    g = next(v for v in unit if B(e1, v) % p)
+    g = [t * inv(B(e1, g)) % m for t in g]
     f1 = comb([1, -Qf(g)], [g, e1])
     comp = [comb([1, -B(t, f1), -B(t, e1)], [t, e1, f1]) for t in unit]
-    c1 = next(v for v in comp if any(v))
-    c2 = next(v for v in comp if any((v[i] * c1[j] - v[j] * c1[i]) % p for i in range(4) for j in range(4)))
+    c1 = next(v for v in comp if any(t % p for t in v))
+    c2 = next(v for v in comp if independent(v, c1))
+    if Qf(c1) % p == 0:
+        c1 = comb([1, 1], [c1, c2]) if Qf(c2) % p == 0 else c2
+        c2 = next(v for v in comp if independent(v, c1))
     a, b, c = Qf(c1), B(c1, c2), Qf(c2)
-    if a == 0:
-        e2 = c1
-    else:
-        d = next((t for t in range(p) if (t * t - b * b + 4 * a * c) % p == 0), None)
-        if d is None:
-            raise ValueError(f"the rulings of the quadric are not rational mod {p}")
-        e2 = comb([(-b + d) * pow(2 * a, -1, p), 1], [c1, c2])
-    g = next(v for v in (c1, c2) if B(e2, v))
-    g = [x * pow(B(e2, g), -1, p) % p for x in g]
+    disc = (b * b - 4 * a * c) % m
+    d0 = next((t for t in range(1, p) if (t * t - disc) % p == 0), None)
+    if d0 is None:
+        raise ValueError(f"the rulings of the quadric are not rational mod {p}")
+    e2 = comb([(-b + hensel_sqrt(disc, d0, p, n)) * inv(2 * a), 1], [c1, c2])
+    g = next(v for v in (c1, c2) if B(e2, v) % p)
+    g = [t * inv(B(e2, g)) % m for t in g]
     f2 = comb([1, -Qf(g)], [g, e2])
     basis = [e1, f1, e2, f2]
     assert [Qf(v) for v in basis] == [0, 0, 0, 0]
     assert [[B(v, w) for w in basis] for v in basis] == [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
-    u, v = symbols("u v")
-    w = [1, -u * v, v, u]
-    X = [sum(basis[j][i] * w[j] for j in range(4)) for i in range(4)]
-    G = Poly(expand(sum(c * X[0]**m[0] * X[1]**m[1] * X[2]**m[2] * X[3]**m[3] for m, c in Cp.items())),
-             u, v, modulus=p)
-    assert G.degree(u) == 3 and G.degree(v) == 3
-    return {(i, j): int(c) % p for (i, j), c in G.terms()}
+    return basis, [[B(u, v) for v in unit] for u in unit]
+
+
+def form33(Cm, basis, m: int):
+    """G(u, v) = C at the point w = (1, -u v, v, u) of the quadric, modulo m: the dictionary
+    (i, j) -> coefficient of u^i v^j."""
+    wmon, wsign = [(0, 0), (1, 1), (0, 1), (1, 0)], [1, -1, 1, 1]
+    X = [{wmon[j]: wsign[j] * basis[j][i] % m for j in range(4)} for i in range(4)]
+
+    def mul(f, g):
+        out = {}
+        for (a, b), x in f.items():
+            for (c, d), y in g.items():
+                out[(a + c, b + d)] = (out.get((a + c, b + d), 0) + x * y) % m
+        return out
+
+    G = {}
+    for mon, c in Cm.items():
+        term = {(0, 0): c}
+        for i in range(4):
+            for _ in range(mon[i]):
+                term = mul(term, X[i])
+        for k, v in term.items():
+            G[k] = (G.get(k, 0) + v) % m
+    assert all(i <= 3 and j <= 3 for i, j in G)
+    return G
+
+
+def bidegree33(Qp, Cp, p: int):
+    """The curve as G(u, v) = 0 of bidegree (3, 3) over F_p."""
+    G = form33(Cp, hyperbolic_basis(Qp, p)[0], p)
+    G = {k: v for k, v in G.items() if v}
+    assert max(i for i, _ in G) == 3 and max(j for _, j in G) == 3
+    return G
 
 
 # ---------------------------------------------------------------- the planes
@@ -430,6 +473,11 @@ def lagrangians(form):
     return level
 
 
+def stable_lagrangians(form, act):
+    """The Lagrangians mapped to themselves by the linear map act."""
+    return [W for W in lagrangians(form) if frozenset(act(v) for v in W) == W]
+
+
 def analyse(p: int, r: int, QH, CH, expect) -> dict:
     Qp, Cp = reduce_model(QH, p, r), reduce_model(CH, p, r)
     npts = count_points(Qp, Cp, p)
@@ -441,15 +489,11 @@ def analyse(p: int, r: int, QH, CH, expect) -> dict:
            "frobenius_on_planes": cycle_type(P.frob),
            "rational_base_plane": P.frob[base] == base,
            "zeros_of_an_odd_quadratic_form": odd_form_check(coord, form),
-           "charpoly_on_Jac2": poly_str(chi),
-           "frobenius_on_theta": cycle_type([list(coord).index(i) for i in []] or P.frob)}
+           "charpoly_on_Jac2": poly_str(chi)}
     assert all(form(act(1 << i), act(1 << j)) == form(1 << i, 1 << j) for i in range(8) for j in range(8))
     stable = []
     vec_of = {v: i for i, v in coord.items()}
-    shift = coord[P.frob[base]]
-    for W in lagrangians(form):
-        if frozenset(act(v) for v in W) != W:
-            continue
+    for W in stable_lagrangians(form, act):
         basis = []
         for v in sorted(W):
             if v and rank_and_pivots(basis + [v])[0] > len(basis):

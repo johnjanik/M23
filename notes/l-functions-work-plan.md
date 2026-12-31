@@ -171,19 +171,40 @@ Status, 31 December. First stage done: `scripts/tritangent_planes.py` and
 * At 59 and 71 the Golay Lagrangian is the only Frobenius-stable Lagrangian, so
   its 15 sets of 8 planes are known there without any further choice.
 
-Next stages:
+Second stage done: `scripts/a8_field.py` and `data/a8_field.json`.
 
-1. Lift the planes 59-adically (Newton iteration on the seven equations, in the
-   unramified extension of degree 20) for both square roots of -23.
-2. Identify the two models modulo 59 (they are projectively equivalent over
-   F_59), so that a set of planes in one model is matched with the same set in
-   the conjugate model.
-3. For each of the 15 sets take the sum of a coordinate of its planes in the
-   model, plus the same sum in the conjugate model. These 15 numbers are
-   conjugate over Q. Reconstruct their polynomial of degree 15 over Q.
-4. Check it: discriminant supported on {2, 3, 23}, Frobenius cycle types against
-   `data/a8_frobenius_predictions.json`. Then the octic resolvent and PARI's
-   `lfun` for the functional equation.
+1. The planes are lifted p-adically (Newton iteration on the seven equations,
+   in the unramified extension of degree 20) for both square roots of -23, at
+   p = 59 and again at p = 71. One plane to 384 digits takes a quarter of a
+   second.
+2. The two conjugate models are projectively equivalent over F_p by a unique
+   map that exchanges the marked points; it matches the planes, and the sets of
+   planes of the Golay Lagrangian of one model go to those of the other.
+3. For each of the 15 sets, the sum of h_1/h_0 over its planes plus the same sum
+   in the conjugate model is a trace to K_15. The polynomial of these 15 numbers
+   has rational coefficients of at most 283 bits; both primes give the same.
+4. The octic comes from a resolvent: the eight letters are eight sets of 630
+   four-element subsets of the 15 labels (`scripts/gap/a8_resolvent.g`).
+
+Result: K_W is the splitting field of
+x^8 + 8x^6 - 128x^5 + 672x^4 - 1088x^3 + 576x^2 + 256x + 4480, group A_8,
+discriminant 2^20 3^4 23^6, totally complex. The field of degree 15 has
+discriminant 2^28 3^4 23^14 and 7 real places. All 29 primes of the prediction
+table agree for both polynomials. K_W is ramified at 3, so X has bad reduction
+at 3.
+
+Open in step 3:
+
+* A proof. The polynomials come from p-adic approximations confirmed at two
+  primes. A certificate would follow from the exact canonical model: verify
+  algebraically that the 15 sets of planes are defined over the field of
+  degree 15.
+* The functional equation of the Artin L-function of degree 7 (the quotient of
+  the Dedekind zeta function of the octic field by zeta). The conductor is
+  2^20 3^4 23^6, about 1.3 * 10^16; PARI asks for 1.1 * 10^8 coefficients at
+  16 bits and 8 * 10^8 at 40 bits.
+* The two fields of degree 15 (points and hyperplanes of W) are different; the
+  one computed is the action on the 15 sets of planes.
 
 ## Order of work
 
