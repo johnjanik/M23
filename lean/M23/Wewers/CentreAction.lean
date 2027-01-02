@@ -42,7 +42,7 @@ private theorem translate (t : K) :
 
 /-- A full set of distinct roots in L labels the abstract splitting
 field without a choice of automorphism extending beyond the roots. -/
-private theorem roots_equiv {Uf Ul : Type} [Field Uf] [Field Ul] [Algebra Uf Ul]
+theorem roots_equiv {Uf Ul : Type} [Field Uf] [Field Ul] [Algebra Uf Ul]
     (f : Uf[X]) (d : f.natDegree = 23) (r : Fin 23 → Ul) (hi : Function.Injective r)
     (hr : ∀ j, aeval (r j) f = 0) :
     ∃ (ι : f.SplittingField →ₐ[Uf] Ul) (e : f.rootSet f.SplittingField ≃ Fin 23),

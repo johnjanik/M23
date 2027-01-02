@@ -78,9 +78,11 @@ All required factors are simple and disjoint. At Q = 0 use Y as parameter.
 Thus the primitive maps have finite fibre of type $2^8 1^7$ at zero and
 the others are étale over the affine line. All have a single pole of order
 23. The [exact checks](../scripts/tails/equations.py) include the search.
-Section 3 proves the geometric groups. Consequently wild inertia is
-$23:m$ with m dividing 11. None of the four infinity differents is a
-multiple of 22, forcing m = 11 and confirming the jumps.
+Section 3 proves the geometric groups. The [local calculation](inertia-at-infinity.md)
+constructs the place and computes its inertia directly. The wild subgroup
+has order 23. The full inertia group has order $23m$ with $m$ dividing 11.
+None of the four quotient differents at infinity is a multiple of 22,
+forcing $m=11$ and confirming the jumps.
 
 ## 3. A finite certificate for geometric monodromy
 
@@ -385,9 +387,20 @@ All names below lie in `Mathieu.LocalTails` except for the compiled
 implementation in `M23.Native.Tail`. From `lean/`, run
 
 ```sh
-lake build M23.Wewers.Audit M23.CentralDatum M23.TailCertificate M23.MomentRecurrence
+lake build M23.Wewers.Audit M23.Monodromy.InfinityAudit M23.CentralDatum M23.TailCertificate M23.MomentRecurrence
 lake build
 ```
+
+### Pointed tails at infinity
+
+[`Tail.inertia_at_infinity`](../lean/M23/Wewers/InfinityResult.lean) constructs
+a place above infinity and computes its ramification groups from the
+valuation ring. [`Tail.labelled_inertia`](../lean/M23/Monodromy/Infinity.lean)
+identifies its group with the normalizer in the same labelling used for
+the Witt lift. [The integral construction](integral-special-map.md)
+matches both pointed stabilizers and gives the finite affine charts
+and their localized transition isomorphisms. The passage to a global
+marked stable cover still needs the comparisons in [§2](../THINGSTODO.md).
 
 ### From the closed boundary to the ordered Nielsen set
 

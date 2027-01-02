@@ -1,6 +1,6 @@
 # Completing the Wewers lift for the Mathieu tails
 
-**Next proof** — At the unique pole of each degree-23 quotient, compute the difference by pulling back the target parameter $1/T$. Start with `prim7`, then reuse the calculation for the other three tails. The four target values appear in §1.
+**Next proof** — Identify the restrictions of the integral auxiliary normalization with the completed rings in §2. Transport the group action through these comparisons and verify the global pointed-curve conditions. The [affine construction](notes/integral-special-map.md) now uses a single complete DVR for all five positions.
 
 **Finish line** — For every marked position, construct a stable three-point $M_{23}$-cover for each admissible frame. Prove that specialization recovers the frame, that the framed lift is unique up to marked equivariant isomorphism, and that the correspondence respects the Galois action. Then construct the geometric inputs to the ordered seven-point count.
 
@@ -13,35 +13,38 @@ At [686cba6](https://github.com/johnjanik/M23/commit/686cba664ed0dc5cc09d707a002
 - [Affine patching](notes/wewers-affine-patching.md) constructs compatible pairs and proves recovery and uniqueness under explicit hypotheses on a chart.
 - [`FramedLifts.lean`](lean/M23/FramedLifts.lean) proves the consequences of geometric descent. The fields `Descent.patching` and `Descent.algebraize` still require constructions.
 
-Follow [Wewers, §§2.2 and 4.2, especially Theorem 4.5 and map (23)](https://arxiv.org/pdf/math/0205026#page=33). The scope here is the Mathieu case. Sections 1 and 2 can start in parallel. Section 3 needs both. The two boundary comparisons in §4 must use the same central model and group identification. Sections 5–7 consume their results in order.
+Follow [Wewers, §§2.2 and 4.2, especially Theorem 4.5 and map (23)](https://arxiv.org/pdf/math/0205026#page=33). The scope here is the Mathieu case. Section 3 needs the pointed closures of §1 and the common model of §2. The two boundary comparisons in §4 must use the same central model and group identification. Sections 5–7 consume their results in order.
 
 ## 1. Prove inertia and jumps at infinity
 
-Work over an algebraically closed field $k$ of characteristic 23. Use the [factored quotient equations](lean/M23/Wewers/TailEquations.lean) and [finite branch calculations](lean/M23/Wewers/TailPoints.lean). The table gives **targets to prove**. Both different columns refer to the degree-23 quotient.
+Work over an algebraically closed field $k$ of characteristic 23. Use the [factored quotient equations](lean/M23/Wewers/TailEquations.lean) and [finite branch calculations](lean/M23/Wewers/TailPoints.lean). The table records the proved local data on the degree-23 quotients. The genus column gives the input to the numerical Riemann–Hurwitz check.
 
-| Tail | Genus | Candidate source uniformizer | Finite different | Different at infinity | Lower jump $s$ | Upper jump |
+| Tail | Genus | Source uniformizer | Finite different | Different at infinity | Lower jump $s$ | Upper jump |
 |---|---:|---|---:|---:|---:|---:|
 | `prim7` | 0 | $1/x$ | 8 | 36 | 7 | $7/11$ |
 | `prim8` | 1 | $x/y$ | 8 | 38 | 8 | $8/11$ |
 | `new14` | 3 | $x^3/y$ | 0 | 50 | 14 | $14/11$ |
 | `new15` | 4 | $y/x^2$ | 0 | 52 | 15 | $15/11$ |
 
-- [ ] Construct the smooth completion or equivalent function-field places. Prove there is one pole of $T=yH(x)$, of order 23. Give a uniformizer there and compute the order of $d(1/T)$ in that parameter. Prove its equality with the local different. In characteristic 23 the derivative of the leading pole term vanishes.
-- [ ] Cross-check with Riemann–Hurwitz, using $2g-2=-46+\delta_{\rm fin}+\delta_\infty$. Prove the finite ramification contributions, including the eight simple ramification points on each primitive quotient.
-- [ ] Choose a place in the actual [Galois closure](lean/M23/Wewers/TailClosure.lean) above infinity. Show decomposition equals inertia over $k$. Identify the wild subgroup $P$ of order 23 and embed inertia in $D=N_G(P)$ for $G=M_{23}$. Use [`card_Nrm`](lean/M23/Transitive.lean) after conjugating $P$ to the marked subgroup.
-- [ ] For inertia of order $23m$ prove $m\mid11$ and derive the quotient formula $\delta_\infty=22+22s/m$ from the ramification filtration. Each row excludes $m=1$. Deduce inertia $D=P\rtimes H$, with $|H|=11$, and prove $I_0=D$, $I_1=\cdots=I_s=P$, $I_{s+1}=1$.
+- [x] [`quotient_place`](lean/M23/Wewers/InfinityResult.lean) constructs the function field with its unique normalized pole. [`normalized_pole`](lean/M23/Wewers/InfinityValuation.lean) gives the orders, and [`completed_pole`](lean/M23/Wewers/InfinityLocalRing.lean) computes the derivative and different in the listed parameter.
+- [x] [`finite_critical_count` and `degree_check`](lean/M23/Wewers/InfinityFinite.lean) verify the finite support and $2g-2=-46+\delta_{\rm fin}+\delta_\infty$ numerically. [`finite_different`](lean/M23/Wewers/InfinityDivisor.lean) gives exponent one at each critical point. An independent cohomological genus computation remains outside this check.
+- [x] [`inertia_at_infinity`](lean/M23/Wewers/InfinityResult.lean) constructs a place in the actual splitting field, proves decomposition equals inertia and gives the complement. [`labelled_inertia`](lean/M23/Monodromy/Infinity.lean) identifies the group with $N_{M_{23}}(P)$ in the lifted labelling.
+- [x] [`groups`](lean/M23/Wewers/InfinityFiltration.lean) computes $I_0=P\rtimes H$, $I_1=\cdots=I_s=P$, $I_{s+1}=1$, $|P|=23$ and $|H|=11$. The [character](lean/M23/Wewers/InfinityCharacter.lean) has kernel $P$. [`tame_index_forced`](lean/M23/Wewers/InfinityIndex.lean) cross-checks the result using $m\mid11$ and $\delta_\infty=22+22s/m$.
 
-For the first case, set $z=1/x$. In characteristic 23 one has $1/T=z^{23}/(1+7z^{14}+18z^{21})$. Differentiating gives first nonzero term $-98z^{36}\,dz$. Use this as the first local test before proving the general formula.
-
-**Done when** each pointed closure comes with its place, embedding in the labelled group, complement, character and filtration. A 23-cycle in the generic group alone does not locate inertia.
+**Acceptance** — [`Ramification.exact_jump`](lean/M23/Wewers/InfinityResult.lean) exhibits an element moving sheet zero to sheet one that passes the congruence at $s$ and fails it at $s+1$. The [checklist](notes/geometric-acceptance.md#inertia-at-infinity) records the proof dependencies and outstanding geometric work.
 
 ## 2. Construct a common integral model and the special map
 
-- [ ] Choose a complete mixed-characteristic discrete valuation ring $R$ with geometric residue field $k$ and uniformizer $\varpi$. Specify any finite extension of the fraction field of $W(k)$ needed for the roots of unity and scales. Transport the [central identities](notes/wewers-tail-covers.md) to this ring and verify their reductions. The current local-domain witness supplies no complete DVR structure.
-- [ ] Construct the marked semistable target with its central component and two tails. Normalize the auxiliary cover on the required charts, including the denominator locus and both nodes. Compute the completed local equations, thicknesses and special fibre. Check that the chosen auxiliary model gives the required deformation datum and monodromy action.
-- [ ] Match the primitive and new pointed closures to the two attachments. Check the complement characters, the ordered wild classes and the central differential. Glue the translates on the special fibre and verify the special $G$-map conditions of Wewers, Definition 2.13.
+[Lean entry point](lean/M23/Monodromy/IntegralResult.lean) · [Construction and limits](notes/integral-special-map.md) · [Acceptance](notes/geometric-acceptance.md#common-integral-model-and-special-map)
 
-**Done when** one marked special map and its auxiliary model exist at each of the five positions, with the pairs $(7,15)$ and $(8,14)$ and both chosen points over the nodes.
+- [x] Construct $R=W(k)[\varpi]$ with $\varpi^{18480}=-23$, prove completeness, the residue identification and fraction-field degree, and produce the three roots of unity. Use $\lambda_s=\varpi^{840/s}$ at all four conductors. The [DVR obstruction](lean/M23/Wewers/IntegralScales.lean) rules out the old unbounded root requirement.
+- [x] Give the [marked target](lean/M23/Wewers/IntegralNodeGlobal.lean) in projective coordinates with four affine charts. Check sections, flat charts, reductions and exact node thicknesses. Normalize the [22 wild sections](lean/M23/Wewers/IntegralBranch.lean), including the denominator, and [both completed node branches](lean/M23/Wewers/IntegralNormalization.lean) in their Kummer fields.
+- [x] Identify the [central special map](lean/M23/Wewers/IntegralCentralFibre.lean) $z\mapsto z^{253}$, compute the logarithmic differential, its two orders, signed residues and ordered wild classes. Establish the common inertia, generation, intersection, complementary characters and marked graph for the [two pointed closures](lean/M23/Wewers/IntegralMatchPointed.lean).
+- [x] Construct the [special map in affine charts](lean/M23/Wewers/IntegralSpecial.lean) at each position. Glue the translates using actual valuation rings, finite crossing algebras and localized transition isomorphisms. Check equivariance on the shared central open and agreement with the target projection.
+- [ ] Identify these completed auxiliary branches with restrictions of one integral normalization. Prove the comparisons on the intervening opens, extend the auxiliary group action and compute its reduction there. Verify the resulting deformation datum agrees with the marked differential.
+- [ ] Complete the global geometric verification of the special map. Identify the source stalks of the affine presentation with the prescribed local pullbacks and prove the marked quotient, semistability and stability assertions. Verify the full finite branch conditions on the Galois closures, including tame class $2A$ and absence of extra branch. Check Wewers Definition 2.13 on these pointed curves and the special map constructed from them in §2.2.
+
+**Done when** the chart presentation gives the verified global pointed special map and auxiliary model for each of the five positions. Both pairs $(7,15)$ and $(8,14)$ must use the chosen points, one coefficient ring and the same marked subgroup.
 
 ## 3. Lift the full tame covers over the original formal disks
 
