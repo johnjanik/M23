@@ -20,6 +20,7 @@
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{question}[theorem]{Question}
 \newtheorem{example}[theorem]{Example}
+\newtheorem{computation}[theorem]{Computation}
 
 \newcommand{\QQ}{\mathbb{Q}}
 \newcommand{\ZZ}{\mathbb{Z}}
@@ -52,7 +53,7 @@
 
 \title[The Golay code and the arithmetic of the $M_{23}$ cover]{The Golay code and the arithmetic\\ of the Mathieu $M_{23}$ cover}
 \author{John A. Janik}
-\date{14 November 2026 (draft)}
+\date{31 December 2026 (draft)}
 \subjclass[2020]{Primary 12F12; Secondary 11G30, 14H30, 14H40, 20B25, 94B05, 11R32}
 \keywords{Inverse Galois problem, Mathieu group, Golay code, Steiner system, Jacobian, Lagrangian subgroup, arithmetically equivalent fields, real structure}
 
@@ -60,7 +61,7 @@
 
 \begin{abstract}
 Huang, Jackson, Lee, Poonen, Pries and Zhang recently realized the Mathieu group $\M$ as a Galois group over $\QQ$, through a genus $4$ curve $X$ with a degree $23$ map to $\PP^1$ branched over $\{0,\pm\sqrt{-23}\}$. The $23$ sheets of any $\M$-cover carry a Steiner system $S(4,7,23)$, equivalently a perfect binary Golay code. We ask what this structure says about the arithmetic of the cover, and obtain four kinds of answers.
-(1) Because the Golay code is perfect and contains its dual, the even Golay code cuts out a Galois-stable Lagrangian subgroup $W$ of $\Jac(X)[2]$, for every degree $23$ cover of $\PP^1$ with monodromy in $\M$. For the curve of Huang et al.\ we show that Galois acts on $W\simeq\FF_2^4$ through the full group $\GL_4(\FF_2)\simeq A_8$, although $\End(\Jac X_{\Qbar})=\ZZ$; equivalently, the fifteen lifts of the $\M$-cover to covers with group $2^{11}{:}\M$ and the same inertia classes are conjugate over $\QQ$.
+(1) Because the Golay code is perfect and contains its dual, the even Golay code cuts out a Galois-stable Lagrangian subgroup $W$ of $\Jac(X)[2]$, for every degree $23$ cover of $\PP^1$ with monodromy in $\M$. For the curve of Huang et al.\ we show that Galois acts on $W\simeq\FF_2^4$ through the full group $\GL_4(\FF_2)\simeq A_8$, although $\End(\Jac X_{\Qbar})=\ZZ$; equivalently, the fifteen lifts of the $\M$-cover to covers with group $2^{11}{:}\M$ and the same inertia classes are conjugate over $\QQ$. A $p$-adic computation with the $120$ tritangent planes of the canonical model gives an explicit octic polynomial for this $A_8$-field, which is ramified at $2$, $3$ and $23$.
 (2) A prime at which Frobenius is a $23$-cycle orders the roots of an $\M$-polynomial so that they carry one of exactly two explicit Steiner systems. This yields a certified $p$-adic labelling, with which we compute the first non-symmetric invariants $J_5$ of the published polynomials, their degree $253$ heptad resolvents, and $J_5$ of the regular family as an explicit rational function of degree $4$ in $t$.
 (3) The duad and heptad stabilizers are Gassmann equivalent, which produces explicit arithmetically equivalent non-isomorphic number fields of degree $253$, and two genus $46$ curves over $\QQ$ with isogenous Jacobians, one of which has a rational point above the rational branch point while the other has none there.
 (4) The real roots of an $\M$-polynomial form a block. Among the three real points of the Hurwitz scheme found by the author, the rational one is the only cover whose real locus is disconnected.
@@ -107,6 +108,12 @@ Let $X/\QQ$ be the genus $4$ curve of \cite{HJLPPZ26} and $W=W_\cG\simeq\FF_2^4$
 
 Thus the mod $2$ representation of $\Jac(X)$ is reducible for a reason that is invisible in the endomorphism ring and is explained by the Golay code. There is a similar, more elementary phenomenon at the prime $23$: the two totally ramified points give a $\GQ$-stable subgroup of order $23$ (Proposition~\ref{prop:23}).
 
+The field in (i) can be made explicit. From the tritangent planes of the canonical model of $X$ we compute in Section~\ref{ssec:KW} the polynomial
+\begin{equation}\label{eq:octic}
+f_8=x^8+8x^6-128x^5+672x^4-1088x^3+576x^2+256x+4480 .
+\end{equation}
+Its Galois group is $A_8$, and its root field is totally complex of discriminant $2^{20}3^4\,23^6$ (Proposition~\ref{prop:octic}). That its splitting field is the kernel field of $\rho_W$ is the outcome of a $p$-adic computation which we have not turned into a proof (Computation~\ref{comp:KW}). It implies that $X$ has bad reduction at $3$, a question which the plane models do not decide.
+
 \begin{maintheorem}[Steiner labelling; Lemma~\ref{lem:twocodes}, Proposition~\ref{prop:labelling}, Table~\ref{tab:invariants}]\label{thmC}
 Let $f\in\ZZ[x]$ be monic of degree $23$ with Galois group $\M$, and $p$ a prime with $f$ irreducible modulo $p$. Index the roots by $\ZZ/23$ in Frobenius order. Then the Steiner system on the roots is one of the two systems $\cS^{+},\cS^{-}$ of heptads of the two cyclic Golay codes, and a single $p$-adic computation with an explicit precision bound decides which. For the polynomials $f_1,f_2$ of \cite[Examples 1.2, 3.17]{HJLPPZ26} the first non-symmetric invariants are
 \[
@@ -134,6 +141,8 @@ Part (iii) is a combinatorial distinction between the rational point of $\cH$ an
 
 \subsection{Status of the statements}
 Theorem~\ref{thmA} is a theorem with a complete proof. The group-theoretic assertions in Theorems~\ref{thmB}(ii),(iv), \ref{thmD} and \ref{thmE} are finite computations in $\M$, carried out in pure Python from the two published generators and cross-checked against the tables of \cite{HJLPPZ26} and \cite{Janik26}. The arithmetic assertions (surjectivity of $\rho_W$, $\End=\ZZ$, the values of $J_5$, the resolvents) rest on exact computations: point counts on the published equation $F(T,V)=0$, with a certificate of good reduction at each prime and an independent recomputation, and $p$-adic computations with explicit bounds, validated at independent primes. Section~\ref{sec:computations} describes the certificates. We take from \cite{HJLPPZ26} the equation $F$, the polynomials $f_1,f_2$, and the theorems that their Galois groups are $\M$.
+
+One statement has a weaker status and is labelled as a computation: the identification of the kernel field of $\rho_W$ with the splitting field of \eqref{eq:octic} (Computation~\ref{comp:KW}), and with it the consequences drawn in Corollary~\ref{cor:three}. The polynomial is recovered by rational reconstruction from $p$-adic approximations, and we have no bound for the height of the numbers that are reconstructed. Two primes give the same polynomial, and it passes every test we could apply; Section~\ref{ssec:KW} lists the tests and says what a proof would need. The properties of the polynomial itself, in Proposition~\ref{prop:octic}, are proved.
 
 What is \emph{not} done here: we do not construct a new regular $\M$-extension of $\QQ(t)$, and we do not explain why $\cH$ has a rational point. The paper grew out of the question whether Golay invariants can produce $\M$-polynomials; Section~\ref{sec:invariants} records the precise sense in which they cannot (a covariant restricted to a fibre is a Tschirnhaus transformation) and what they give instead.
 
@@ -280,7 +289,7 @@ In the situation of Theorem~\ref{thm:lagrangian}, let $\Theta$ be the set of the
 By \cite{Mumford71}, $q_\vartheta$ is a quadratic form on $\Jac(X)[2]$ whose polar form is the Weil pairing, $q_{\vartheta+b}=q_\vartheta+e_2(b,\cdot)$, and $\vartheta$ is even exactly when the Arf invariant of $q_\vartheta$ is $0$. As $W_\cG$ is isotropic, $q_\vartheta|_{W_\cG}$ is linear, and $q_{\vartheta+b}|_{W_\cG}=q_\vartheta|_{W_\cG}+e_2(b,\cdot)|_{W_\cG}$. The map $b\mapsto e_2(b,\cdot)|_{W_\cG}$ is onto the dual of $W_\cG$ with kernel $W_\cG^\perp=W_\cG$, so $\vartheta\mapsto q_\vartheta|_{W_\cG}$ induces a bijection from $\Theta/W_\cG$ to the dual of $W_\cG$. A quadratic form vanishing on a Lagrangian subspace has Arf invariant $0$, which gives (a). If $\lambda=q_\vartheta|_{W_\cG}\ne0$, then $\vartheta+w$ has the parity of $\vartheta$ when $\lambda(w)=0$ and the other parity when $\lambda(w)=1$, which gives (b).
 \end{proof}
 
-For the curve of \cite{HJLPPZ26} the canonical model lies on a smooth quadric \cite[Prop.~8.22]{LeLay26}, so every odd theta characteristic is cut out by a unique tritangent plane. Hence the $120$ tritangent planes fall into $15$ sets of $8$, which $\GQ$ permutes as it permutes the hyperplanes of $W$, and there is a distinguished $\GQ$-stable set of $16$ even theta characteristics. By Theorem~\ref{thm:image} below, the action on the $15$ sets is the action of $A_8$ of degree $15$; this is the most direct route we know to an equation for the field $K_W$ (Question~\ref{q:A8}).
+For the curve of \cite{HJLPPZ26} the canonical model lies on a smooth quadric \cite[Prop.~8.22]{LeLay26}, so every odd theta characteristic is cut out by a unique tritangent plane. Hence the $120$ tritangent planes fall into $15$ sets of $8$, which $\GQ$ permutes as it permutes the hyperplanes of $W$, and there is a distinguished $\GQ$-stable set of $16$ even theta characteristics. By Theorem~\ref{thm:image} below, the action on the $15$ sets is the action of $A_8$ of degree $15$; this is the route to an equation for the field $K_W$ that we follow in Section~\ref{ssec:KW}.
 
 \begin{remark}\label{rem:hamming}
 The proof uses only that the monodromy group preserves a binary code $C$ of odd length with $C=C^\perp\oplus\langle\one\rangle$ that is perfect. Besides the Golay code this covers the Hamming code $[7,4,3]$: a degree $7$ cover of $\PP^1$ with monodromy in $\GL_3(\FF_2)$ has a rational Lagrangian in $\Jac[2]$, cut out by the simplex code. For three-point covers the parabolic cohomology can also be computed directly from a triple (Section~\ref{sec:computations}); for all seven triples of $\Ni$ one finds $\dim H^1(\PP^1,j_*\cG_0)=\dim H^1(\PP^1,j_*\cQ)=4$ and $\dim H^1(\PP^1,j_*\cP_0)=8$, as the theorem predicts.
@@ -314,10 +323,10 @@ Let $W=W_\cG\subset\Jac(X)[2]$ and $\rho_W\colon\GQ\to\GL(W)\simeq\GL_4(\FF_2)$.
 (iv) For $p=7$ and $p=11$ the polynomial $P_p$ is irreducible, with Galois group of order $384=2^4\cdot4!$, the hyperoctahedral group $2^4{:}S_4$. For such a polynomial no quotient of two distinct roots is a root of unity: the stabilizer of a root $\pi$ is transitive on the six roots other than $\pi$ and $p/\pi$, so such a relation would give $\pi^{2m}=p^m$ for some $m$ and a metabelian Galois group. Hence the characteristic polynomial of every power of Frobenius is irreducible, and by Tate's theorem the reduction $J_p$ is absolutely simple with $\End^0(J_{p,\overline{\FF}_p})=\QQ(\pi_p)$, a CM field of degree $8$. Its only proper subfields are $\QQ$ and the real quartic field $\QQ(\pi_p+p/\pi_p)$, because the only nontrivial blocks of $2^4{:}S_4$ on the eight roots are the four pairs $\{\pi,p/\pi\}$. The algebra $\End^0(\Jac(X)_{\Qbar})$ embeds in both $\QQ(\pi_7)$ and $\QQ(\pi_{11})$, so it is a field. The real quartic subfields have discriminants $6274745$ and $1058861381$, so no field other than $\QQ$ embeds in both.
 \end{proof}
 
-By Corollary~\ref{cor:lifting}, the fifteen nonzero elements of $W$ are the fifteen classes of generating triples $(\tilde g_1,\tilde g_2,\tilde g_3)$ of $2^{11}{:}\M$ lifting $(g_1,g_2,g_3)$ with $\tilde g_i$ conjugate to $(g_i,0)$. Since the centre of $2^{11}{:}\M$ is trivial, the corresponding covers $\widetilde Y_w\to\PP^1$ are defined over their fields of moduli. By (ii), $\GQ$ permutes them transitively: each is defined over a field $K_{15}$ of degree $15$, the fixed field of the stabilizer $2^3{:}L_3(2)$ of a nonzero vector, and none over $\QQ$. The curves $\widetilde Y_w$ have genus $1+2^{11}(g_Y-1)=4\,314\,562\,561$. The quotient of $\widetilde Y_w$ by the stabilizer of a point and of the corresponding coordinate functional is the \'etale double cover of $X$ attached to $w$, a curve of genus $7$ with a degree $46$ map to $\PP^1$ of ramification type $(1^{14}2^{16},23^2,23^2)$.
+By Corollary~\ref{cor:lifting}, the fifteen nonzero elements of $W$ are the fifteen classes of generating triples $(\tilde g_1,\tilde g_2,\tilde g_3)$ of $2^{11}{:}\M$ lifting $(g_1,g_2,g_3)$ with $\tilde g_i$ conjugate to $(g_i,0)$. Since the centre of $2^{11}{:}\M$ is trivial, the corresponding covers $\widetilde Y_w\to\PP^1$ are defined over their fields of moduli. By (ii), $\GQ$ permutes them transitively: each is defined over a field $K_{15}$ of degree $15$, the fixed field of the stabilizer $2^3{:}L_3(2)$ of a nonzero vector, and none over $\QQ$ (Computation~\ref{comp:KW} gives a polynomial for $K_{15}$). The curves $\widetilde Y_w$ have genus $1+2^{11}(g_Y-1)=4\,314\,562\,561$. The quotient of $\widetilde Y_w$ by the stabilizer of a point and of the corresponding coordinate functional is the \'etale double cover of $X$ attached to $w$, a curve of genus $7$ with a degree $46$ map to $\PP^1$ of ramification type $(1^{14}2^{16},23^2,23^2)$.
 
 \begin{remark}
-In the action of $A_8$ on $8$ letters, the transvections of $\GL_4(\FF_2)$ are the involutions of cycle type $2^4$. So the octic subfield $K_8$ of $K_W$ is a totally complex $A_8$-field unramified outside $\{2,3,23\}$, whose Frobenius cycle types at the primes of Table~\ref{tab:frobenius} are given in the last column. The two subfields of degree $15$ of $K_W$, for the actions on the points and on the hyperplanes of $\PP(W)$, are arithmetically equivalent. We have not determined $K_8$ explicitly (Question~\ref{q:A8}).
+In the action of $A_8$ on $8$ letters, the transvections of $\GL_4(\FF_2)$ are the involutions of cycle type $2^4$. So the octic subfield $K_8$ of $K_W$ is a totally complex $A_8$-field unramified outside $\{2,3,23\}$, whose Frobenius cycle types at the primes of Table~\ref{tab:frobenius} are given in the last column. The two subfields of degree $15$ of $K_W$, for the actions on the points and on the hyperplanes of $\PP(W)$, are arithmetically equivalent. Polynomials for $K_8$ and for the two fields of degree $15$ are computed in Section~\ref{ssec:KW}.
 \end{remark}
 
 \begin{proposition}[The prime $23$]\label{prop:23}
@@ -328,6 +337,69 @@ There is a function $u$ with $\operatorname{div}(u)=23b'-23c'$ \cite[\S3.4]{HJLP
 \end{proof}
 
 The congruences of Proposition~\ref{prop:23} hold for all primes of Table~\ref{tab:frobenius}, which is a further check of the point counts.
+
+\subsection{An equation for the field \texorpdfstring{$K_W$}{KW}}\label{ssec:KW}
+Let $f_8$ be the polynomial \eqref{eq:octic}, and let
+\begin{align*}
+f_{15}={}&x^{15}-3x^{14}-51x^{13}+81x^{12}+761x^{11}-977x^{10}-2764x^{9}+14010x^{8}-2917x^{7}\\
+&-109705x^{6}-69433x^{5}+102979x^{4}+38687x^{3}-51479x^{2}-9144x+8010,\\
+g_{15}={}&x^{15}-3x^{14}-74x^{13}+564x^{12}-642x^{11}-7532x^{10}+33415x^{9}-38361x^{8}-65247x^{7}\\
+&+194125x^{6}-69962x^{5}-181692x^{4}+126110x^{3}+37324x^{2}-23289x+13599.
+\end{align*}
+
+\begin{proposition}\label{prop:octic}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The polynomial $f_8$ is irreducible, with Galois group $A_8$. The field $\QQ[x]/(f_8)$ is totally complex, of discriminant $2^{20}3^4\,23^6$. In it $2$ is totally ramified, $3=\mathfrak p^2$ with $\mathfrak p$ of degree $4$, and $23=\mathfrak q_1^3\mathfrak q_2^5$ with $\mathfrak q_1$, $\mathfrak q_2$ of degree $1$.
+\item Let $N$ be the splitting field of $f_8$. Up to conjugacy, $N$ has two subfields of degree $15$, namely $\QQ[x]/(f_{15})$ and $\QQ[x]/(g_{15})$. They are arithmetically equivalent and not isomorphic; each has $7$ real places and discriminant $2^{28}3^4\,23^{14}$.
+\item The inertia groups of $N/\QQ$ at $3$ have order $2$ and are generated by an involution without fixed letters, that is, by a transvection of $\GL_4(\FF_2)$; the decomposition groups are isomorphic to $\ZZ/2\times\ZZ/4$. The inertia groups at $23$ are cyclic of order $15$, and the decomposition groups are their normalizers, of order $60$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) The discriminant of $f_8$ is $2^{62}3^4\,23^6\,1327^2$, a square. Modulo $5$, $11$ and $59$ the irreducible factors of $f_8$ have degrees $(1,7)$, $(3,5)$ and $(1,1,1,5)$. The first two show that $f_8$ is irreducible. A transitive group of degree $8$ which contains a $7$-cycle is doubly transitive, hence primitive, and a primitive group of degree $8$ which contains a $5$-cycle contains $A_8$, by a theorem of Jordan \cite[Thm.~13.9]{Wielandt64}. The discriminant of the field, its signature and the decomposition of $2$, $3$ and $23$ were computed with PARI.
+
+(b) A subgroup of index $15$ of $A_8$ is maximal, and there are two classes of such subgroups \cite{ATLAS}: in $\GL_4(\FF_2)$ they are the stabilizers of a point and of a hyperplane of $\PP^3(\FF_2)$. On the eight letters they are the stabilizers of the Steiner systems $S(3,4,8)$, of which there are $8!/|\mathrm{AGL}_3(\FF_2)|=30$, in two orbits of $15$ under $A_8$. For such a system $T$ let $\theta_T=\sum_{B\in T}\prod_{i\in B}x_i$, where $x_1,\dots,x_8$ are the roots of $f_8$. The polynomial $\prod_T(y-\theta_T)$ has integer coefficients, which we computed from the complex roots with $600$ digits. It is the product of two distinct irreducible polynomials of degree $15$, and PARI finds that their root fields are isomorphic to $\QQ[x]/(f_{15})$ and to $\QQ[x]/(g_{15})$. Since the $30$ numbers $\theta_T$ are distinct, these are the fixed fields of the two classes of subgroups. The two fields are arithmetically equivalent because every element of $\GL_4(\FF_2)$ fixes as many hyperplanes as points. They are not isomorphic: there is one ramified prime above $3$ in $\QQ[x]/(f_{15})$, and there are three in $\QQ[x]/(g_{15})$.
+
+(c) The ramification at $3$ and at $23$ is tame, so the inertia groups are cyclic, and by (a) a generator has cycle type $2^4$ at $3$ and $3\,5$ at $23$ on the eight letters. Let $I\subset D$ be an inertia group and its decomposition group at $3$. Then $D$ is transitive on the letters and centralizes $I$, and $D/I$ is cyclic and permutes the four orbits of $I$ transitively. If $\sigma\in D$ generates $D/I$, then $\sigma^4$ preserves each orbit of $I$ and commutes with $\sigma$, so it exchanges the two letters in all four orbits or in none; hence $\sigma^4\in I$ and $|D|=8$. Thus $D$ is abelian and regular on the letters, and it is not cyclic because an $8$-cycle is an odd permutation. At $23$ a Frobenius element acts on $I$ by $\tau\mapsto\tau^{23}=\tau^{8}$, an automorphism of order $4$, and the normalizer of $I$ in $A_8$ has order $60$.
+\end{proof}
+
+\begin{computation}\label{comp:KW}
+The field $K_W$ of Theorem~\ref{thm:image} is the splitting field $N$ of $f_8$. More precisely, $\QQ[x]/(f_8)$ is the octic field $K_8$; $\QQ[x]/(f_{15})$ is the fixed field of the stabilizer of a hyperplane of $W$, the field of definition of one of the fifteen sets of eight tritangent planes of Proposition~\ref{prop:theta}; and $\QQ[x]/(g_{15})$ is the field $K_{15}$ of a nonzero element of $W$, the field of moduli of the fifteen covers with group $2^{11}{:}\M$.
+\end{computation}
+
+We explain how the polynomials were found; Section~\ref{sec:computations} has the details. The canonical model of \cite{LeLay26} is the intersection of a quadric and a cubic in $\PP^3$ with coefficients in $\QQ(\sqrt{-23})$. Let $p$ be $59$ or $71$; both are primes of good reduction which split in $\QQ(\sqrt{-23})$ and at which the two rulings of the quadric are rational.
+
+\emph{The planes modulo $p$.} The $120$ tritangent planes of the reduction are the solutions of a system of polynomial equations, which we solve. Three of them form a syzygetic triple exactly when their nine points of contact lie on a curve of bidegree $(2,2)$ on the quadric, and the Weil pairing of two differences of odd theta characteristics is read off from these triples. This recovers $\Jac(X)[2]$ modulo $p$ from the planes, with its pairing and with the action of Frobenius. For $p=59$ and for $p=71$ exactly one of the $2295$ Lagrangian subgroups is stable under Frobenius; by Theorem~\ref{thm:lagrangian} it is the reduction of $W$, and Proposition~\ref{prop:theta} sorts the planes into fifteen sets of eight.
+
+\emph{The invariants.} By Hensel's lemma the planes lift to an unramified extension of $\QQ_p$, and we computed them modulo $p^{384}$. For a plane $H\colon h_0x_0+\dots+h_3x_3=0$ let $\eta(H)=h_1/h_0$. Since $X$ is defined over $\QQ$, there is a projective transformation $M$ which carries the model to its conjugate under the automorphism of $\QQ(\sqrt{-23})$. It is unique, because $\Aut(X_{\Qbar})$ is trivial by Theorem~\ref{thm:image}(iv) and the Torelli theorem, and it exchanges the two totally ramified points. For one of the fifteen sets $S$ put
+\[
+\xi_S=\sum_{H\in S}\bigl(\eta(H)+\eta(MH)\bigr),
+\]
+where $MH$ is a tritangent plane of the conjugate model. An element of $\GQ$ which maps $S$ to $S'$ maps $\xi_S$ to $\xi_{S'}$, whether or not it fixes $\sqrt{-23}$. Hence $\Phi(z)=\prod_S(z-\xi_S)$ has rational coefficients, and $\GQ$ permutes its roots as it permutes the fifteen sets, that is, the hyperplanes of $W$.
+
+\emph{Reconstruction.} We know the coefficients of $\Phi$ modulo $p^{384}$. Rational reconstruction returns numbers whose numerators and denominators have at most $283$ bits, where $2259$ bits are available for $p=59$ and $2362$ for $p=71$, and the two primes give the same polynomial. PARI reduces it to $f_{15}$. The octic $f_8$ is a resolvent of $f_{15}$, computed $p$-adically as well; Proposition~\ref{prop:octic}(b) confirms the relation between the two polynomials without reference to $p$.
+
+\emph{What is missing.} The polynomial $\Phi$ is congruent to the reconstructed one modulo $59^{384}$ and modulo $71^{384}$. So if the two differ, some coefficient of $\Phi$ has a numerator or a denominator of more than $4300$ bits. We have not excluded this: we have no bound for the height of $\Phi$. Such a bound, with more precision if it requires it, or an exact verification that the fifteen sets of planes are defined over the conjugates of $\QQ[x]/(f_{15})$, would turn the computation into a proof.
+
+\emph{Tests.} The following facts support Computation~\ref{comp:KW}.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The field $N$ is unramified outside $\{2,3,23\}$, as Theorem~\ref{thm:image}(ii) requires. The polynomial $f_8$ has no real root and $f_{15}$ has seven, so complex conjugation is an involution of cycle type $2^4$, a transvection, as Theorem~\ref{thm:image}(iii) requires.
+\item For each of the $29$ primes $p\ne23$ with $5\le p\le131$, the degrees of the factors of $f_8$ and of $f_{15}$ modulo $p$ are the cycle types of one class of $A_8$ whose characteristic polynomial on $W$ is the polynomial $Q_p$ obtained from the point counts, which is known up to reversal (Table~\ref{tab:frobenius} and its extension in the repository). For the $27$ primes other than $59$ and $71$ this is independent of the computation.
+\item The reduction of the canonical model has $\#X(\FF_p)$ points for $p=47,59,71,73,101$, and the characteristic polynomial of Frobenius on $\Jac(X)[2]$, computed from the permutation of the $120$ planes, is $P_p\bmod2$ at these five primes.
+\end{enumerate}
+
+\begin{corollary}[of Computation~\ref{comp:KW}]\label{cor:three}
+If $K_W$ is the splitting field of $f_8$, then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $K_W$ is ramified at $3$, and $\Jac(X)$, hence $X$, has bad reduction at $3$.
+\item Inertia at $3$ acts on $W$ through a group of order $2$ generated by a transvection, and inertia at $23$ through a cyclic group of order $15$. In particular $\Jac(X)$ has semistable reduction over a finite extension of $\QQ_{23}$ only if the ramification index of the extension is divisible by $15$.
+\item For $p=41,43,53,61$, where Table~\ref{tab:frobenius} leaves two possibilities, $\rho_W(\Frob_p)$ has order $6$ and cycle type $2\,6$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) If $\Jac(X)$ had good reduction at $3$, the field $\QQ(\Jac(X)[2])$, which contains $K_W$, would be unramified at $3$ \cite[Thm.~1]{ST68}. (b) The first statement is Proposition~\ref{prop:octic}(c). Let $F$ be a finite extension of $\QQ_{23}$ with ramification index $e$ over which $\Jac(X)$ has semistable reduction. Its inertia group acts unipotently on the $2$-adic Tate module \cite[Exp.~IX, Prop.~3.5]{SGA7}, hence through a $2$-group on $W$. It has index $e$ in the inertia group of $\QQ_{23}$, whose image in $\GL(W)$ is cyclic of order $15$, so $15$ divides $e$. (c) These are the degrees of the factors of $f_8$ modulo $p$.
+\end{proof}
+
+We have not determined the type of the reduction at $3$: an inertia group which acts on $W$ through a transvection is compatible with semistable reduction with a nontrivial toric part, and also with potentially good reduction.
 
 \subsection{The six covers over \texorpdfstring{$L$}{L}}
 Theorem~\ref{thm:lagrangian} applies equally to the six conjugate covers, over $L$. We tested it on the model $\mathcal F(T,V)$ of \cite[\S3.7]{HJLPPZ26}, reduced at the primes of $L$ of degree one above $p\le43$ at which Lemma~\ref{lem:reduction} applies (Table~\ref{tab:lcovers}); the model is degenerate at the primes above $5$ and $11$. As a check of our point counts against the literature, the three primes of degree one above $53$ give $45$, $57$ and $52$ points over $\FF_{53}$; the values $45$ and $52$ are those of \cite[Prop.~3.14]{HJLPPZ26}. We have not determined the image of Galois in $\GL(W_\cG)$ for these covers.
@@ -526,7 +598,7 @@ So covariants do not produce new $\M$-extensions from old ones. What the code ad
 
 \section{Computations}\label{sec:computations}
 
-All computations are in the repository accompanying this paper. The group theory is in pure Python, starting from the two generators of \cite{HJLPPZ26}; the arithmetic uses FLINT \cite{FLINT} through \texttt{python-flint}. PARI/GP \cite{PARI} and GAP \cite{GAP} were used for cross-checks and for Proposition~\ref{prop:gassmann} and Theorem~\ref{thm:image}(iv). The data of \cite{HJLPPZ26} is read from the authors' repository and not redistributed.
+All computations are in the repository accompanying this paper. The group theory is in pure Python, starting from the two generators of \cite{HJLPPZ26}; the arithmetic uses FLINT \cite{FLINT} through \texttt{python-flint}. PARI/GP \cite{PARI} and GAP \cite{GAP} were used for cross-checks and for Proposition~\ref{prop:gassmann}, Theorem~\ref{thm:image}(iv) and Section~\ref{ssec:KW}, where the polynomial systems are solved with msolve \cite{msolve}. The data of \cite{HJLPPZ26} is read from the authors' repository and not redistributed.
 
 \subsection*{Group theory}
 A Schreier--Sims chain gives $|\langle g_1,g_2\rangle|=10\,200\,960$; the Steiner system is the orbit of $\Fix(g_1)$. All elements are enumerated to obtain the class sizes of Table~\ref{tab:classes}. The Nielsen class is enumerated as in Section~\ref{sec:covers}, with the sign of Definition~\ref{def:sign} separating $23A$ from $23B$. For a triple and a subquotient $M$ of $\FF_2^{23}$, cocycles are pairs $(c_1,c_2)\in M^2$, with $c_3=c_1g_2g_3+c_2g_3$; coboundaries are $(a(1+g_1),a(1+g_2))$; parabolic cocycles have $c_i\in M(1+g_i)$. The script \texttt{verify\_group\_theory.py} checks every group-theoretic statement of this paper in about ten seconds.
@@ -548,10 +620,17 @@ Both tables were recomputed independently in Rust by the RustMath project, for $
 \subsection*{$p$-adic labelling}
 Arithmetic in $(\ZZ/p^N)[x]/(f)$; the Frobenius image of $x$ is obtained from $x^p$ by Newton iteration, and the other roots by composition. Bounds on the complex roots are Fujiwara's.
 
+\subsection*{Tritangent planes}
+The scripts \texttt{tritangent\_planes.py}, \texttt{a8\_field.py} and \texttt{a8\_subfields.py} carry out the computations of Section~\ref{ssec:KW}. The equations of the canonical model are those of the data accompanying \cite{LeLay26}. Their coefficients are integral outside $\{2,3,13,29,127\}$, and the discriminant of the quadric is $4873=11\cdot443$ times a square in $\QQ(\sqrt{-23})$; for $p=47,59,71,73,101$ both $-23$ and $4873$ are squares modulo $p$. For these primes and both square roots of $-23$ the reduction of the model has $\#X(\FF_p)$ points, which confirms that it is a model of the curve of \cite{HJLPPZ26}.
+
+On the quadric, identified with $\PP^1\times\PP^1$, the curve is $G(u,v)=0$ with $G$ of bidegree $(3,3)$, and a plane section is $a+bu+cv+uv=0$. It is tritangent when $G(u,-(a+bu)/(c+u))\,(c+u)^3=R(u)^2$ for a cubic $R$. With the condition $a\ne bc$ these are seven equations in $a$, $b$, $c$ and the four coefficients of $R$. They have $240$ solutions, which msolve finds modulo $p$ as a rational parametrization, so that all $120$ planes have this form. The $2$-torsion classes are the differences between the contact divisor of a plane and that of a base plane, and two of them are orthogonal for the Weil pairing exactly when the nine contact points of the three planes lie on a curve of bidegree $(2,2)$, the vanishing of a $9\times9$ determinant. The Gram matrix so obtained has rank $8$, the $120$ classes are the zeros of a quadratic form of Arf invariant $1$, and the characteristic polynomial of Frobenius is $P_p\bmod2$ at the five primes. The number of Lagrangian subgroups stable under Frobenius is $6$, $1$, $1$, $2$, $7$ for $p=47,59,71,73,101$.
+
+For $p=59$ and $71$ the solutions are simple and lie in $\FF_{p^{20}}$, and Newton iteration lifts them to $(\ZZ/p^{384})[g]/(T)$ with $T$ of degree $20$. The transformation $M$ is needed only modulo $p$, to match the planes of the two models: there is exactly one projective transformation over $\FF_p$ which maps the $\FF_p$-points of one model to those of the other and exchanges the two marked points, and it maps the fifteen sets of planes of one model to those of the other. For the octic, the fifteen roots of $f_{15}$ are labelled by the nonzero linear forms on $W$; an orbit of length $630$ of a subgroup $A_7$ on the sets of four labels has eight images under $\GL_4(\FF_2)$, and the eight sums of products of four roots over these images are the roots of an integral polynomial, of which $f_8$ is the reduced form computed by PARI. The script \texttt{a8\_subfields.py} carries out the verifications of Proposition~\ref{prop:octic}.
+
 \section{Questions}\label{sec:questions}
 
 \begin{question}\label{q:A8}
-Find a polynomial of degree $8$ (or $15$) for the $A_8$-field $K_W$ of Theorem~\ref{thm:image}. It is unramified outside $\{2,3,23\}$, totally complex in degree $8$, with the Frobenius data of Table~\ref{tab:frobenius}. Equivalently, compute the fifteen genus $7$ covers of degree $46$ and type $(1^{14}2^{16},23^2,23^2)$ with monodromy group $2^{11}{:}\M$ lying above $X$ (the fifteen triples of permutations are in the accompanying data), or the fifteen octads of tritangent planes of Proposition~\ref{prop:theta}. Is $X$ of good reduction at $3$? If so, $K_W$ is unramified outside $\{2,23\}$. The plane models at our disposal are degenerate at $3$; the fields attached to the fibre above $0$ are ramified at $3$ \cite[Thm.~8.14]{LeLay26}.
+Prove Computation~\ref{comp:KW}, by a bound for the height of the polynomial $\Phi$ of Section~\ref{ssec:KW} or by an exact verification over $\QQ[x]/(f_{15})$. What is the reduction of $X$ at $3$? By Corollary~\ref{cor:three} it is bad, and inertia acts on $W$ through a transvection. The plane models at our disposal are degenerate at $3$; the fields attached to the fibre above $0$ are ramified at $3$ \cite[Thm.~8.14]{LeLay26}. Compute the fifteen genus $7$ covers of degree $46$ and type $(1^{14}2^{16},23^2,23^2)$ with monodromy group $2^{11}{:}\M$ lying above $X$ (the fifteen triples of permutations are in the accompanying data); by Computation~\ref{comp:KW} they are defined over the conjugates of $\QQ[x]/(g_{15})$.
 \end{question}
 
 \begin{question}
@@ -581,6 +660,7 @@ The author and Claude, an AI model developed by Anthropic, worked together on th
 \begin{thebibliography}{HJLPPZ26}
 \bibitem[ATLAS]{ATLAS} J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker, R. A. Wilson, \emph{Atlas of finite groups}, Oxford Univ. Press, 1985.
 \bibitem[Bec89]{Beckmann89} S. Beckmann, \emph{Ramified primes in the field of moduli of branched coverings of curves}, J. Algebra \textbf{125} (1989), 236--255.
+\bibitem[BES21]{msolve} J. Berthomieu, C. Eder, M. Safey El Din, \emph{msolve: a library for solving polynomial systems}, Proc. ISSAC 2021, ACM, 2021, 51--58; \url{https://msolve.lip6.fr}.
 \bibitem[DD13]{DD13} T. Dokchitser, V. Dokchitser, \emph{Identifying Frobenius elements in Galois groups}, Algebra Number Theory \textbf{7} (2013), 1325--1352.
 \bibitem[FLINT]{FLINT} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, \url{https://flintlib.org}.
 \bibitem[GAP]{GAP} The GAP Group, \emph{GAP -- Groups, Algorithms, and Programming}, version 4.12, with the libraries CTblLib and TomLib, \url{https://www.gap-system.org}.
@@ -596,6 +676,9 @@ The author and Claude, an AI model developed by Anthropic, worked together on th
 \bibitem[Mum71]{Mumford71} D. Mumford, \emph{Theta characteristics of an algebraic curve}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{4} (1971), 181--192.
 \bibitem[PARI]{PARI} The PARI Group, \emph{PARI/GP version 2.15}, Univ. Bordeaux, \url{https://pari.math.u-bordeaux.fr}.
 \bibitem[Per77]{Perlis77} R. Perlis, \emph{On the equation $\zeta_K(s)=\zeta_{K'}(s)$}, J. Number Theory \textbf{9} (1977), 342--360.
+\bibitem[SGA7]{SGA7} A. Grothendieck, \emph{Mod\`eles de N\'eron et monodromie}, in: Groupes de monodromie en g\'eom\'etrie alg\'ebrique (SGA 7 I), Lecture Notes in Math. 288, Springer, 1972, 313--523.
+\bibitem[ST68]{ST68} J.-P. Serre, J. Tate, \emph{Good reduction of abelian varieties}, Ann. of Math. (2) \textbf{88} (1968), 492--517.
+\bibitem[Wie64]{Wielandt64} H. Wielandt, \emph{Finite permutation groups}, Academic Press, 1964.
 \bibitem[Wit38a]{Witt38a} E. Witt, \emph{Die $5$-fach transitiven Gruppen von Mathieu}, Abh. Math. Sem. Univ. Hamburg \textbf{12} (1938), 256--264.
 \bibitem[Wit38b]{Witt38b} E. Witt, \emph{\"Uber Steinersche Systeme}, Abh. Math. Sem. Univ. Hamburg \textbf{12} (1938), 265--275.
 \bibitem[Zar00]{Zarhin00} Yu. G. Zarhin, \emph{Hyperelliptic Jacobians without complex multiplication}, Math. Res. Lett. \textbf{7} (2000), 123--132.

@@ -196,21 +196,42 @@ at 3.
 Open in step 3:
 
 * A proof. The polynomials come from p-adic approximations confirmed at two
-  primes. A certificate would follow from the exact canonical model: verify
-  algebraically that the 15 sets of planes are defined over the field of
-  degree 15.
-* Done: the functional equation of the Artin L-function of degree 7 (the
-  quotient of the Dedekind zeta function of the octic field by zeta), conductor
+  primes. If the true polynomial of the 15 traces differed from the one found,
+  one of its coefficients would have more than 4300 bits. Two routes to a
+  certificate: a bound for the height of that polynomial (arithmetic Bezout
+  for the tritangent equations, with more p-adic digits if the bound asks for
+  them), or an exact verification over the field of degree 15 that the sets of
+  planes are defined there. A lighter variant of the second: exhibit over the
+  field of degree 15 of a nonzero vector of W a curve of bidegree (2, 2) that
+  meets X in twice a divisor, which gives a 2-torsion point defined there.
+* Done: what can be proved about the polynomials without the p-adic
+  computation (`scripts/a8_subfields.py`, `data/a8_subfields.json`): the
+  group A_8 by Jordan's theorem, the field of degree 15 inside the splitting
+  field of the octic (resolvent of the 30 Steiner systems S(3,4,8)), the
+  second field of degree 15 with its polynomial, and the decomposition groups
+  at 3 (Z/2 x Z/4, inertia of order 2) and at 23 (order 60, inertia of
+  order 15).
+* Done: the manuscript states the result (`paper/golay_m23.tex`, Section 4.3):
+  Proposition 4.11 (proved), Computation 4.12 (identification with K_W, not
+  proved), Corollary 4.13 (bad reduction at 3 and the other consequences,
+  conditional), and Question 10.1 asks for the proof.
+* Done: a numerical check of the L-function of degree 7 (the quotient of the
+  Dedekind zeta function of the octic field by zeta), conductor
   2^20 3^4 23^6. PARI's lfuncheckfeq exceeds 13 GB at this conductor, so
   `scripts/a8_functional_equation.py` sums the theta series itself, with
   2.6 * 10^8 coefficients. Theta(1/t) = t Theta(t) holds to 2 * 10^-11 at
   t = 1.1 and to 10^-10 at t = 1.25; two controls with one wrong ingredient
-  fail at the level 5 * 10^-3.
+  fail at the level 5 * 10^-3. Correction of an earlier statement: the
+  functional equation of zeta_K / zeta is a theorem (Hecke), so this checks
+  the coefficients, the bad Euler factors and the conductor. It is no evidence
+  for the Artin conjecture (holomorphy): a pole at a zero of zeta would change
+  the identity by roughly 10^-31 of its size.
 * Not attempted: the L-functions of the other irreducible representations of
   A_8 (the one of degree 14 belongs to the field of degree 15, conductor
   2^28 3^4 23^14, beyond this method), zeros and special values.
 * The two fields of degree 15 (points and hyperplanes of W) are different; the
-  one computed is the action on the 15 sets of planes.
+  p-adic computation gives the action on the 15 sets of planes (hyperplanes),
+  and `scripts/a8_subfields.py` gives the other one.
 
 ## Order of work
 
