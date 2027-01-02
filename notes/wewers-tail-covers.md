@@ -155,13 +155,18 @@ an element of order 5, so $g^{253}\ne1$. The action on the lifted sheets
 is $M_{23}$ with the same labels. This result uses the Lean compiler for
 one finite evaluation. The generic lift uses a perfected residue field.
 
+The [pointed closures](inertia-at-infinity.md) now have inertia of order
+253 at infinity. The positive lower jumps are 7, 8, 14 and 15, with
+upper jumps obtained by dividing by 11. The local calculation uses
+only standard axioms. Identifying the normalizer in the global labelling
+uses the same finite evaluation as monodromy.
+
 ## Remaining geometric work
 
-1. Identify the decomposition groups, inertia and jumps at infinity.
-2. Construct the marked tame $G$-covers on the disks and normalize the
+1. Construct the marked tame $G$-covers on the disks and normalize the
    auxiliary cover over the required complete base. Verify semistable
    reduction at both nodes and the special-fiber identifications.
-3. Identify the two punctured restrictions equivariantly, including the
+2. Identify the two punctured restrictions equivariantly, including the
    induction to $G$, and apply [affine patching](wewers-affine-patching.md).
    Establish global algebraization and the specialization map (23).
 

@@ -20,7 +20,8 @@ distinctions matter.
 | §6 | [Tate image dimensions](M23/AchiralTate.lean) | [Independent rank check](gen/achiral_tate.py) for row 1 |
 | §7 | [Central differential](M23/CentralDatum.lean), [framed count](M23/FramedLifts.lean), [local degrees](M23/LocalTails.lean) | Geometric construction of the framed lifts and marked reduction |
 | §8 | [Descent and uniqueness](M23/FixedPoint.lean) | The [model inputs and geometric proof](../notes/conceptual-fixed-point.md) of existence, exclusion and invariance |
-| §10 | [Generic tail monodromy and equivariant Witt lifts](M23/Monodromy/Result.lean) (compiled) | [Marked disk covers, inertia and gluing](../notes/tail-monodromy.md#checks-and-limits) |
+| §10 | [Generic tail monodromy and equivariant Witt lifts](M23/Monodromy/Result.lean) (compiled) | [Marked disk covers and gluing](../notes/tail-monodromy.md#checks-and-limits) |
+| §10 | [Inertia, jumps and differents](M23/Wewers/InfinityResult.lean) and [labelled normalizer](M23/Monodromy/Infinity.lean) | [Common integral model and boundary comparisons](../THINGSTODO.md) |
 
 For §7, [affine patching](../notes/wewers-affine-patching.md) constructs the
 source algebra and its restriction maps. Start with
@@ -43,6 +44,12 @@ of order 5. `lifted_action` identifies the action with $M_{23}$ and
 mixed-characteristic model. The full tame $G$-covers on
 the formal disks and the marked boundary comparison remain open.
 The global fields `Descent.patching` and `Descent.algebraize` remain hypotheses.
+
+[`inertia_at_infinity`](M23/Wewers/InfinityResult.lean) constructs the
+place and ramification groups directly on each characteristic-23
+splitting field. The [proof guide](../notes/inertia-at-infinity.md)
+explains the quotient and closure differents. The [axiom guards](M23/Monodromy/InfinityAudit.lean)
+isolate the existing compiled evaluation in `labelled_inertia`.
 
 The [explicit model comparison](../notes/geometric-compatibility.md) is a separate
 route through §§7–8. The default build checks [the local actions](M23/Geometric/GeometricCompatibility.lean),

@@ -6,8 +6,9 @@ partition are identical in the two records.
 The [two-tail checks](#applying-the-checklist-to-the-two-pairs-of-tails)
 pass for the local equations and for the labelled $M_{23}$ actions
 on the generic tails and their Witt lifts. The four positive moment
-checks use a single compiled Lean evaluation. Acceptance of the
-full marked disk covers remains open.
+checks use a single compiled Lean evaluation. The [inertia calculation](#inertia-at-infinity)
+passes on all four characteristic-23 closures. Acceptance of the full
+marked disk covers remains open.
 
 ## Rule for a supplied patch
 
@@ -125,8 +126,8 @@ also require the original formal base and both punctured restrictions.
 | 6. Test degeneracies | The Jacobian proof includes $y=0$. Both new quotient charts are formally étale even over zero. The moment test checks distinctness, nonzero centres, all recurrence denominators and all sorted tuples. |
 | 7. Test redundant hypotheses | A 23-cycle has trivial 253rd power. The proof supplies the extra witness. The existing `at_jump_iff` and `fresh_obstruction` tests still detect incorrect residual marks. |
 | 8. Run negative controls | [swapped_fails](../lean/M23/Monodromy/Negative.lean) rejects the transposition of labels 0 and 1 despite valid distinct roots. The lost zero modulo $23^2$, swapped boundary and both cyclic Frobenius actions still fail. |
-| 9. Audit axioms and assumptions | The [58 new guards](../lean/M23/Monodromy/Audit.lean) separate 51 standard-axiom results from the seven theorems using `checked_moments`. The [Wewers guards](../lean/M23/Wewers/Audit.lean) still pass. |
-| 10. Check downstream use | [Recognition](../lean/M23/Monodromy/Recognition.lean) supplies both premises of `recognize_lift`. Identifying inertia and jumps at infinity, descending to the original disks, matching boundaries, `Descent.patching`, `Descent.algebraize` and `Reduction` remain open. The local count stays conditional. |
+| 9. Audit axioms and assumptions | The [58 monodromy guards](../lean/M23/Monodromy/Audit.lean) separate 51 standard-axiom results from the seven theorems using `checked_moments`. The [Wewers guards](../lean/M23/Wewers/Audit.lean) still pass. |
+| 10. Check downstream use | [Recognition](../lean/M23/Monodromy/Recognition.lean) supplies both premises of `recognize_lift`. Descending to the original disks, matching boundaries, `Descent.patching`, `Descent.algebraize` and `Reduction` remain open. The local count stays conditional. |
 
 The [independent replay](../scripts/tails/marked_moments.py) recomputed all
 80,730 sorted moments and ten updates for each tail. In the transposed
@@ -135,6 +136,27 @@ Lean kernel proves that the second coordinate 20 rules out a scalar seed.
 This is a failure of that labelling. The group of the underlying polynomial
 does not change. The earlier Frobenius counterexample above concerns a
 different set of seven points.
+
+## Inertia at infinity
+
+Accept a jump only after choosing a place of the actual splitting field
+and checking the valuation-ring congruences on both sides of the proposed
+break. Keep the quotient, its closure and the later mixed-characteristic
+disk distinct. The [proof guide](inertia-at-infinity.md) lists the
+four rows and the Lean entry points.
+
+| Check | Rerun and decision |
+|---|---|
+| 1. Match the statement | [`inertia_at_infinity`](../lean/M23/Wewers/InfinityResult.lean) quantifies over every tail and algebraically closed field of characteristic 23. The only choices constructed are local to that tail. |
+| 2. Inspect definitions | [`Infinity.lower`](../lean/M23/Wewers/InfinityPlace.lean) tests every integral element. `Ramification.lower_iff` identifies the test with membership of each difference in the $(r+1)$st power of the maximal ideal. |
+| 3. Establish joint satisfiability | `quotient_place` supplies the fraction field and unique normalized pole. [`infinity_chart`](../lean/M23/Wewers/InfinityEmbed.lean) puts all 23 roots into one Laurent field. An order-one element belongs to the splitting field itself. |
+| 4. Compare the intended object | [`square`](../lean/M23/Wewers/InfinitySquare.lean) compares every quotient function with its image on sheet zero. [`labelled_inertia`](../lean/M23/Monodromy/Infinity.lean) identifies the normalizer using the global labelling of the lifted action. |
+| 5. Detect a hidden conclusion | The proposed $s$ sets the rescaling exponent. The [root calculation](../lean/M23/Wewers/InfinityRoots.lean) proves separability of the rescaled equation. The actual [automorphisms](../lean/M23/Wewers/InfinityAction.lean) prove the order and depth. No ramification data are hypotheses of the main theorem. |
+| 6. Test degeneracies | The leading term of the derivative vanishes in characteristic 23. The next term is nonzero in all four cases. Distinct lifted leading coefficients distinguish the sheets. |
+| 7. Test redundant hypotheses | The local order 253 and the filtration hold before global group recognition. [`tame_index_forced`](../lean/M23/Wewers/InfinityIndex.lean) independently excludes index one using the quotient exponents and the conductor formula. |
+| 8. Run negative controls | `Ramification.exact_jump` moves sheet zero to sheet one, passes at $s$ and fails at $s+1$. The [tame character](../lean/M23/Wewers/InfinityCharacter.lean) has kernel exactly the first wild group. The four-cycle Frobenius counterexample still fails on four lifts. |
+| 9. Audit axioms and assumptions | [131 additional guards](../lean/M23/Monodromy/InfinityAudit.lean) include the shared root enumeration. Only `labelled_inertia` among the new results depends on `checked_moments`. |
+| 10. Check downstream use | `Ramification.differents` equates the quotient exponent with the Artin sum in the same chart. The numerical genus check is separate. [§2 of the plan](../THINGSTODO.md) still requires a common integral model and marked special map. |
 
 ## Reproduction and limits
 
@@ -155,27 +177,32 @@ pinned digests. The checks do not rerun analytic continuation or construct
 a global Wewers lift of the Mathieu cover.
 
 The full build passed with module-system import warnings. The
-[inventory](../scripts/geometric/Inventory.lean) found 7,468 distinct
-declarations, including 5,420 theorem entries with generated helpers.
-Of those, 1,370 had no outer binders and 4,043 gave no contradiction.
+[inventory](../scripts/geometric/Inventory.lean) found 7,876 distinct
+declarations, including 5,734 theorem entries with generated helpers.
+Of those, 1,393 had no outer binders and 4,334 gave no contradiction.
 The same seven generated impossible branches had been reviewed at
 [712d2ca](https://github.com/johnjanik/M23/tree/712d2ca31589b64ac6eae049eb25346c88ec5854).
-All 653 direct guards passed. All 7,165 prior declaration records and
-5,232 prior theorem records were unchanged relative to
-[d140a34](https://github.com/johnjanik/M23/commit/d140a34f23559f5f93e016b05425484ef19d0e51).
+All 784 direct guards passed. Relative to
+[the previous build](https://github.com/johnjanik/M23/commit/47374cc829cdc0fb183243df062e7d1d5ec39491),
+7,466 prior declarations and 5,418 prior theorem records were unchanged.
+The two renamed entries are `roots_equiv` and its generated helper, now
+publicly named for reuse in the local embedding. The infinity modules
+add 408 declarations including 314 theorem entries. No new contradiction
+candidates appeared.
 
 | Scope | Declarations | Theorem entries | Direct guards | Compiled evaluations used |
 |---|---:|---:|---:|---:|
 | Geometric | 614 | 409 | 66 | 0 |
-| Wewers | 1,319 | 925 | 168 | 0 |
-| Monodromy including MarkedMoments | 235 | 140 | 37 | 1 |
-| Full project | 7,468 | 5,420 | 653 | 7 |
+| Wewers | 1,723 | 1,238 | 298 | 0 |
+| Monodromy including MarkedMoments | 239 | 141 | 38 | 1 |
+| Full project | 7,876 | 5,734 | 784 | 7 |
 
 The [inventory check](../scripts/geometric/audit_inventory.py) pins the
-seven compiler-dependent theorem names for the marked moment calculation,
+eight compiler-dependent theorem names for the marked moment calculation,
 along with its generated axiom. A test on copies of the inventory rejected
-both an unexpected dependency on that evaluation in `swapped_fails` and a
-new contradiction candidate. Neither change was present in the real inventory.
+both an unexpected dependency on that evaluation in
+`inertia_at_infinity` and a new contradiction candidate in that theorem.
+Neither change was present in the real inventory.
 The contradiction search uses fuel eight with decision evaluation disabled.
 It can miss inconsistencies. The explicit field, sheet and action witnesses
 supply positive evidence for the generic result.

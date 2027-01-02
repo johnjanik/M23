@@ -140,6 +140,8 @@ $$
   root labels from the Lean tables. It regenerates the heptads from the
   code basis and recomputes the matrices by polynomial division. All four
   cases passed. For the transposition it recovers $(5,20,11,2,17)$.
-- These are generic fields after perfection. Descent to the original
-  disks, inertia and jumps at infinity, marked boundary identifications,
-  patching and algebraization remain separate geometric obligations.
+- [Inertia at infinity](inertia-at-infinity.md) is computed on the
+  characteristic-23 closures before perfection. [`labelled_inertia`](../lean/M23/Monodromy/Infinity.lean)
+  uses the same labels as the Witt lift. Descent of the lift to the
+  original disks, marked boundary identifications, patching and
+  algebraization remain open.

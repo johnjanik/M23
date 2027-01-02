@@ -80,6 +80,11 @@ comes separately from HJLPPZ.
   involution acts on the lifted roots. The [proof](notes/tail-monodromy.md)
   uses one compiled evaluation for four explicit labellings. It is
   independent of the older three-polynomial tensor test.
+- [Inertia at infinity](notes/inertia-at-infinity.md) is the order-253
+  normalizer of the wild subgroup in each geometric tail closure.
+  Lean proves the lower jumps $7,8,14,15$ and upper jumps $7/11,8/11,14/11,15/11$
+  by computing the action on the valuation ring. The
+  [work plan](THINGSTODO.md) continues with a common integral model.
 - [FixedPoint](lean/M23/FixedPoint.lean) proves descent given the labelling, invariance,
   existence and exclusion hypotheses. The marked models, the passage from stable
   reduction to canonical models and the specialization proof remain outside Lean.
