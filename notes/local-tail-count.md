@@ -340,6 +340,17 @@ existence of integral canonical contractions of both other types solely
 from their tail data. Nor does the local singleton imply a global
 singleton without a separate Galois-invariant test.
 
+### Checking the action on individual points
+
+For the explicit ordered algebra at 23, the target fibre alone permits two
+additional Frobenius permutations of order four. Both preserve the orbit table
+and the unique joint fixed point. With marked agreement at one fixed place,
+also require $F^2(x)=x$ on every point of the seven-element set. This distinguishes
+the two lifts in the ordered decomposition image. See the
+[acceptance checklist](geometric-acceptance.md) and the
+[proof and counterexample](../lean/M23/Geometric/Acceptance.lean).
+The combinatorial orbit count above uses only transport between fibres.
+
 ## 7. Verification and dependencies
 
 From the repository root, with the pinned Lean toolchain and a populated

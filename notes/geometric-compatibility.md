@@ -84,6 +84,9 @@ The constructed D uses finite tags to present these actual fibres to the [PatchD
 
 ## 3. What must be checked for a fixed patch
 
+The [geometric acceptance checklist](geometric-acceptance.md) and
+[Lean regression](../lean/M23/Geometric/Acceptance.lean) apply the two tests together.
+
 The structure `AtPlace q π D e` extends `M23Audit.Joint.Compatible D e`. Its witnesses satisfy
 
 $$

@@ -76,6 +76,8 @@ comes separately from HJLPPZ.
   prime, verifies their actions on the seven points and proves descent for the
   degree-one catalogue entry. Identifying the models with the covers and their
   recorded loops remains external. This calculation uses the known rational factor.
+  The [geometric acceptance checklist](notes/geometric-acceptance.md) tests the square of
+  Frobenius on all seven points and includes the four-cycle counterexample.
 
 ## Reproduce the fixed-point calculations
 
