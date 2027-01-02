@@ -164,12 +164,11 @@ uses the same finite evaluation as monodromy.
 ## Remaining geometric work
 
 The [integral model](integral-special-map.md) gives a common complete
-DVR, normalizations at the sections and completed nodes and a special map
-in affine charts.
+DVR, one finite auxiliary normalization and a pointed special map
+in affine charts. The completed comparisons and group transport are
+proved for all five positions.
 
-1. Compare these rings to one global auxiliary normalization and verify
-   the action and marked special fibre. Construct the marked tame
-   $G$-covers on the original disks.
+1. Construct the marked tame $G$-covers on the original disks.
 2. Identify the two punctured restrictions equivariantly, including the
    induction to $G$, and apply [affine patching](wewers-affine-patching.md).
    Establish global algebraization and the specialization map (23).

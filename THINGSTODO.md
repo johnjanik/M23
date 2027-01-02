@@ -1,6 +1,6 @@
 # Completing the Wewers lift for the Mathieu tails
 
-**Next proof** — Identify the restrictions of the integral auxiliary normalization with the completed rings in §2. Transport the group action through these comparisons and verify the global pointed-curve conditions. The [affine construction](notes/integral-special-map.md) now uses a single complete DVR for all five positions.
+**Next proof** — §3, lift the full tame covers over the original formal disks. [Section 2](#2-construct-a-common-integral-model-and-the-special-map) is verified in the affine presentation. The [combined theorem](lean/M23/Monodromy/GlobalResult.lean) constructs the common DVR, the auxiliary normalization and the pointed special map at all five positions.
 
 **Finish line** — For every marked position, construct a stable three-point $M_{23}$-cover for each admissible frame. Prove that specialization recovers the frame, that the framed lift is unique up to marked equivariant isomorphism, and that the correspondence respects the Galois action. Then construct the geometric inputs to the ordered seven-point count.
 
@@ -35,16 +35,18 @@ Work over an algebraically closed field $k$ of characteristic 23. Use the [facto
 
 ## 2. Construct a common integral model and the special map
 
-[Lean entry point](lean/M23/Monodromy/IntegralResult.lean) · [Construction and limits](notes/integral-special-map.md) · [Acceptance](notes/geometric-acceptance.md#common-integral-model-and-special-map)
+[Lean entry point](lean/M23/Monodromy/GlobalResult.lean) · [Construction and limits](notes/integral-special-map.md) · [Acceptance](notes/geometric-acceptance.md#common-integral-model-and-special-map)
 
 - [x] Construct $R=W(k)[\varpi]$ with $\varpi^{18480}=-23$, prove completeness, the residue identification and fraction-field degree, and produce the three roots of unity. Use $\lambda_s=\varpi^{840/s}$ at all four conductors. The [DVR obstruction](lean/M23/Wewers/IntegralScales.lean) rules out the old unbounded root requirement.
 - [x] Give the [marked target](lean/M23/Wewers/IntegralNodeGlobal.lean) in projective coordinates with four affine charts. Check sections, flat charts, reductions and exact node thicknesses. Normalize the [22 wild sections](lean/M23/Wewers/IntegralBranch.lean), including the denominator, and [both completed node branches](lean/M23/Wewers/IntegralNormalization.lean) in their Kummer fields.
 - [x] Identify the [central special map](lean/M23/Wewers/IntegralCentralFibre.lean) $z\mapsto z^{253}$, compute the logarithmic differential, its two orders, signed residues and ordered wild classes. Establish the common inertia, generation, intersection, complementary characters and marked graph for the [two pointed closures](lean/M23/Wewers/IntegralMatchPointed.lean).
 - [x] Construct the [special map in affine charts](lean/M23/Wewers/IntegralSpecial.lean) at each position. Glue the translates using actual valuation rings, finite crossing algebras and localized transition isomorphisms. Check equivariance on the shared central open and agreement with the target projection.
-- [ ] Identify these completed auxiliary branches with restrictions of one integral normalization. Prove the comparisons on the intervening opens, extend the auxiliary group action and compute its reduction there. Verify the resulting deformation datum agrees with the marked differential.
-- [ ] Complete the global geometric verification of the special map. Identify the source stalks of the affine presentation with the prescribed local pullbacks and prove the marked quotient, semistability and stability assertions. Verify the full finite branch conditions on the Galois closures, including tame class $2A$ and absence of extra branch. Check Wewers Definition 2.13 on these pointed curves and the special map constructed from them in §2.2.
+- [x] Construct the [finite normalization in a single field](lean/M23/Wewers/GlobalCompletionAtlas.lean). Identify the normalized functions on the three overlaps, the [two completed nodes](lean/M23/Wewers/GlobalNode.lean) and the [eleven completed disks over each wild mark](lean/M23/Wewers/GlobalCompletionSplit.lean). The comparisons specify the images of rational functions.
+- [x] Match the [two deck generators](lean/M23/Wewers/GlobalLabel.lean) to the marked inertia subgroup. Transport them on the same disks and both node rings. Identify the [actual central reduction](lean/M23/Wewers/GlobalResidue.lean) and its action, the reciprocal character and the logarithmic differential on the induced charts.
+- [x] Verify [the pointed curves](lean/M23/Wewers/GlobalPointed.lean) in the affine presentation. Check the stalks and their completions, regularity off the nodes, incidence, marking, stability and the full branch locus of the closures. The primitive finite inertia is $2A$. The new tail has no finite branch. The [crossing quotient](lean/M23/Wewers/GlobalQuotient.lean) retains the inseparable step.
+- [x] Check unique valuative extension on the [projective target](lean/M23/Wewers/GlobalProperTarget.lean) and [finite source charts](lean/M23/Wewers/GlobalValuative.lean). The same proofs apply with both smoothing parameters zero.
 
-**Done when** the chart presentation gives the verified global pointed special map and auxiliary model for each of the five positions. Both pairs $(7,15)$ and $(8,14)$ must use the chosen points, one coefficient ring and the same marked subgroup.
+**Scope of §2.** The verified objects use coordinate rings, principal-open isomorphisms and marked ideals. This is the chart presentation of Wewers §2.2, Definitions 2.13–2.14, for both pairs $(7,15)$ and $(8,14)$. A separate translation to bundled Mathlib schemes and a scheme-level properness theorem are outside this presentation. The special map does not supply the mixed-characteristic $M_{23}$-cover.
 
 ## 3. Lift the full tame covers over the original formal disks
 

@@ -1,11 +1,11 @@
 # One integral base and the special map at 23
 
-[The main theorem](../lean/M23/Monodromy/IntegralResult.lean) is
-`Mathieu.LocalTails.Tail.special_models`. Given an algebraically closed
+[The main theorem](../lean/M23/Monodromy/GlobalResult.lean) is
+`Mathieu.LocalTails.Tail.global_models`. Given an algebraically closed
 field $k$ of characteristic 23 it constructs one complete DVR with residue
 field identified with $k$. For **every** marked position $j$ the result
-contains both an [integral model in charts](../lean/M23/Wewers/IntegralResult.lean)
-and a [special map in affine charts](../lean/M23/Wewers/IntegralSpecial.lean)
+contains both a [finite auxiliary model](../lean/M23/Wewers/GlobalAuxiliary.lean)
+and a [pointed special map](../lean/M23/Wewers/GlobalPointed.lean)
 over that DVR's residue field. The two pairs are $(7,15)$ and $(8,14)$.
 The theorem has no hypothesis supplying a lift, a special map, compatible
 patches or a marked inertia group.
@@ -14,8 +14,8 @@ The distinction in [Wewers §2.2](https://arxiv.org/pdf/math/0205026#page=17)
 matters. Definition 2.13 specifies a pointed deformation datum. The
 construction following it induces components and identifies points to
 make a special map. Here the special map is given by algebras, actions
-and transition isomorphisms. The last section lists what still needs a
-geometric comparison.
+and transition isomorphisms. The same marked subgroup acts in both
+constructions. The final section specifies the scope of the verification.
 
 ## The coefficient ring and the failed scale test
 
@@ -89,9 +89,75 @@ proves injectivity, finiteness and integral closure. To identify the
 field, choose $sm=1+23n$. The field containing $x,Y$ and the target
 contains $(Y-1)^m/x^n=uZ^{-n}$ and hence $vZ^n$. These two functions
 give the source parameters up to units. [Nakayama's lemma](../lean/M23/Wewers/IntegralBirational.lean)
-applied to the intermediate ring proves field generation. This checks
-normalization in the selected completed branch. It does not assert a
-comparison with the normalization of an entire proper integral source.
+applied to the intermediate ring proves field generation.
+
+## From the generic field to the local models
+
+Let $K=\operatorname{Frac}R$, $t=a^{11}$ and let $E$ be the field of
+the marked Kummer equation over $K(a)$. Its degree over $K(t)$ is 253.
+On each affine chart with ring $A$ take the integral closure $D_A$ in
+**this** $E$. [Finiteness](../lean/M23/Wewers/GlobalCompletionFinite.lean)
+uses the monic quadratic presentation over a polynomial ring for the
+crossings. [Restriction](../lean/M23/Wewers/GlobalOpen.lean) to $D(x)$
+means precisely that $x^n z$ lies in $D_A$ for some $n$. The
+[atlas](../lean/M23/Wewers/GlobalCompletionAtlas.lean) proves equality
+of these sets of rational functions on adjacent charts. The field
+action preserves each ring and its principal opens.
+
+For a completed target ring $S$ and proposed normal source $T$, the
+[comparison](../lean/M23/Wewers/GlobalCompare.lean) is an isomorphism
+$S\otimes_A D_A\simeq T$. Its image in $\operatorname{Frac}T$ on
+$s\otimes z$ must equal $g(s)\iota(z)$ for the specified field
+embedding $\iota$. Here is why the comparison is an isomorphism.
+
+1. A basis stays independent after extension of scalars. At a node,
+   [the degree bound](../lean/M23/Wewers/GlobalCompletionRank.lean)
+   uses order 253 on an axis. At a wild section the power basis has
+   size 23 over the intermediate line.
+2. [Faithfully flat descent](../lean/M23/Wewers/GlobalDescent.lean)
+   after localization shows that a generic function integral in the
+   completed ring can be represented after clearing a denominator
+   invertible there.
+3. [Generation at the node](../lean/M23/Wewers/GlobalGeneration.lean)
+   uses the two recovered parameters above and Nakayama's lemma.
+   [The two field embeddings](../lean/M23/Wewers/GlobalNodeField.lean)
+   use reciprocal coordinates and retain the factor on the primitive
+   Kummer generator.
+4. Over the two wild marks, [the intermediate line](../lean/M23/Wewers/GlobalCompletionBranchQuotient.lean)
+   gives the same integral closure as the quotient line. The
+   [simultaneous tensor comparison](../lean/M23/Wewers/GlobalCompletionSplit.lean)
+   splits each target completion into eleven source disks. It specifies
+   the image of every pure tensor in all eleven factors.
+
+### Group transport and reduction
+
+[The generator identification](../lean/M23/Wewers/GlobalLabel.lean)
+uses the horizontal and vertical transformations on those same disks.
+They satisfy $\tau\sigma=\sigma\tau^m$ for $m=13$ or $3$ and do
+not commute. [The group calculation](../lean/M23/Wewers/GlobalGroup.lean)
+derives the orders and builds an isomorphism to $N_{M_{23}}(P)$
+sending the generators to the marked horizontal permutation and $G_2$.
+Keeping a section label fixed during rotation [fails already on the
+coordinate](../lean/M23/Wewers/GlobalControl.lean).
+
+At either [completed node](../lean/M23/Wewers/GlobalNode.lean) the
+full group acts faithfully. Its fraction-field action commutes with
+$\iota$ on every element. [The induced actions](../lean/M23/Wewers/GlobalLevels.lean)
+on coefficient quotients include every power of the uniformizer. The
+two horizontal weights on the intermediate coordinate are $\eta$
+and $\eta^{-1}$.
+
+At the generic point of the central special component, first localize
+$R[a]$ at the kernel of coefficient reduction. The
+[normalized order](../lean/M23/Wewers/GlobalCentral.lean) is a DVR
+with uniformizer $\varpi$ and residue field the reduced Kummer field.
+[Its specialization](../lean/M23/Wewers/GlobalResidue.lean) sends
+$a$ to $z^{23}$ and $Y$ to the specified rational function. Injectivity
+of Frobenius determines the reduction on the whole order. Horizontal
+transport acts by $z\mapsto 2z$. The vertical action is trivial on
+this component. [On the induced charts](../lean/M23/Wewers/GlobalCharacter.lean)
+the reciprocal coordinate has the inverse action and the logarithmic
+differential has the conjugation eigencharacter.
 
 ## The marked special fibre
 
@@ -129,20 +195,51 @@ comparison with the normalization of an entire proper integral source.
   read in reciprocal coordinates. Independent choices of the two
   central germs would lose this condition.
 
+### Stalks, markings and stability
+
+[The source localizations](../lean/M23/Wewers/GlobalStalkResult.lean)
+are the prescribed fibre products of valuation rings. The completed
+maps agree with [the two substitutions](../lean/M23/Wewers/GlobalRegularMap.lean)
+of order 253. [The regularity test](../lean/M23/Wewers/GlobalRegular.lean)
+classifies every closed point on the target and source charts. Each
+crossing is an ordinary node, and the other local rings are DVRs.
+
+| Component | Number | Nodes per component | Marks per component |
+|---|---:|---:|---:|
+| Central line | 40,320 | 2 | 22 |
+| Primitive tail | 1 | 40,320 | 5,100,480 |
+| New tail | 1 | 40,320 | 0 |
+
+[The wild flags](../lean/M23/Wewers/GlobalFlags.lean) give 887,040
+distinct maximal ideals. [Contraction](../lean/M23/Wewers/GlobalFiniteContraction.lean)
+identifies the target sections and excludes the nodes. On the
+[finite normalizations](../lean/M23/Wewers/GlobalFiniteMarks.lean)
+only $T=0$ on the primitive tail ramifies. Its single orbit has inertia
+of order two in class $2A$. The [pointed presentation](../lean/M23/Wewers/GlobalPointed.lean)
+checks connectivity, stability, equivariance and both pointings together.
+
+The [fixed-ring calculation](../lean/M23/Wewers/GlobalQuotient.lean)
+is a necessary distinction. On a crossing the invariant pairs belong
+to $k[z^{11}]$ and $k[1/T]$ with equal residues. The pullback uses
+$k[z^{253}]$ on the first branch. The pair $(z^{11},0)$ is fixed
+and is missing from the pullback. Every fixed pair has its 23rd power
+in the pullback. Wewers Definition 2.14 asks for an equivariant marked
+map with stably marked source. Replacing it by a fixed-ring equality
+would reject this example.
+
 ## Scope and trust
 
-[`integral_models`](../lean/M23/Wewers/IntegralResult.lean) and the
-construction from pointed data use only standard Lean axioms.
-`special_models` uses [the existing finite evaluation](tail-monodromy.md)
-through `labelled_inertia`. The [guards](../lean/M23/Monodromy/IntegralAudit.lean)
-and [acceptance checklist](geometric-acceptance.md) record the distinction.
+[Unique valuative extension for the target](../lean/M23/Wewers/GlobalProperTarget.lean)
+works even when both smoothing parameters vanish. The
+[relative extension proofs](../lean/M23/Wewers/GlobalValuative.lean)
+apply to the finite source charts and compare lifts on overlaps.
+The formalization uses affine presentations throughout. It does not
+package them as Mathlib schemes with a bundled proper morphism.
 
-The affine presentation does not yet yield a bundled theorem on stable
-pointed curves. Compare the stalks of the glued source with the specified
-pullbacks, verify the complete finite branch locus and inertia in the
-**closures** and identify the marked quotient. For the auxiliary model
-one still needs restriction isomorphisms from a common integral
-normalization to the local models, including the action and its reduction.
-In particular the purely inseparable central map requires its own quotient
-comparison. The mixed-characteristic disk lifts, boundary comparisons
-and framed specialization remain separate steps in the [plan](../THINGSTODO.md).
+The Wewers modules use standard Lean axioms. The sole additional
+dependency of `global_models` is the existing [finite moment
+calculation](tail-monodromy.md) through `labelled_inertia`. See the
+[guards](../lean/M23/Monodromy/GlobalAudit.lean) and the
+[geometric checklist](geometric-acceptance.md). [Section 3](../THINGSTODO.md)
+starts the mixed-characteristic tame disk lifts. Equivariant boundary
+matching, patching, algebraization and framed specialization remain open.
