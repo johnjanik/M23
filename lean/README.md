@@ -22,6 +22,14 @@ distinctions matter.
 | §8 | [Descent and uniqueness](M23/FixedPoint.lean) | The [model inputs and geometric proof](../notes/conceptual-fixed-point.md) of existence, exclusion and invariance |
 | §10 | [Conditional monodromy theorem](M23/MomentRecurrence.lean) and [compiled tensor test](M23/TailCertificate.lean) | [Certificate interpretation and geometric hypotheses](../notes/local-tail-count.md#8-lean-proof-boundary) |
 
+For §7, [affine patching](../notes/wewers-affine-patching.md) constructs the
+source algebra and its restriction maps. Start with
+[`Affine.effective`](M23/Wewers/Effective.lean) for one divisor and
+[`Affine.patch_adic_boundary`](M23/Wewers/Formal.lean) for a family over a
+complete coefficient ring. [The tests](M23/Wewers/Audit.lean) include a
+transposition of the two sheets and reductions over the 23-adic integers.
+The global fields `Descent.patching` and `Descent.algebraize` remain hypotheses.
+
 The [explicit model comparison](../notes/geometric-compatibility.md) is a separate
 route through §§7–8. The default build checks [the local actions](M23/Geometric/GeometricCompatibility.lean),
 [descent](M23/Geometric/ModelDescent.lean) and the

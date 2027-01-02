@@ -11,7 +11,8 @@ log = Path(sys.argv[1]).read_text().splitlines()
 dst = Path(sys.argv[2])
 dst.mkdir(parents=True,exist_ok=True)
 root = Path("lean")
-guard_source = (root/"M23/Audit.lean").read_text() + (root/"M23/Geometric/CompatibilityAudit.lean").read_text()
+audit_modules = ("M23.Audit", "M23.Geometric.CompatibilityAudit", "M23.Wewers.Audit")
+guard_source = "\n".join((root / (m.replace(".", "/") + ".lean")).read_text() for m in audit_modules)
 guards = set(re.findall(r"^#print axioms (.+)$", guard_source, re.M))
 assert len(guards)==guard_source.count("#guard_msgs in")
 ax = [line.split("\t")[1:] for line in log if line.startswith("M23AX\t")]
@@ -24,7 +25,7 @@ assert all(r[5]!="error" for r in rows)
 mods={m for m,k,n,a in ax}
 sources = list(root.glob("*.lean"))+[p for sub in ("M23","M23Native") for p in (root/sub).rglob("*.lean")]
 empty = {'.'.join(p.relative_to(root).with_suffix('').parts) for p in sources} - mods
-assert empty == {"M23","M23Native","M23.Audit","M23.Geometric.CompatibilityAudit"}
+assert empty == {"M23", "M23Native", *audit_modules}
 print("Lean files", len(sources), "modules with declarations", len(mods))
 print("Declarations",len(ax),dict(sorted(Counter(r[1] for r in ax).items())))
 print("Direct guards",len(guards),dict(Counter(r[1] for r in ax if r[2] in guards)))
@@ -37,9 +38,11 @@ expected_native = {
 assert native == expected_native, native.symmetric_difference(expected_native)
 allused={a for r in ax for a in r[-1].split(",") if a}
 assert allused==native | std, allused-std-native
-geom = [r for r in ax if r[0].startswith("M23.Geometric.")]
-assert len(geom)>0 and all(set(a for a in r[-1].split(",") if a)<=std for r in geom)
-print("Geometric declarations", len(geom), "theorems",sum(r[1]=="theorem" for r in geom))
+for name in ("Geometric", "Wewers"):
+    group = [r for r in ax if r[0].startswith(f"M23.{name}.")]
+    assert group and all(set(filter(None, r[-1].split(","))) <= std for r in group)
+    print(name, "declarations", len(group), "theorems", sum(r[1] == "theorem" for r in group),
+          "directly guarded", sum(r[2] in guards for r in group))
 print("Standard dependencies",sorted(std))
 for dep in sorted(native):
     print(dep,"theorem dependents including the origin",sum(dep in r[-1].split(",") for r in rows))
