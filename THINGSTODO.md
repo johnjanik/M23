@@ -1,6 +1,6 @@
 # Completing the Wewers lift for the Mathieu tails
 
-**Next proof** — At the unique pole of each degree-23 quotient, compute the different by pulling back the target parameter $1/T$. Start with `prim7`, then reuse the calculation for the other three tails. The four target values appear in §1.
+**Next proof** — At the unique pole of each degree-23 quotient, compute the difference by pulling back the target parameter $1/T$. Start with `prim7`, then reuse the calculation for the other three tails. The four target values appear in §1.
 
 **Finish line** — For every marked position, construct a stable three-point $M_{23}$-cover for each admissible frame. Prove that specialization recovers the frame, that the framed lift is unique up to marked equivariant isomorphism, and that the correspondence respects the Galois action. Then construct the geometric inputs to the ordered seven-point count.
 
