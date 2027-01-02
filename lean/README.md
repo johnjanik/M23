@@ -28,6 +28,8 @@ route through §§7–8. The default build checks [the local actions](M23/Geomet
 [axiom guards](M23/Geometric/CompatibilityAudit.lean). This route uses the known
 coefficient algebra and the recorded branch cycles. It leaves the construction of
 framed lifts and the specialization of the Jacobian test open.
+For a fixed patch, apply [Accepted](M23/Geometric/Acceptance.lean) with the
+[same labelling and prime](../notes/geometric-acceptance.md) throughout.
 
 Of [GM], the statement of Result A about monodromy
 tuples, Proposition 4.5, Corollary 4.4 on lifts to 2¹¹:M23, the dimensions and the fifteen

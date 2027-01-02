@@ -1,5 +1,5 @@
 import M23.Geometric.HurwitzComparison
-import M23.Geometric.NegativeControl
+import M23.Geometric.Acceptance
 import M23.Geometric.AbsoluteCoordinate
 import M23.Geometric.TraceResidual
 
@@ -248,3 +248,23 @@ import M23.Geometric.TraceResidual
 /-- info: 'M23Audit.Chart.reduction_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms M23Audit.Chart.reduction_iff
+
+/-- info: 'M23Audit.Chart.squareTest_correct' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23Audit.Chart.squareTest_correct
+
+/-- info: 'M23Audit.Chart.test_lifts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23Audit.Chart.test_lifts
+
+/-- info: 'M23Audit.Chart.twist_effect' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23Audit.Chart.twist_effect
+
+/-- info: 'M23Audit.Chart.accepted_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23Audit.Chart.accepted_iff
+
+/-- info: 'M23Audit.Chart.acceptance_regression' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms M23Audit.Chart.acceptance_regression
