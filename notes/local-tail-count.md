@@ -398,9 +398,9 @@ a place above infinity and computes its ramification groups from the
 valuation ring. [`Tail.labelled_inertia`](../lean/M23/Monodromy/Infinity.lean)
 identifies its group with the normalizer in the same labelling used for
 the Witt lift. [The integral construction](integral-special-map.md)
-matches both pointed stabilizers and gives the finite affine charts
-and their localized transition isomorphisms. The passage to a global
-marked stable cover still needs the comparisons in [§2](../THINGSTODO.md).
+matches both pointed stabilizers, identifies the auxiliary normalization
+on the completed charts and verifies the pointed special curves. The
+mixed-characteristic lift still needs [§§3–7](../THINGSTODO.md).
 
 ### From the closed boundary to the ordered Nielsen set
 

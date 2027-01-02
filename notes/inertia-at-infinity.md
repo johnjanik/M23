@@ -147,4 +147,4 @@ Run `cd lean && lake build M23.Monodromy.InfinityAudit` to check the
 corollary inherits the [compiled moment evaluation](tail-monodromy.md).
 The [integral construction](integral-special-map.md) uses the pointed
 closures at both ends of the same central line. The [work plan](../THINGSTODO.md)
-records the remaining global comparisons and disk lifts.
+records the remaining disk lifts and equivariant boundary comparisons.

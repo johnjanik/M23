@@ -21,7 +21,7 @@ distinctions matter.
 | §7 | [Central differential](M23/CentralDatum.lean), [framed count](M23/FramedLifts.lean), [local degrees](M23/LocalTails.lean) | Geometric construction of the framed lifts and marked reduction |
 | §8 | [Descent and uniqueness](M23/FixedPoint.lean) | The [model inputs and geometric proof](../notes/conceptual-fixed-point.md) of existence, exclusion and invariance |
 | §10 | [Generic tail monodromy and equivariant Witt lifts](M23/Monodromy/Result.lean) (compiled) | [Marked disk covers and gluing](../notes/tail-monodromy.md#checks-and-limits) |
-| §10 | [Inertia, jumps and differents](M23/Wewers/InfinityResult.lean) and [labelled normalizer](M23/Monodromy/Infinity.lean) | [Common integral model and boundary comparisons](../THINGSTODO.md) |
+| §10 | [Inertia, jumps and differents](M23/Wewers/InfinityResult.lean) and [labelled normalizer](M23/Monodromy/Infinity.lean) | [Disk lifts and boundary comparisons](../THINGSTODO.md) |
 
 For §7, [affine patching](../notes/wewers-affine-patching.md) constructs the
 source algebra and its restriction maps. Start with
@@ -55,8 +55,11 @@ isolate the existing compiled evaluation in `labelled_inertia`.
 complete DVR, marked target charts, normalized sections and nodes, and
 central differential. [`special_models`](M23/Monodromy/IntegralResult.lean)
 adds both pointed Mathieu closures, finite crossing charts and transition
-maps using the same moment check. See the [proof guide](../notes/integral-special-map.md),
-[guards](M23/Monodromy/IntegralAudit.lean) and [remaining global comparisons](../THINGSTODO.md).
+maps. [`global_models`](M23/Monodromy/GlobalResult.lean) proves the global
+normalization comparisons, generator transport and marked stability in
+these charts. It inherits the same compiled moment check. See the
+[proof guide](../notes/integral-special-map.md), [guards](M23/Monodromy/GlobalAudit.lean)
+and [disk lifting plan](../THINGSTODO.md).
 
 The [explicit model comparison](../notes/geometric-compatibility.md) is a separate
 route through §§7–8. The default build checks [the local actions](M23/Geometric/GeometricCompatibility.lean),

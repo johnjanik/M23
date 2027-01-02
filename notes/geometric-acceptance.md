@@ -9,8 +9,9 @@ on the generic tails and their Witt lifts. The four positive moment
 checks use a single compiled Lean evaluation. The [inertia calculation](#inertia-at-infinity)
 passes on all four characteristic-23 closures. The
 [integral and special-fibre checks](#common-integral-model-and-special-map)
-pass at the level of the explicit charts. Global normalization and
-verification on the stable pointed curves remain open.
+pass for the global normalization and the pointed affine presentation.
+The invariant quotient on the centre needs a further inseparable
+map. The mixed-characteristic tame disks and the framed lift remain open.
 
 ## Rule for a supplied patch
 
@@ -168,20 +169,24 @@ normalization, check the field as well as the integral equations.
 For the special map, check the overlap isomorphisms on the same finite
 charts used to give the actions. Preserve both projections and both
 ordered wild orbits. The [construction](integral-special-map.md) records
-the formulas and the remaining comparisons.
+the formulas. Require compatibility on every normalized function,
+a genuine map of completed rings and an identification of the two
+chosen generators. Check all closed points on the pointed charts.
+Keep the fixed ring distinct from the target pullback whenever the
+central map has a purely inseparable part.
 
 | Check | Rerun and decision |
 |---|---|
-| 1. Match the statement | [`special_models`](../lean/M23/Monodromy/IntegralResult.lean) chooses one ring and one system of constants before quantifying over the five positions. It constructs both attachments at each position. |
-| 2. Inspect definitions | [`IntegralModel`](../lean/M23/Wewers/IntegralResult.lean) uses the DVR's residue map and fixed powers of its uniformizer. [`Joined`](../lean/M23/Wewers/IntegralPaired.lean) uses localizations of the same finite equivariant maps. |
-| 3. Establish joint satisfiability | [`integral_dvr`](../lean/M23/Wewers/IntegralDVR.lean) constructs the complete DVR, residue identification and all three roots. Each scale to its conductor gives the same $\varpi^{840}$. |
-| 4. Compare the intended object | [The target crossing](../lean/M23/Wewers/IntegralSpecialAxis.lean) retains both parameters. The central field map has degree 253. Both labelled closures use the prescribed inertia, with inverse characters on the entire common group. |
-| 5. Detect a hidden conclusion | [Node normalization](../lean/M23/Wewers/IntegralNormalization.lean) proves injectivity, finiteness, integral closure and field generation from the Kummer coordinates. The two finite maps and their overlap are constructed. |
-| 6. Test degeneracies | [All 22 sections](../lean/M23/Wewers/IntegralBranch.lean) include the denominator zeros. Disjointness, exact thickness and the reciprocal chart at infinity are checked. The characters and opposite residues distinguish the ordered directions. |
-| 7. Test redundant hypotheses | Removing global group recognition still leaves [`integral_models`](../lean/M23/Wewers/IntegralResult.lean) and the construction from pointed data. The old unbounded scale assumption is inconsistent in a DVR. |
-| 8. Run negative controls | [`no_unbounded_scales`](../lean/M23/Wewers/IntegralScales.lean) rejects the old assumption. Separate Lean tests reject $18479$ as a common exponent and two tangent multipliers both equal to 2. The four-cycle still fails on four lifts. |
-| 9. Audit axioms and assumptions | [346 new guards](../lean/M23/Monodromy/IntegralAudit.lean) include the shared label and completion lemmas. Only `special_models` uses the existing compiled moment check. No new contradiction candidates or axiom declarations. |
-| 10. Check downstream use | The labelled groups supply both inputs to [`special_map`](../lean/M23/Wewers/IntegralSpecial.lean). [The global comparisons](../THINGSTODO.md) remain open. No framed lift or identification of the seven arithmetic points follows here. |
+| 1. Match the statement | [`global_models`](../lean/M23/Monodromy/GlobalResult.lean) chooses one complete DVR, uniformizer and system of roots before all five positions. Both pairs of pointed closures use the same marked subgroup. |
+| 2. Inspect definitions | [`FiniteAtlas`](../lean/M23/Wewers/GlobalCompletionAtlas.lean) normalizes every chart inside one degree-253 field. [`Compared`](../lean/M23/Wewers/GlobalCompare.lean) requires a tensor isomorphism and the evaluation formula on every pure tensor. |
+| 3. Establish joint satisfiability | The [DVR](../lean/M23/Wewers/IntegralDVR.lean), [auxiliary model](../lean/M23/Wewers/GlobalAuxiliary.lean) and [pointed presentation](../lean/M23/Wewers/GlobalPointed.lean) are constructed. Both pointings come from the actual labelled closures. |
+| 4. Compare the intended object | [Both nodes](../lean/M23/Wewers/GlobalNode.lean) and [both products of eleven disks](../lean/M23/Wewers/GlobalCompletionSplit.lean) use the global integral closure. [Generator transport](../lean/M23/Wewers/GlobalLabel.lean) sends the transformations on these disks to the specified horizontal element and $G_2$. |
+| 5. Detect a hidden conclusion | [Descent](../lean/M23/Wewers/GlobalDescent.lean) and [node generation](../lean/M23/Wewers/GlobalGeneration.lean) prove the comparison. The [central order](../lean/M23/Wewers/GlobalCentral.lean) is the localization over the vertical prime. [Reduction](../lean/M23/Wewers/GlobalResidue.lean) intertwines the actions on all its elements. |
+| 6. Test degeneracies | [Stalks](../lean/M23/Wewers/GlobalRegular.lean) are DVRs off the 80,640 ordinary source nodes. There are [887,040 distinct wild marks](../lean/M23/Wewers/GlobalFlags.lean) and [5,100,480 primitive tame marks](../lean/M23/Wewers/GlobalFiniteMarks.lean) of class $2A$. No finite branch on the new tail. |
+| 7. Test redundant hypotheses | The auxiliary comparison uses no Mathieu moment input. The proof of [`global_pointed`](../lean/M23/Wewers/GlobalPointed.lean) uses two explicit pointings. The final theorem supplies both. The earlier unbounded scale assumption is excluded. |
+| 8. Run negative controls | [Holding a wild label fixed](../lean/M23/Wewers/GlobalControl.lean) fails on $X$. [The fixed element](../lean/M23/Wewers/GlobalQuotient.lean) $(z^{11},0)$ is outside the target pullback, although its 23rd power lies in it. The four-cycle fails on four lifts. |
+| 9. Audit axioms and assumptions | [315 additional guards](../lean/M23/Monodromy/GlobalAudit.lean) check the new results. Only `global_models` among them depends on the existing moment evaluation. There are no new axiom declarations or contradiction candidates. |
+| 10. Check downstream use | The two characters and [logarithmic differential](../lean/M23/Wewers/GlobalCharacter.lean) agree on the induced charts. The [target](../lean/M23/Wewers/GlobalProperTarget.lean) and [finite chart](../lean/M23/Wewers/GlobalValuative.lean) valuative tests pass. The presentation is in rings and gluing maps. A bundled scheme theorem and the [framed lift](../THINGSTODO.md) are outside these checks. |
 
 ## Reproduction and limits
 
@@ -202,30 +207,28 @@ pinned digests. The checks do not rerun analytic continuation or construct
 a global Wewers lift of the Mathieu cover.
 
 The full build passed with module-system import warnings. The
-[inventory](../scripts/geometric/Inventory.lean) found 9,209 distinct
-declarations, including 6,687 theorem entries with generated helpers.
-Of those, 1,428 had no outer binders and 5,252 gave no contradiction.
-The seven generated impossible branches are the same ones reviewed at
-[712d2ca](https://github.com/johnjanik/M23/tree/712d2ca31589b64ac6eae049eb25346c88ec5854).
-All 1,130 direct guards passed. Relative to the
-[inertia build](https://github.com/johnjanik/M23/commit/eef7d2bf182e089674b1a584d7a0159709b380fd)
-the net changes are 1,333 declarations and 953 theorem entries.
-The preliminary scan flagged a generated impossible arithmetic branch
-in `chart_hensel`. The final proof uses `Nat.succ_ne_zero` directly.
+[inventory](../scripts/geometric/Inventory.lean) found 10,550 distinct
+declarations, including 7,406 theorem entries with generated helpers.
+Of those, 1,444 had no outer binders and the contradiction search found
+nothing in 5,955. The same seven generated impossible branches were
+reviewed at [712d2ca](https://github.com/johnjanik/M23/tree/712d2ca31589b64ac6eae049eb25346c88ec5854).
+All 1,445 direct guards passed. Relative to the
+[local integral model](https://github.com/johnjanik/M23/commit/59170354df86f3988946fef8832a0708cc138ca3),
+the net changes are 1,341 declarations and 719 theorem entries.
 The reviewed list and search settings are unchanged.
 
 | Scope | Declarations | Theorem entries | Direct guards | Compiled evaluations used |
 |---|---:|---:|---:|---:|
 | Geometric | 614 | 409 | 66 | 0 |
-| Wewers | 3,055 | 2,190 | 643 | 0 |
-| Monodromy including MarkedMoments | 240 | 142 | 39 | 1 |
-| Full project | 9,209 | 6,687 | 1,130 | 7 |
+| Wewers | 4,395 | 2,908 | 957 | 0 |
+| Monodromy including MarkedMoments | 241 | 143 | 40 | 1 |
+| Full project | 10,550 | 7,406 | 1,445 | 7 |
 
 The [inventory check](../scripts/geometric/audit_inventory.py) pins the
-nine compiler-dependent theorem names for the marked moment calculation,
-along with its generated axiom. A test on copies of the inventory rejected
-both an unexpected dependency on that evaluation in
-`integral_models` and a new contradiction candidate in that theorem.
+ten compiler-dependent theorem names for the marked moment calculation,
+along with its generated axiom. On separate copies of the inventory,
+the checker rejected both an unexpected dependency on that evaluation
+in `Global.compare` and a new contradiction candidate in that theorem.
 Neither change was present in the real inventory.
 The contradiction search uses fuel eight with decision evaluation disabled.
 It can miss inconsistencies. The explicit field, sheet and action witnesses

@@ -13,7 +13,7 @@ dst.mkdir(parents=True,exist_ok=True)
 root = Path("lean")
 audit_modules = ("M23.Audit", "M23.Geometric.CompatibilityAudit", "M23.Wewers.Audit",
                  "M23.Monodromy.Audit", "M23.Monodromy.InfinityAudit",
-                 "M23.Monodromy.IntegralAudit")
+                 "M23.Monodromy.IntegralAudit", "M23.Monodromy.GlobalAudit")
 guard_source = "\n".join((root / (m.replace(".", "/") + ".lean")).read_text() for m in audit_modules)
 guards = set(re.findall(r"^#print axioms (.+)$", guard_source, re.M))
 assert len(guards)==guard_source.count("#guard_msgs in")
@@ -48,6 +48,7 @@ moment_users = {
         "Evaluation": ("checked_moments", "checked"),
         "Infinity": ("labelled_inertia",),
         "IntegralResult": ("special_models",),
+        "GlobalResult": ("global_models",),
         "Result": ("five_preserved", "generic_order", "lifted_action",
                    "lifted_involution", "two_tail_actions"),
     }.items() for name in names
