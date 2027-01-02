@@ -7,6 +7,8 @@ model, both Kummer transforms, the two residual auxiliary covers, the
 two tame quotient charts and their generic splitting fields after a
 specified change of base. The two pairs of jumps are $(7,15)$ and
 $(8,14)$. The first pair occurs at three positions and the second at two.
+[__Tail.two_tail_actions__](../lean/M23/Monodromy/Result.lean) supplies
+the labelled $M_{23}$ actions over this model's geometric residue field.
 
 The coefficients and equations below belong to
 `Mathieu.LocalTails`. The distinction between a quotient and a marked
@@ -146,17 +148,16 @@ identifies the fixed field with the image of $\operatorname{Frac}(W_F)$.
 $\operatorname{Frac}(W_E)$ is the splitting field over this base, with
 the same Galois group and action on the lifted sheets.
 
-[`recognize_lift`](../lean/M23/Wewers/TailMonodromy.lean) would identify
-the marked generic action with $M_{23}$ given a labelling preserving the
-five-set relation and an element $g$ with $g^{253}\ne1$. These two
-conditions are open. The 23-cycle cannot supply the latter, since
-$23\mid253$. The generic lift uses a perfected residue field. It does
-not give descent to the original formal disk.
+The [four-tail calculation](tail-monodromy.md) supplies the two inputs
+to [`recognize_lift`](../lean/M23/Wewers/TailMonodromy.lean). One labelling
+preserves the five-set relation for every Galois element, and there is
+an element of order 5, so $g^{253}\ne1$. The action on the lifted sheets
+is $M_{23}$ with the same labels. This result uses the Lean compiler for
+one finite evaluation. The generic lift uses a perfected residue field.
 
 ## Remaining geometric work
 
-1. Prove the two group conditions for the actual sheet labels. Identify
-   the decomposition groups, inertia and jumps at infinity.
+1. Identify the decomposition groups, inertia and jumps at infinity.
 2. Construct the marked tame $G$-covers on the disks and normalize the
    auxiliary cover over the required complete base. Verify semistable
    reduction at both nodes and the special-fiber identifications.

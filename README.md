@@ -22,9 +22,11 @@ The [real Tate calculation](lean/M23/AchiralTate.lean) gives image dimensions
 
 **At 23.** The [two-tail construction](notes/local-tail-count.md) starts from the
 branch classes. For primitive jump $h=7,8$, the residue equation $b^{11-h}=1$
-with $b\ne1$ gives five attachment positions $u=b^{-1}$. Under the tail monodromy
-and framed lifting hypotheses, the lower bounds on their multiplicities exhaust all
-seven covers without using the global coefficient fields.
+with $b\ne1$ gives five attachment positions $u=b^{-1}$. Lean identifies the
+[generic tail actions](notes/tail-monodromy.md) with $M_{23}$. Under the
+remaining geometric and framed lifting hypotheses, the lower bounds on
+the multiplicities exhaust all seven covers without using the global
+coefficient fields.
 
 | Position | Lifts per position | Local degree over $\mathbb Q_{23}(\sqrt{-23})$ |
 |---|---:|---:|
@@ -70,14 +72,14 @@ comes separately from HJLPPZ.
 - [Two-tail covers](notes/wewers-tail-covers.md) give the degree-253 central
   and residual auxiliary covers for all five positions. Lean constructs the
   two pairs of degree-23 tame quotients, their 23-adic completions and a
-  Galois lift at the perfected generic point. Identifying the group with
-  $M_{23}$, lifting the full marked disk covers, matching the punctured
-  boundaries and algebraizing the cover remain open.
-- The compiled tail tensor check is separate from the proof of `Series.case_group`.
-  Deriving `Series.Certificate` from the executable computation and supplying the
-  comparison with the certified action and the order witness remain open.
-  [TailClosure](lean/M23/Wewers/TailClosure.lean) proves transitivity
-  for the actual function field embeddings.
+  Galois lift at the perfected generic point. Lifting the full marked disk
+  covers, matching the punctured boundaries and algebraizing remain open.
+- [Generic monodromy](lean/M23/Monodromy/Result.lean) proves five-set
+  preservation on the actual sheets, exhibits an element of order 5 and
+  identifies the lifted action with $M_{23}$ for both pairs. A specified
+  involution acts on the lifted roots. The [proof](notes/tail-monodromy.md)
+  uses one compiled evaluation for four explicit labellings. It is
+  independent of the older three-polynomial tensor test.
 - [FixedPoint](lean/M23/FixedPoint.lean) proves descent given the labelling, invariance,
   existence and exclusion hypotheses. The marked models, the passage from stable
   reduction to canonical models and the specialization proof remain outside Lean.
@@ -115,8 +117,9 @@ and Mathlib project in a subshell. The default build imports the audit.
 (cd lean && lake exe cache get && lake build)
 ```
 
-The audit distinguishes five compiled census and class computations and one
-compiled tail tensor test from proofs using only the standard Lean axioms.
+The audit tracks seven compiled evaluations. Five are census and class
+computations. The others are the original tail tensor test and the
+[four-tail moment check](lean/M23/Monodromy/Audit.lean).
 Geometric hypotheses appear in theorem statements.
 
 ## Golay-code results
