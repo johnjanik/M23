@@ -83,6 +83,28 @@ The square test alone cannot select a row.
 | 9. Audit axioms and assumptions | The 66 geometric guards pass. All 614 geometric declarations, including 409 theorem entries, use only standard Lean dependencies. |
 | 10. Check downstream use | [ModelDescent](../lean/M23/Geometric/ModelDescent.lean) applies `rational_row_one` with the degree-one registration. [HurwitzComparison](../lean/M23/Geometric/HurwitzComparison.lean) explicitly states the inputs needed to transfer the result. |
 
+## Applying the checklist to affine patching
+
+For a proposed [Wewers chart](wewers-affine-patching.md), fix both projection
+maps and the overlap isomorphism throughout. Require equality after restriction
+on every section. In a coefficient-adic family also check that the maps on
+the closed fibre use the specified boundary identification and that both
+components reduce as claimed modulo every power of the coefficient parameter.
+
+- [Positive controls](../lean/M23/Wewers/Example.lean) verify nonzero
+  charts, overlap, source and positive-order thickenings at 23. The
+  [coefficient-adic test](../lean/M23/Wewers/AdicExample.lean) applies the
+  lifted boundary theorem and proves the cardinality $23^n$ at level $n$.
+- [Negative control](../lean/M23/Wewers/Split.lean) transposes the two
+  completed sheets. An abstract algebra isomorphism survives. The same
+  pair of marked idempotents fails the overlap equation, and no map
+  preserves both original projections. Thus abstract isomorphism alone
+  cannot certify a marked gluing.
+- The 64 [Wewers guards](../lean/M23/Wewers/Audit.lean) pass. All 322
+  declarations in those modules, including 192 theorem entries, use only
+  standard Lean dependencies. The examples test affine constructions.
+  They supply no geometric identification of the two Mathieu tails.
+
 ## Reproduction and limits
 
 Use Lean 4.36.0, the pinned Mathlib dependencies, Python 3.10 or newer with
@@ -99,15 +121,15 @@ and `python3 scripts/geometric/check_frobenius.py` reproduces both enumerations.
 The full script also checks the algebra, the reduced forms, the branch scaling,
 the normalization maps and the 21 recorded loops. The source comparison uses
 pinned digests. The checks do not rerun analytic continuation or construct
-Wewers lifts.
+a global Wewers lift of the Mathieu cover.
 
 The full build passed with module-system import warnings. The
-[inventory](../scripts/geometric/Inventory.lean) found 5,914 distinct declarations
-in the default build, including 4,355 theorem entries with generated helpers.
-Of these, 1,212 had no outer binders, 3,136 gave no contradiction and seven
+[inventory](../scripts/geometric/Inventory.lean) found 6,236 distinct declarations
+in the default build, including 4,547 theorem entries with generated helpers.
+Of these, 1,224 had no outer binders, 3,316 gave no contradiction and seven
 were generated impossible branches already reviewed at
 [712d2ca](https://github.com/johnjanik/M23/tree/712d2ca31589b64ac6eae049eb25346c88ec5854).
-The prior 5,300 declaration records and 3,946 theorem records were unchanged.
+The prior 5,914 declaration records and 4,355 theorem records were unchanged.
 The project's six documented compiled evaluations remain confined to older
 results. The [inventory check](../scripts/geometric/audit_inventory.py)
 flags additional dependencies and unreviewed contradiction candidates.

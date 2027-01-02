@@ -385,7 +385,7 @@ All names below lie in `Mathieu.LocalTails` except for the compiled
 implementation in `M23.Native.Tail`. From `lean/`, run
 
 ```sh
-lake build M23.AffinePatch M23.CentralDatum M23.TailCertificate M23.MomentRecurrence
+lake build M23.Wewers.Audit M23.CentralDatum M23.TailCertificate M23.MomentRecurrence
 lake build
 ```
 
@@ -412,10 +412,10 @@ and its inverse commute with a group action when the restriction maps do.
 are parameters. The fields `patching` and `algebraize` require existence
 and uniqueness over each compatible family. One must still construct the
 auxiliary and tame pieces, identify the boundary algebras and the
-specialization map (23), prove formal gluing and projective algebraization
-with their group actions, and recover the marked stable cover. Thus this
-is a conditional reduction of Theorem 4.5, with an unconditional affine
-lemma. It does not establish Theorem 4.5 for special G-maps in Lean.
+specialization map (23), glue the formal charts on the curve, algebraize
+equivariantly and recover the marked stable cover. The new
+[construction on one affine chart](wewers-affine-patching.md) leaves
+Theorem 4.5 for special G-maps conditional in Lean.
 
 For M23, `TwoTail` uses two boundaries. Its ordered coordinates, tame
 action on the primitive coordinate, free new-tail scalings, and comparison
@@ -552,8 +552,17 @@ Completion preserves injectivity of multiplication by t. Reducing
 modulo $t^n$ detects divisibility of a numerator by $t^n$, so one can
 clear denominators and recover a unique global section.
 `Affine.glueHom` applies this to morphisms from a given affine source
-to an affine target. Constructing the source cover from the pieces
-requires effective descent of the cover algebras. That step, the
-auxiliary and tame pieces, and projective algebraization remain open
-in the Wewers argument. Neither of these new lemmas provides an
-unconditional instance of `Reduction`.
+to an affine target.
+
+[Effective source patching](../lean/M23/Wewers/Effective.lean) now
+constructs the finite source algebra from a finite open piece, a finite
+complete piece with regular parameter and a specified isomorphism on
+their overlap. Both projections recover the prescribed restrictions.
+Flatness of both pieces gives a finite projective source.
+[Coefficient-adic patching](../lean/M23/Wewers/Formal.lean) lifts a
+closed boundary over its own formally étale base and constructs complete
+finite pairs, under the [closed-fibre and regularity conditions](wewers-affine-patching.md).
+The two parameters serve different purposes. The chart parameter is
+inverted on the punctured disk. The coefficient parameter defines the
+family's thickenings. Neither local result supplies an unconditional
+instance of `Reduction`.

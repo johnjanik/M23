@@ -61,10 +61,13 @@ comes separately from HJLPPZ.
   The Tate image calculation takes the row-1 intersection dimension as an input checked in Python.
 - [LocalTails](lean/M23/LocalTails.lean) proves the conditional count.
   [FramedLifts](lean/M23/FramedLifts.lean) constructs `PatchData` from framed lifts and
-  marked reduction. The [central differential](lean/M23/CentralDatum.lean),
-  [boundary lifting](lean/M23/BoundaryLifting.lean) and [affine gluing](lean/M23/AffinePatch.lean)
-  cover parts of the construction. The full Wewers lifting argument still needs auxiliary
-  and tame pieces, effective gluing of cover algebras and algebraization.
+  marked reduction. The [central differential](lean/M23/CentralDatum.lean) and
+  [boundary lifting](lean/M23/BoundaryLifting.lean) are formalized.
+- [Affine patching](notes/wewers-affine-patching.md) constructs a finite algebra
+  from the two local covers and a marked overlap. The coefficient-adic version
+  lifts the boundary and recovers the pairs modulo every power of the coefficient
+  parameter. Wewers's global argument still needs the actual auxiliary and tame
+  pieces, their compatible formal restrictions and projective algebraization.
 - The compiled tail tensor check is separate from the proof of `Series.case_group`.
   Deriving `Series.Certificate` from the executable computation and supplying the
   geometric action, transitivity and order witness remain open.
