@@ -71,6 +71,11 @@ comes separately from HJLPPZ.
 - [FixedPoint](lean/M23/FixedPoint.lean) proves descent given the labelling, invariance,
   existence and exclusion hypotheses. The marked models, the passage from stable
   reduction to canonical models and the specialization proof remain outside Lean.
+- [Geometric compatibility at 23](notes/geometric-compatibility.md) uses the published
+  seven-point algebra. Lean constructs inertia and arithmetic Frobenius at a common
+  prime, verifies their actions on the seven points and proves descent for the
+  degree-one catalogue entry. Identifying the models with the covers and their
+  recorded loops remains external. This calculation uses the known rational factor.
 
 ## Reproduce the fixed-point calculations
 
