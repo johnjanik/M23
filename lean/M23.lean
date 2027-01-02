@@ -71,3 +71,4 @@ import M23.DuadHeptadZeta
 import M23.DuadHeptadF2
 import M23.Frobenius
 import M23.Audit
+import M23.Geometric.CompatibilityAudit

@@ -22,6 +22,13 @@ distinctions matter.
 | §8 | [Descent and uniqueness](M23/FixedPoint.lean) | The [model inputs and geometric proof](../notes/conceptual-fixed-point.md) of existence, exclusion and invariance |
 | §10 | [Conditional monodromy theorem](M23/MomentRecurrence.lean) and [compiled tensor test](M23/TailCertificate.lean) | [Certificate interpretation and geometric hypotheses](../notes/local-tail-count.md#8-lean-proof-boundary) |
 
+The [explicit model comparison](../notes/geometric-compatibility.md) is a separate
+route through §§7–8. The default build checks [the local actions](M23/Geometric/GeometricCompatibility.lean),
+[descent](M23/Geometric/ModelDescent.lean) and the
+[axiom guards](M23/Geometric/CompatibilityAudit.lean). This route uses the known
+coefficient algebra and the recorded branch cycles. It leaves the construction of
+framed lifts and the specialization of the Jacobian test open.
+
 Of [GM], the statement of Result A about monodromy
 tuples, Proposition 4.5, Corollary 4.4 on lifts to 2¹¹:M23, the dimensions and the fifteen
 lifts of Result B, the Steiner system, the two cyclic codes G± of Section 2.1 with their Steiner systems, Lemma 2.1 for the conjugates of M23 and the sign of an element of order 23 (Definition 2.2), the stabilizers of J5 and J7, the invariants of degree at most five and the Molien table (Proposition 8.1, Table 7), Proposition 8.2 (covariants are Tschirnhaus maps), Lemma 5.4 (distinct heptad sums and duad sums), Corollary 6.2 with Perlis's theorem (Gassmann-equivalent subgroups have fixed fields with the same Dedekind zeta function), Proposition 5.1 with Frobenius elements at a prime where f is irreducible, Proposition 3.2 on the centralizer of g₁, the census of Table 1,
