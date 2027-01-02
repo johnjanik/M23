@@ -410,10 +410,13 @@ and its inverse commute with a group action when the restriction maps do.
 
 **Geometric inputs still required.** The formal and algebraic lift types
 are parameters. The fields `patching` and `algebraize` require existence
-and uniqueness over each compatible family. One must still construct the
-auxiliary and tame pieces, identify the boundary algebras and the
-specialization map (23), glue the formal charts on the curve, algebraize
-equivariantly and recover the marked stable cover. The new
+and uniqueness over each compatible family. The [two-tail construction](wewers-tail-covers.md)
+now gives the central and residual auxiliary covers, the completed
+tame quotients and a lift of their generic splitting fields after
+perfection of the residue fields. One must still construct the marked
+tame $G$-covers over the original disks, compare their punctured
+restrictions with the induced auxiliary cover, identify specialization
+(23), glue, algebraize and recover the marked stable cover. The
 [construction on one affine chart](wewers-affine-patching.md) leaves
 Theorem 4.5 for special G-maps conditional in Lean.
 
@@ -518,8 +521,12 @@ equations, and the sorted vanishing tests. In particular this requires
 certifying the polynomial arrays, cyclic labelling and trace calculation,
 and relating sparse updates at sorted indices to the full table.
 `Series.case_group` has no dependency on compiled evaluation. It still
-requires the geometric action, transitivity and order witness. There is
-no unconditional Lean computation of the geometric groups here.
+requires the geometric action, transitivity and order witness for the
+given labelling. [TailClosure](../lean/M23/Wewers/TailClosure.lean)
+now gives the actual transitive action. [TailMonodromy](../lean/M23/Wewers/TailMonodromy.lean)
+transports it to the labelled roots of the lifted equation. Preservation
+of the five-set relation for a common labelling and the order witness
+are still required for identification with $M_{23}$.
 
 ### The central differential and affine patching
 

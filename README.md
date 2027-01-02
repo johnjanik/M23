@@ -66,11 +66,18 @@ comes separately from HJLPPZ.
 - [Affine patching](notes/wewers-affine-patching.md) constructs a finite algebra
   from the two local covers and a marked overlap. The coefficient-adic version
   lifts the boundary and recovers the pairs modulo every power of the coefficient
-  parameter. Wewers's global argument still needs the actual auxiliary and tame
-  pieces, their compatible formal restrictions and projective algebraization.
+  parameter.
+- [Two-tail covers](notes/wewers-tail-covers.md) give the degree-253 central
+  and residual auxiliary covers for all five positions. Lean constructs the
+  two pairs of degree-23 tame quotients, their 23-adic completions and a
+  Galois lift at the perfected generic point. Identifying the group with
+  $M_{23}$, lifting the full marked disk covers, matching the punctured
+  boundaries and algebraizing the cover remain open.
 - The compiled tail tensor check is separate from the proof of `Series.case_group`.
   Deriving `Series.Certificate` from the executable computation and supplying the
-  geometric action, transitivity and order witness remain open.
+  comparison with the certified action and the order witness remain open.
+  [TailClosure](lean/M23/Wewers/TailClosure.lean) proves transitivity
+  for the actual function field embeddings.
 - [FixedPoint](lean/M23/FixedPoint.lean) proves descent given the labelling, invariance,
   existence and exclusion hypotheses. The marked models, the passage from stable
   reduction to canonical models and the specialization proof remain outside Lean.

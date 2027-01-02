@@ -28,6 +28,16 @@ source algebra and its restriction maps. Start with
 [`Affine.patch_adic_boundary`](M23/Wewers/Formal.lean) for a family over a
 complete coefficient ring. [The tests](M23/Wewers/Audit.lean) include a
 transposition of the two sheets and reductions over the 23-adic integers.
+
+[TwoTails](M23/Wewers/TwoTails.lean) proves `Tail.two_tails` over a
+common mixed-characteristic coefficient ring for all five positions.
+The [construction and limits](../notes/wewers-tail-covers.md) distinguish
+the degree-253 auxiliary covers, the completed tame quotients and their
+generic Galois lifts over Witt vectors of perfect closures.
+[TailMonodromy](M23/Wewers/TailMonodromy.lean) reduces identification
+of the labelled action to preservation of the five-set relation and an
+element whose 253rd power is nonidentity. The full tame $G$-covers on
+the formal disks and the marked boundary comparison remain open.
 The global fields `Descent.patching` and `Descent.algebraize` remain hypotheses.
 
 The [explicit model comparison](../notes/geometric-compatibility.md) is a separate

@@ -3,6 +3,9 @@
 **Rerun on 2 January 2027.** The explicit ordered model passes. The four-cycle
 counterexample fails on four of the seven lifts. The joint fixed point and the orbit
 partition are identical in the two records.
+The [two-tail checks](#applying-the-checklist-to-the-two-pairs-of-tails)
+pass for the local equations and generic lifts. Acceptance of the
+full marked disk covers remains open.
 
 ## Rule for a supplied patch
 
@@ -100,10 +103,32 @@ components reduce as claimed modulo every power of the coefficient parameter.
   pair of marked idempotents fails the overlap equation, and no map
   preserves both original projections. Thus abstract isomorphism alone
   cannot certify a marked gluing.
-- The 64 [Wewers guards](../lean/M23/Wewers/Audit.lean) pass. All 322
-  declarations in those modules, including 192 theorem entries, use only
-  standard Lean dependencies. The examples test affine constructions.
-  They supply no geometric identification of the two Mathieu tails.
+
+## Applying the checklist to the two pairs of tails
+
+For each position keep the same central constants, the same marked branch
+and the same labels through reduction. Require the ramification equations
+over the thickenings and the comparison of the lifted group action with
+its reduction. For a full geometric claim also require an identification
+over the **original** formal base, including both punctured restrictions.
+
+| Check | Rerun and decision |
+|---|---|
+| 1. Match the statement | [TwoTails](../lean/M23/Wewers/TwoTails.lean) covers $(7,15)$ and $(8,14)$ at all five positions. The full disk $G$-cover is a separate target. |
+| 2. Inspect definitions | The central and tame algebras are explicit adjoining-root constructions. The lifted base is identified with the fraction field of the Witt ring of the perfected parameter field. |
+| 3. Establish joint satisfiability | `two_tails` supplies a single local domain, coefficient maps and scales. Every completion is nontrivial. Both auxiliary function fields have degree 253 over their respective bases. |
+| 4. Compare the intended object | The Kummer transforms reduce to the $w=0$ auxiliary equations. The quotient has 23 sheets. Descent of the full action over the original disks and comparison on the boundaries are open. |
+| 5. Detect a hidden conclusion | `lifted_closure` proves that the lifted roots generate the extension. `recognize_lift` explicitly needs preservation of the five-set relation and an order witness. No $M_{23}$ conclusion follows from transitivity alone. |
+| 6. Test degeneracies | The Jacobian proof includes $y=0$. The two primitive fibers over zero each have eight critical and seven simple points. Both new quotient charts are formally étale even over zero. |
+| 7. Test redundant hypotheses | `at_jump_iff` rules out coincident residual marks. `fresh_obstruction` proves that a wrong root-of-unity choice leaves a lower coefficient of degree 3 or 4. |
+| 8. Run negative controls | [`expanded_fails`](../lean/M23/Wewers/TameLevels.lean) detects a lost marked zero modulo $23^2$ for every lift of $x=18$. The swapped boundary and both cyclic Frobenius actions still fail. |
+| 9. Audit axioms and assumptions | All 147 [Wewers guards](../lean/M23/Wewers/Audit.lean) pass, including 83 new checks. All 1,251 Wewers declarations, including 877 theorem entries, use only standard Lean dependencies. |
+| 10. Check downstream use | [The construction](wewers-tail-covers.md) does not instantiate the two marked boundary comparisons, `Descent.patching`, `Descent.algebraize` or `Reduction`. The local count stays conditional. |
+
+The first run detected two generated arithmetic subproofs with impossible
+premises $n+1=0$ over the naturals and $0=11$. Direct successor and
+polynomial degree lemmas replaced those subproofs. The unchanged scanner
+now finds only the seven previously reviewed generated branches.
 
 ## Reproduction and limits
 
@@ -124,12 +149,14 @@ pinned digests. The checks do not rerun analytic continuation or construct
 a global Wewers lift of the Mathieu cover.
 
 The full build passed with module-system import warnings. The
-[inventory](../scripts/geometric/Inventory.lean) found 6,236 distinct declarations
-in the default build, including 4,547 theorem entries with generated helpers.
-Of these, 1,224 had no outer binders, 3,316 gave no contradiction and seven
+[inventory](../scripts/geometric/Inventory.lean) found 7,165 distinct declarations
+in the default build, including 5,232 theorem entries with generated helpers.
+Of these, 1,346 had no outer binders, 3,879 gave no contradiction and seven
 were generated impossible branches already reviewed at
 [712d2ca](https://github.com/johnjanik/M23/tree/712d2ca31589b64ac6eae049eb25346c88ec5854).
-The prior 5,914 declaration records and 4,355 theorem records were unchanged.
+All 595 direct guards passed. The prior 6,236 declaration records and
+4,547 theorem records were unchanged relative to
+[8b3c24c](https://github.com/johnjanik/M23/commit/8b3c24c61fff7932560eeda6f0664237ccc958c2).
 The project's six documented compiled evaluations remain confined to older
 results. The [inventory check](../scripts/geometric/audit_inventory.py)
 flags additional dependencies and unreviewed contradiction candidates.
