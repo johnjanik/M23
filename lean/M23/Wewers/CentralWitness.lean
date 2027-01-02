@@ -20,7 +20,7 @@ theorem primitive_specialize {R S : Type} [CommRing R] [IsDomain R]
   rw [← map_cyclotomic n φ]
   exact (hz.isRoot_cyclotomic hn).map φ
 
-private theorem label_root {R : Type} [CommRing R] [IsDomain R] [IsLocalRing R]
+theorem label_root {R : Type} [CommRing R] [IsDomain R] [IsLocalRing R]
     [CharP (ResidueField R) 23] {e : R} (he : IsPrimitiveRoot e 11) :
     ∃ η : R, IsPrimitiveRoot η 11 ∧ 23 ∣ η - 2 := by
   let k := ResidueField R
@@ -137,7 +137,8 @@ structure GeometricData {R K k : Type} [CommRing R] [Field K] [Field k]
   xi : IsPrimitiveRoot ξ 23
   red_eta : φ η = 2
   red_zeta : IsPrimitiveRoot (φ ζ) 12
-  scales : ∀ h : ℕ, 0 < h → ∃ lam : R, lam ^ (22 * h) = -23 ∧ φ lam = 0
+  /-- Only a finite system of scales can coexist in a DVR. -/
+  scales : ∀ h : ℕ, 22*h ∣ 18480 → ∃ lam : R, lam ^ (22 * h) = -23 ∧ φ lam = 0
   generic : ∀ j : Position,
     BaseChange ι η ζ (ι η) (ι ζ) j ∧
     ∃ h : Irreducible (equation (ι η) (ι ζ) j),
@@ -156,7 +157,7 @@ theorem geometric_data {R K k : Type} [CommRing R] [IsDomain R] [Field K] [Field
     [CharP k 23] (ι : R →+* K) (φ : R →+* k) (hinj : Function.Injective ι)
     {η ζ ξ : R} (hη : IsPrimitiveRoot η 11) (hd : 23 ∣ η - 2)
     (hz : IsPrimitiveRoot ζ 12) (hx : IsPrimitiveRoot ξ 23)
-    (hl : ∀ h : ℕ, 0 < h → ∃ lam : R, lam ^ (22 * h) = -23) :
+    (hl : ∀ h : ℕ, 22*h ∣ 18480 → ∃ lam : R, lam ^ (22 * h) = -23) :
     GeometricData ι φ η ζ ξ := by
   have hp : (23 : k) = 0 := by simpa only [Nat.cast_ofNat] using CharP.cast_eq_zero k 23
   have hred := map_dvd φ hd
@@ -187,6 +188,7 @@ theorem geometric_witness :
         GeometricData (algebraMap R (FractionRing R)) (residueClosure R) η ζ ξ := by
   obtain ⟨R,inst,hd,hc,hl,hr,η,ζ,ξ,hη,he,hz,hx,hs⟩ := mixed_witness
   exact ⟨R,inst,hd,hc,hl,hr,η,ζ,ξ,
-    geometric_data _ _ (IsFractionRing.injective R (FractionRing R)) hη he hz hx hs⟩
+    geometric_data _ _ (IsFractionRing.injective R (FractionRing R)) hη he hz hx (fun h hh =>
+      hs h (Nat.pos_of_mul_pos_left (Nat.pos_of_dvd_of_pos hh (by decide))))⟩
 
 end Mathieu.LocalTails.Central

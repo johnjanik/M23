@@ -29,7 +29,7 @@ private theorem completionMap (e : ∀ n : ℕ, (R ⧸ I ^ n) ≃+* (S ⧸ J ^ n
     exact AdicCompletion.Ideal.mk_eq_mk I hm a
   exact ⟨liftRingHom J f hd,evalₐ_liftRingHom J f hd⟩
 
-private theorem completionEquiv [IsAdicComplete J S] (f : R →+* S)
+theorem completionEquiv [IsAdicComplete J S] (f : R →+* S)
     (hc : ∀ n : ℕ, I^n = (J^n).comap f)
     (hd : ∀ (y : S) (n : ℕ), ∃ x, y - f x ∈ J^n) :
     ∃ e : AdicCompletion I R ≃+* S, ∀ x, e (of I R x) = f x := by

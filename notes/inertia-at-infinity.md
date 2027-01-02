@@ -145,7 +145,6 @@ the order-23 group to the marked subgroup and uses `card_Nrm`.
 Run `cd lean && lake build M23.Monodromy.InfinityAudit` to check the
 [guards](../lean/M23/Monodromy/InfinityAudit.lean). Only the labelled
 corollary inherits the [compiled moment evaluation](tail-monodromy.md).
-The characteristic-23 calculation supplies a pointed closure. The
-[remaining work](../THINGSTODO.md) includes a common integral model,
-the marked special map, descent to the original disks and identification
-of the two boundaries.
+The [integral construction](integral-special-map.md) uses the pointed
+closures at both ends of the same central line. The [work plan](../THINGSTODO.md)
+records the remaining global comparisons and disk lifts.

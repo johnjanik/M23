@@ -51,6 +51,13 @@ splitting field. The [proof guide](../notes/inertia-at-infinity.md)
 explains the quotient and closure differents. The [axiom guards](M23/Monodromy/InfinityAudit.lean)
 isolate the existing compiled evaluation in `labelled_inertia`.
 
+[`integral_models`](M23/Wewers/IntegralResult.lean) constructs the common
+complete DVR, marked target charts, normalized sections and nodes, and
+central differential. [`special_models`](M23/Monodromy/IntegralResult.lean)
+adds both pointed Mathieu closures, finite crossing charts and transition
+maps using the same moment check. See the [proof guide](../notes/integral-special-map.md),
+[guards](M23/Monodromy/IntegralAudit.lean) and [remaining global comparisons](../THINGSTODO.md).
+
 The [explicit model comparison](../notes/geometric-compatibility.md) is a separate
 route through §§7–8. The default build checks [the local actions](M23/Geometric/GeometricCompatibility.lean),
 [descent](M23/Geometric/ModelDescent.lean) and the

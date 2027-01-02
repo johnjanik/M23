@@ -1,6 +1,6 @@
 # Completing the Wewers lift for the Mathieu tails
 
-**Next proof** — Construct the common complete mixed-characteristic coefficient ring in §2. Verify the reduction of the central equations and identify both pointed tails on the special fibre. The [characteristic-23 inertia calculation](notes/inertia-at-infinity.md) in §1 is complete.
+**Next proof** — Identify the restrictions of the integral auxiliary normalization with the completed rings in §2. Transport the group action through these comparisons and verify the global pointed-curve conditions. The [affine construction](notes/integral-special-map.md) now uses a single complete DVR for all five positions.
 
 **Finish line** — For every marked position, construct a stable three-point $M_{23}$-cover for each admissible frame. Prove that specialization recovers the frame, that the framed lift is unique up to marked equivariant isomorphism, and that the correspondence respects the Galois action. Then construct the geometric inputs to the ordered seven-point count.
 
@@ -35,11 +35,16 @@ Work over an algebraically closed field $k$ of characteristic 23. Use the [facto
 
 ## 2. Construct a common integral model and the special map
 
-- [ ] Choose a complete mixed-characteristic discrete valuation ring $R$ with geometric residue field $k$ and uniformizer $\varpi$. Specify any finite extension of the fraction field of $W(k)$ needed for the roots of unity and scales. Transport the [central identities](notes/wewers-tail-covers.md) to this ring and verify their reductions. The current local-domain witness supplies no complete DVR structure.
-- [ ] Construct the marked semistable target with its central component and two tails. Normalize the auxiliary cover on the required charts, including the denominator locus and both nodes. Compute the completed local equations, thicknesses and special fibre. Check that the chosen auxiliary model gives the required deformation datum and monodromy action.
-- [ ] Match the primitive and new pointed closures to the two attachments. Check the complement characters, the ordered wild classes and the central differential. Glue the translates on the special fibre and verify the special $G$-map conditions of Wewers, Definition 2.13.
+[Lean entry point](lean/M23/Monodromy/IntegralResult.lean) · [Construction and limits](notes/integral-special-map.md) · [Acceptance](notes/geometric-acceptance.md#common-integral-model-and-special-map)
 
-**Done when** one marked special map and its auxiliary model exist at each of the five positions, with the pairs $(7,15)$ and $(8,14)$ and both chosen points over the nodes.
+- [x] Construct $R=W(k)[\varpi]$ with $\varpi^{18480}=-23$, prove completeness, the residue identification and fraction-field degree, and produce the three roots of unity. Use $\lambda_s=\varpi^{840/s}$ at all four conductors. The [DVR obstruction](lean/M23/Wewers/IntegralScales.lean) rules out the old unbounded root requirement.
+- [x] Give the [marked target](lean/M23/Wewers/IntegralNodeGlobal.lean) in projective coordinates with four affine charts. Check sections, flat charts, reductions and exact node thicknesses. Normalize the [22 wild sections](lean/M23/Wewers/IntegralBranch.lean), including the denominator, and [both completed node branches](lean/M23/Wewers/IntegralNormalization.lean) in their Kummer fields.
+- [x] Identify the [central special map](lean/M23/Wewers/IntegralCentralFibre.lean) $z\mapsto z^{253}$, compute the logarithmic differential, its two orders, signed residues and ordered wild classes. Establish the common inertia, generation, intersection, complementary characters and marked graph for the [two pointed closures](lean/M23/Wewers/IntegralMatchPointed.lean).
+- [x] Construct the [special map in affine charts](lean/M23/Wewers/IntegralSpecial.lean) at each position. Glue the translates using actual valuation rings, finite crossing algebras and localized transition isomorphisms. Check equivariance on the shared central open and agreement with the target projection.
+- [ ] Identify these completed auxiliary branches with restrictions of one integral normalization. Prove the comparisons on the intervening opens, extend the auxiliary group action and compute its reduction there. Verify the resulting deformation datum agrees with the marked differential.
+- [ ] Complete the global geometric verification of the special map. Identify the source stalks of the affine presentation with the prescribed local pullbacks and prove the marked quotient, semistability and stability assertions. Verify the full finite branch conditions on the Galois closures, including tame class $2A$ and absence of extra branch. Check Wewers Definition 2.13 on these pointed curves and the special map constructed from them in §2.2.
+
+**Done when** the chart presentation gives the verified global pointed special map and auxiliary model for each of the five positions. Both pairs $(7,15)$ and $(8,14)$ must use the chosen points, one coefficient ring and the same marked subgroup.
 
 ## 3. Lift the full tame covers over the original formal disks
 
