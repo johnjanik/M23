@@ -112,9 +112,13 @@ guards and checks the complete declaration inventory.
 
 ## Remaining geometric work
 
-The next input is a system of actual auxiliary and tame charts for the
-two tails, including the induced group actions, their marked special-fibre
-identifications and compatibility on all overlaps. One must recover the
+The [two-tail construction](wewers-tail-covers.md) supplies an affine
+central equation, its two transforms, the residual auxiliary covers and
+the completed tame quotient charts. It also lifts the generic splitting
+fields after passage to perfected residue fields and identifies the
+[generic action](tail-monodromy.md) with $M_{23}$. The full marked tame
+$G$-covers on the disks, induction of the auxiliary cover and the two
+equivariant overlap identifications remain open. One must recover the
 formal restrictions on the curve, glue across the chart system, algebraize
 the resulting projective cover, and verify marked stable reduction and
 specialization (23) of Wewers. Both `Descent.patching` and

@@ -7,7 +7,10 @@ Lean with Mathlib (`propext`, `Classical.choice`, `Quot.sound`).  In particular 
 there uses `sorry`, a custom axiom, or compiled evaluation.
 
 **Theorems that use compiled evaluations.**  The last part lists the theorems that depend
-on one of the six compiled evaluations of the project (`native_decide`):
+on the six compiled evaluations covered in this file (`native_decide`).
+The separate audit in `M23.Monodromy.Audit` covers the seventh evaluation
+`Mathieu.LocalTails.Tail.checked_moments` and its applications.
+The evaluations covered here are
 `Mathieu.census_eq` in `M23.CensusCount`, `Mathieu.cen_eq`, `Mathieu.ncensus_eq` in
 `M23.ClassCount`, and `Mathieu.vcensus_eq`, `Mathieu.vcensus_eq_r` in `M23.ClassVecCount`
 and `M23.ClassVecCountR`, plus `Mathieu.LocalTails.tensor_check` in `M23.TailCertificate`.  Lean records such an evaluation as an axiom named after the

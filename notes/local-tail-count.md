@@ -26,9 +26,9 @@ This is a written mathematical argument with **partial formalization**.
 identities, the group implication from five-set preservation, the residue
 equations, and the exhaustion and orbit theorems under the explicit
 structure `PatchData`. The next layer constructs `PatchData` from a family of framed lifts and
-a marked reduction map. The compiled Lean tensor test is independent of
-Python. Both arguments have open geometric or algebraic inputs detailed
-in [§8](#8-lean-proof-boundary).
+a marked reduction map. The [generic monodromy proof](tail-monodromy.md)
+checks all four tails in Lean with one compiled finite calculation.
+The remaining geometric inputs are detailed in [§8](#8-lean-proof-boundary).
 
 ## 1. Choosing signatures
 
@@ -410,10 +410,13 @@ and its inverse commute with a group action when the restriction maps do.
 
 **Geometric inputs still required.** The formal and algebraic lift types
 are parameters. The fields `patching` and `algebraize` require existence
-and uniqueness over each compatible family. One must still construct the
-auxiliary and tame pieces, identify the boundary algebras and the
-specialization map (23), glue the formal charts on the curve, algebraize
-equivariantly and recover the marked stable cover. The new
+and uniqueness over each compatible family. The [two-tail construction](wewers-tail-covers.md)
+now gives the central and residual auxiliary covers, the completed
+tame quotients and a lift of their generic splitting fields after
+perfection of the residue fields. One must still construct the marked
+tame $G$-covers over the original disks, compare their punctured
+restrictions with the induced auxiliary cover, identify specialization
+(23), glue, algebraize and recover the marked stable cover. The
 [construction on one affine chart](wewers-affine-patching.md) leaves
 Theorem 4.5 for special G-maps conditional in Lean.
 
@@ -510,16 +513,21 @@ interpolation data internally.
    The same bounded expression gives equivariance from the action on
    roots and the fixed parameter.
 
-**Remaining computation proof.** The compiled `tensor_check` returns
-`some true`. A proof interpreting that return value as a
-`Series.Certificate` is still required. Its four fields are the
-one-slot division identities, the initial heptad sums, the ten update
-equations, and the sorted vanishing tests. In particular this requires
-certifying the polynomial arrays, cyclic labelling and trace calculation,
-and relating sparse updates at sorted indices to the full table.
-`Series.case_group` has no dependency on compiled evaluation. It still
-requires the geometric action, transitivity and order witness. There is
-no unconditional Lean computation of the geometric groups here.
+**Two distinct computations.** The original `tensor_check` returns
+`some true`. Interpreting that particular cyclic trace implementation as
+a `Series.Certificate` remains open. The [direct proof](tail-monodromy.md)
+checks four labelled fibres with different centres, verifies their
+one-slot divisions and heptad sums and derives `Series.Pass` from all
+ten updates and the sorted vanishing tests. It needs one separate
+compiled evaluation. It does not use `tensor_check`.
+
+[CentreAction](../lean/M23/Wewers/CentreAction.lean) transports the
+interpolation result to the polynomial splitting field. A ramified
+series gives an order witness. [PowerBaseChange](../lean/M23/Wewers/PowerBaseChange.lean)
+transfers preservation to the actual quotient and proves existence of
+an element of order 5. [Result](../lean/M23/Monodromy/Result.lean)
+identifies both the quotient group and its generic Witt lift with
+$M_{23}$, including their actions on the same labels.
 
 ### The central differential and affine patching
 

@@ -1,7 +1,8 @@
 import M23.Wewers.AdicExample
 import M23.Wewers.Split
+import M23.Wewers.TwoTails
 
-/-! Axiom regression tests for affine and coefficient-adic patching. -/
+/-! Axiom regression tests for patching and the two pairs of tail covers. -/
 
 /- Finite affine sources and their two restriction maps -/
 
@@ -266,3 +267,345 @@ import M23.Wewers.Split
 /-- info: 'Mathieu.LocalTails.Affine.AdicExample.controls23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Mathieu.LocalTails.Affine.AdicExample.controls23
+
+/- Central Kummer cover and both marked transforms -/
+
+/-- info: 'Mathieu.LocalTails.Central.generic_cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.generic_cover
+
+/-- info: 'Mathieu.LocalTails.Central.affine_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.affine_line
+
+/-- info: 'Mathieu.LocalTails.Central.affine_etale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.affine_etale
+
+/-- info: 'Mathieu.LocalTails.Central.recover_equation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.recover_equation
+
+/-- info: 'Mathieu.LocalTails.Central.ratio_eq_kummer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.ratio_eq_kummer
+
+/-- info: 'Mathieu.LocalTails.Central.integralEquation_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.integralEquation_map
+
+/-- info: 'Mathieu.LocalTails.Central.generic_equation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.generic_equation
+
+/-- info: 'Mathieu.LocalTails.Central.purely_inseparable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.purely_inseparable
+
+/-- info: 'Mathieu.LocalTails.Central.covariance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.covariance
+
+/-- info: 'Mathieu.LocalTails.Central.marked_origin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.marked_origin
+
+/-- info: 'Mathieu.LocalTails.Central.marked_infinity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.marked_infinity
+
+/-- info: 'Mathieu.LocalTails.Central.geometric_witness' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.geometric_witness
+
+/-- info: 'Mathieu.LocalTails.Central.scaledPower_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.scaledPower_identity
+
+/-- info: 'Mathieu.LocalTails.Central.scaledPower_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.scaledPower_map
+
+/-- info: 'Mathieu.LocalTails.Central.scaled_rhs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Central.scaled_rhs
+
+/-- info: 'Mathieu.LocalTails.Tail.jet_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.jet_eq
+
+/-- info: 'Mathieu.LocalTails.Tail.below_jump' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.below_jump
+
+/-- info: 'Mathieu.LocalTails.Tail.at_jump_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.at_jump_iff
+
+/-- info: 'Mathieu.LocalTails.Tail.fresh_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.fresh_obstruction
+
+/-- info: 'Mathieu.LocalTails.Tail.transform' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.transform
+
+/-- info: 'Mathieu.LocalTails.Tail.Transform.normalize' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.Transform.normalize
+
+/-- info: 'Mathieu.LocalTails.Tail.marked_charts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.marked_charts
+
+/- Reduced auxiliary covers -/
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.etale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.etale
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.simply_transitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.simply_transitive
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.zero_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.zero_card
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.zero_stabilizer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.zero_stabilizer
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.model_ramification' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.model_ramification
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.two_pairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.two_pairs
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.model_prime' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.model_prime
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.model_domain' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.model_domain
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.model_finrank' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.model_finrank
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.model_galois' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.model_galois
+
+/-- info: 'Mathieu.LocalTails.Auxiliary.modelGaloisEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Auxiliary.modelGaloisEquiv_apply
+
+/- Tame quotient charts with their 23-adic structure maps -/
+
+/-- info: 'Mathieu.LocalTails.TailBasis.rank23' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.TailBasis.rank23
+
+/-- info: 'Mathieu.LocalTails.Tail.jumps' does not depend on any axioms -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.jumps
+
+/-- info: 'Mathieu.LocalTails.Tail.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.jacobian
+
+/-- info: 'Mathieu.LocalTails.Tail.basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.basis
+
+/-- info: 'Mathieu.LocalTails.Tail.lift_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lift_point
+
+/-- info: 'Mathieu.LocalTails.Tail.formally_etale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.formally_etale
+
+/-- info: 'Mathieu.LocalTails.Tail.principal_etale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.principal_etale
+
+/-- info: 'Mathieu.LocalTails.Tail.new_etale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.new_etale
+
+/-- info: 'Mathieu.LocalTails.Tail.tame_at' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.tame_at
+
+/-- info: 'Mathieu.LocalTails.Tail.lift_parameter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lift_parameter
+
+/-- info: 'Mathieu.LocalTails.Tail.critical_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.critical_card
+
+/-- info: 'Mathieu.LocalTails.Tail.simple_card' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.simple_card
+
+/-- info: 'Mathieu.LocalTails.Tail.tame_levels' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.tame_levels
+
+/-- info: 'Mathieu.LocalTails.Tail.expanded_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.expanded_fails
+
+/-- info: 'Mathieu.LocalTails.Tail.change_parameter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.change_parameter
+
+/-- info: 'Mathieu.LocalTails.Tail.level_reduction_mk' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.level_reduction_mk
+
+/-- info: 'Mathieu.LocalTails.Tail.completedMap_target' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.completedMap_target
+
+/-- info: 'Mathieu.LocalTails.Tail.completedMap_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.completedMap_basis
+
+/-- info: 'Mathieu.LocalTails.Tail.completed_transition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.completed_transition
+
+/-- info: 'Mathieu.LocalTails.Tail.completed_regular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.completed_regular
+
+/-- info: 'Mathieu.LocalTails.Tail.completed_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.completed_nontrivial
+
+/-- info: 'Mathieu.LocalTails.Tail.complete_source' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.complete_source
+
+/- Generic closures and the lifted action -/
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_irreducible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_irreducible
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_separable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_separable
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_parameter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_parameter
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_galois' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_galois
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_generated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_generated
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_embeddings' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_embeddings
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_preprimitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_preprimitive
+
+/-- info: 'Mathieu.LocalTails.Tail.generic_cycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.generic_cycle
+
+/-- info: 'Mathieu.LocalTails.WittBase.charZero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.WittBase.charZero
+
+/-- info: 'Mathieu.LocalTails.WittBase.complete' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.WittBase.complete
+
+/-- info: 'Mathieu.LocalTails.WittBase.lift_root' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.WittBase.lift_root
+
+/-- info: 'Mathieu.LocalTails.WittAction.lift_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.WittAction.lift_injective
+
+/-- info: 'Mathieu.LocalTails.WittAction.lift_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.WittAction.lift_reduction
+
+/-- info: 'Mathieu.LocalTails.FixedLift.invariant_fraction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.FixedLift.invariant_fraction
+
+/-- info: 'Mathieu.LocalTails.FixedLift.cover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.FixedLift.cover
+
+/-- info: 'Mathieu.LocalTails.WittFixed.base_eq_fieldRange' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.WittFixed.base_eq_fieldRange
+
+/- Comparison at the generic point and the joint witness -/
+
+/-- info: 'Mathieu.LocalTails.Tail.lift_sheet' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lift_sheet
+
+/-- info: 'Mathieu.LocalTails.Tail.lift_splits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lift_splits
+
+/-- info: 'Mathieu.LocalTails.Tail.lift_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lift_coordinates
+
+/-- info: 'Mathieu.LocalTails.Tail.lift_equivariant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lift_equivariant
+
+/-- info: 'Mathieu.LocalTails.Tail.lifted_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lifted_base
+
+/-- info: 'Mathieu.LocalTails.Tail.parameter_from_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.parameter_from_base
+
+/-- info: 'Mathieu.LocalTails.Tail.lifted_galois' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lifted_galois
+
+/-- info: 'Mathieu.LocalTails.Tail.lifted_closure' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.lifted_closure
+
+/-- info: 'Mathieu.LocalTails.Tail.permutation_transitive' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.permutation_transitive
+
+/-- info: 'Mathieu.LocalTails.Tail.recognize_lift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.recognize_lift
+
+/-- info: 'Mathieu.LocalTails.Tail.attachments' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.attachments
+
+/-- info: 'Mathieu.LocalTails.Tail.two_tails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Mathieu.LocalTails.Tail.two_tails

@@ -11,7 +11,8 @@ log = Path(sys.argv[1]).read_text().splitlines()
 dst = Path(sys.argv[2])
 dst.mkdir(parents=True,exist_ok=True)
 root = Path("lean")
-audit_modules = ("M23.Audit", "M23.Geometric.CompatibilityAudit", "M23.Wewers.Audit")
+audit_modules = ("M23.Audit", "M23.Geometric.CompatibilityAudit", "M23.Wewers.Audit",
+                 "M23.Monodromy.Audit")
 guard_source = "\n".join((root / (m.replace(".", "/") + ".lean")).read_text() for m in audit_modules)
 guards = set(re.findall(r"^#print axioms (.+)$", guard_source, re.M))
 assert len(guards)==guard_source.count("#guard_msgs in")
@@ -35,6 +36,23 @@ expected_native = {
     f"Mathieu.{n}._native.native_decide.ax_1_1" for n in
     ("census_eq", "cen_eq", "ncensus_eq", "vcensus_eq", "vcensus_eq_r", "LocalTails.tensor_check")
 }
+# Only the four-tail Boolean check may use compiled evaluation in
+# this proof. Pin every dependent, including the generated axiom itself.
+tail = "Mathieu.LocalTails.Tail."
+moment = tail + "checked_moments._native.native_decide.ax_1_1"
+expected_native.add(moment)
+moment_users = {
+    ("M23.Monodromy." + m, "theorem", tail + name)
+    for m, names in {
+        "Evaluation": ("checked_moments", "checked"),
+        "Result": ("five_preserved", "generic_order", "lifted_action",
+                   "lifted_involution", "two_tail_actions"),
+    }.items() for name in names
+}
+assert {name for _, _, name in moment_users} <= guards
+moment_users.add(("M23.Monodromy.Evaluation", "axiom", moment))
+found = {(m, k, n) for m, k, n, a in ax if moment in a.split(",")}
+assert found == moment_users, found.symmetric_difference(moment_users)
 assert native == expected_native, native.symmetric_difference(expected_native)
 allused={a for r in ax for a in r[-1].split(",") if a}
 assert allused==native | std, allused-std-native
@@ -43,6 +61,13 @@ for name in ("Geometric", "Wewers"):
     assert group and all(set(filter(None, r[-1].split(","))) <= std for r in group)
     print(name, "declarations", len(group), "theorems", sum(r[1] == "theorem" for r in group),
           "directly guarded", sum(r[2] in guards for r in group))
+monodromy = [r for r in ax if r[0].startswith("M23.Monodromy.") or
+             r[0] == "M23Native.MarkedMoments"]
+assert monodromy and all(set(filter(None, r[-1].split(","))) <= std | {moment}
+                         for r in monodromy)
+print("Monodromy including evaluator declarations", len(monodromy),
+      "theorems", sum(r[1] == "theorem" for r in monodromy),
+      "directly guarded", sum(r[2] in guards for r in monodromy))
 print("Standard dependencies",sorted(std))
 for dep in sorted(native):
     print(dep,"theorem dependents including the origin",sum(dep in r[-1].split(",") for r in rows))

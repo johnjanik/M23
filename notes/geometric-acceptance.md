@@ -3,6 +3,11 @@
 **Rerun on 2 January 2027.** The explicit ordered model passes. The four-cycle
 counterexample fails on four of the seven lifts. The joint fixed point and the orbit
 partition are identical in the two records.
+The [two-tail checks](#applying-the-checklist-to-the-two-pairs-of-tails)
+pass for the local equations and for the labelled $M_{23}$ actions
+on the generic tails and their Witt lifts. The four positive moment
+checks use a single compiled Lean evaluation. Acceptance of the
+full marked disk covers remains open.
 
 ## Rule for a supplied patch
 
@@ -100,10 +105,36 @@ components reduce as claimed modulo every power of the coefficient parameter.
   pair of marked idempotents fails the overlap equation, and no map
   preserves both original projections. Thus abstract isomorphism alone
   cannot certify a marked gluing.
-- The 64 [Wewers guards](../lean/M23/Wewers/Audit.lean) pass. All 322
-  declarations in those modules, including 192 theorem entries, use only
-  standard Lean dependencies. The examples test affine constructions.
-  They supply no geometric identification of the two Mathieu tails.
+
+## Applying the checklist to the two pairs of tails
+
+For each position keep the same central constants and marked branch.
+For each tail, require a single labelling valid for all automorphisms,
+verify the heptad relation on five-sets and exhibit an element with
+$g^{253}\ne1$ in the Galois group **after** $t=T^n$. Compare the lifted
+action on every sheet with its reduction. For a full geometric claim
+also require the original formal base and both punctured restrictions.
+
+| Check | Rerun and decision |
+|---|---|
+| 1. Match the statement | [two_tail_actions](../lean/M23/Monodromy/Result.lean) covers $(7,15)$ and $(8,14)$ at all five positions, over the geometric residue field of a common local domain. |
+| 2. Inspect definitions | [ActionWitness](../lean/M23/Wewers/ActionWitness.lean) specifies the image, the relation, a preimage of $g_1$ and the action of the full automorphism group on the lifted roots. Its base is the fraction field of the Witt ring of the perfected parameter field. |
+| 3. Establish joint satisfiability | [two_tails](../lean/M23/Wewers/TwoTails.lean) supplies the coefficient maps and scales. The auxiliary fields have degree 253. Each concrete fibre has 23 distinct simple roots. All four tests return true. |
+| 4. Compare the intended object | [CentreAction](../lean/M23/Wewers/CentreAction.lean) transports interpolation to the splitting field. [power_preserves](../lean/M23/Wewers/PowerBaseChange.lean) transports the labels to the quotient sheets before recognition. The same labels mark the Witt lift. |
+| 5. Detect a hidden conclusion | The polynomial order witness comes from rotating a ramified series. The tower of splitting fields forces a factor 5 in the actual group order. The element of order 5 suffices for recognition. Only afterward is the preimage of $g_1$ used to specify an involution. |
+| 6. Test degeneracies | The Jacobian proof includes $y=0$. Both new quotient charts are formally étale even over zero. The moment test checks distinctness, nonzero centres, all recurrence denominators and all sorted tuples. |
+| 7. Test redundant hypotheses | A 23-cycle has trivial 253rd power. The proof supplies the extra witness. The existing `at_jump_iff` and `fresh_obstruction` tests still detect incorrect residual marks. |
+| 8. Run negative controls | [swapped_fails](../lean/M23/Monodromy/Negative.lean) rejects the transposition of labels 0 and 1 despite valid distinct roots. The lost zero modulo $23^2$, swapped boundary and both cyclic Frobenius actions still fail. |
+| 9. Audit axioms and assumptions | The [58 new guards](../lean/M23/Monodromy/Audit.lean) separate 51 standard-axiom results from the seven theorems using `checked_moments`. The [Wewers guards](../lean/M23/Wewers/Audit.lean) still pass. |
+| 10. Check downstream use | [Recognition](../lean/M23/Monodromy/Recognition.lean) supplies both premises of `recognize_lift`. Identifying inertia and jumps at infinity, descending to the original disks, matching boundaries, `Descent.patching`, `Descent.algebraize` and `Reduction` remain open. The local count stays conditional. |
+
+The [independent replay](../scripts/tails/marked_moments.py) recomputed all
+80,730 sorted moments and ten updates for each tail. In the transposed
+`prim7` fibre it found the seed $(5,20,11,2,17)$ at $(1,1,1,1,1)$. The
+Lean kernel proves that the second coordinate 20 rules out a scalar seed.
+This is a failure of that labelling. The group of the underlying polynomial
+does not change. The earlier Frobenius counterexample above concerns a
+different set of seven points.
 
 ## Reproduction and limits
 
@@ -124,14 +155,27 @@ pinned digests. The checks do not rerun analytic continuation or construct
 a global Wewers lift of the Mathieu cover.
 
 The full build passed with module-system import warnings. The
-[inventory](../scripts/geometric/Inventory.lean) found 6,236 distinct declarations
-in the default build, including 4,547 theorem entries with generated helpers.
-Of these, 1,224 had no outer binders, 3,316 gave no contradiction and seven
-were generated impossible branches already reviewed at
+[inventory](../scripts/geometric/Inventory.lean) found 7,468 distinct
+declarations, including 5,420 theorem entries with generated helpers.
+Of those, 1,370 had no outer binders and 4,043 gave no contradiction.
+The same seven generated impossible branches had been reviewed at
 [712d2ca](https://github.com/johnjanik/M23/tree/712d2ca31589b64ac6eae049eb25346c88ec5854).
-The prior 5,914 declaration records and 4,355 theorem records were unchanged.
-The project's six documented compiled evaluations remain confined to older
-results. The [inventory check](../scripts/geometric/audit_inventory.py)
-flags additional dependencies and unreviewed contradiction candidates.
-A bounded search with fuel eight and decision evaluation disabled can miss
-inconsistency. The explicit witnesses supply the positive evidence for this model.
+All 653 direct guards passed. All 7,165 prior declaration records and
+5,232 prior theorem records were unchanged relative to
+[d140a34](https://github.com/johnjanik/M23/commit/d140a34f23559f5f93e016b05425484ef19d0e51).
+
+| Scope | Declarations | Theorem entries | Direct guards | Compiled evaluations used |
+|---|---:|---:|---:|---:|
+| Geometric | 614 | 409 | 66 | 0 |
+| Wewers | 1,319 | 925 | 168 | 0 |
+| Monodromy including MarkedMoments | 235 | 140 | 37 | 1 |
+| Full project | 7,468 | 5,420 | 653 | 7 |
+
+The [inventory check](../scripts/geometric/audit_inventory.py) pins the
+seven compiler-dependent theorem names for the marked moment calculation,
+along with its generated axiom. A test on copies of the inventory rejected
+both an unexpected dependency on that evaluation in `swapped_fails` and a
+new contradiction candidate. Neither change was present in the real inventory.
+The contradiction search uses fuel eight with decision evaluation disabled.
+It can miss inconsistencies. The explicit field, sheet and action witnesses
+supply positive evidence for the generic result.

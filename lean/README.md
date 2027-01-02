@@ -20,7 +20,7 @@ distinctions matter.
 | §6 | [Tate image dimensions](M23/AchiralTate.lean) | [Independent rank check](gen/achiral_tate.py) for row 1 |
 | §7 | [Central differential](M23/CentralDatum.lean), [framed count](M23/FramedLifts.lean), [local degrees](M23/LocalTails.lean) | Geometric construction of the framed lifts and marked reduction |
 | §8 | [Descent and uniqueness](M23/FixedPoint.lean) | The [model inputs and geometric proof](../notes/conceptual-fixed-point.md) of existence, exclusion and invariance |
-| §10 | [Conditional monodromy theorem](M23/MomentRecurrence.lean) and [compiled tensor test](M23/TailCertificate.lean) | [Certificate interpretation and geometric hypotheses](../notes/local-tail-count.md#8-lean-proof-boundary) |
+| §10 | [Generic tail monodromy and equivariant Witt lifts](M23/Monodromy/Result.lean) (compiled) | [Marked disk covers, inertia and gluing](../notes/tail-monodromy.md#checks-and-limits) |
 
 For §7, [affine patching](../notes/wewers-affine-patching.md) constructs the
 source algebra and its restriction maps. Start with
@@ -28,6 +28,20 @@ source algebra and its restriction maps. Start with
 [`Affine.patch_adic_boundary`](M23/Wewers/Formal.lean) for a family over a
 complete coefficient ring. [The tests](M23/Wewers/Audit.lean) include a
 transposition of the two sheets and reductions over the 23-adic integers.
+
+[TwoTails](M23/Wewers/TwoTails.lean) proves `Tail.two_tails` over a
+common mixed-characteristic coefficient ring for all five positions.
+The [construction and limits](../notes/wewers-tail-covers.md) distinguish
+the degree-253 auxiliary covers, the completed tame quotients and their
+generic Galois lifts over Witt vectors of perfect closures.
+[Result](M23/Monodromy/Result.lean) discharges both hypotheses of
+[TailMonodromy](M23/Wewers/TailMonodromy.lean). `five_preserved` proves
+preservation on the quotient sheets and `generic_order` gives an element
+of order 5. `lifted_action` identifies the action with $M_{23}$ and
+`lifted_involution` specifies a lifted element by its permutation.
+`two_tail_actions` applies this to the residue field closure of one
+mixed-characteristic model. The full tame $G$-covers on
+the formal disks and the marked boundary comparison remain open.
 The global fields `Descent.patching` and `Descent.algebraize` remain hypotheses.
 
 The [explicit model comparison](../notes/geometric-compatibility.md) is a separate
@@ -192,7 +206,12 @@ Everything else in the table is unconditional.
   characteristic-23 polynomials. The audit isolates this sixth evaluation.
   The conditional interpolation and lifting theorems have no compiler
   dependency. See [the proof boundary](../notes/local-tail-count.md#8-lean-proof-boundary).
-* No `sorry` and no added axiom anywhere.
+* The seventh evaluation `Mathieu.LocalTails.Tail.checked_moments` in
+  [Evaluation](M23/Monodromy/Evaluation.lean) checks four marked fibres.
+  [Verify](M23/Monodromy/Verify.lean) proves soundness in the kernel.
+  [The guards](M23/Monodromy/Audit.lean) isolate this dependency from the
+  older tensor check and the [recognition proof](M23/Monodromy/Recognition.lean).
+* No `sorry` or hand-written axioms.
 * The statements. The definitions a reader should compare with the paper are short:
   `Nielsen.Ni`, `Nielsen.NiIn`, `Nielsen.Triple.Q₁`, `Q₂`, `mirror`, `kappa`, `braidOrbit`
   in `M23/Nielsen.lean`, `Nielsen.Triple.rho` (complex conjugation for three real branch
